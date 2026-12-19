@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ライブ会場特定診断</title>
+<meta name="claude:search" content="思い浮かべた日本のライブ会場やコンサートホールを、AIがはい・いいえの質問だけで当てる20の質問風の推理ゲーム。ドーム・アリーナ・ホール・ライブハウスなど全国の会場を収録。黒と濃紺のステージにシアンとマゼンタのネオンが光るデザインで、AIのキャラクターが質問し、当たらなければ検索で答えを教えられる。">
+<meta name="description" content="思い浮かべた日本のライブ会場を、AIがいくつかの質問だけで当てる無料のブラウザゲーム。ドーム・アリーナ・ホール・ライブハウスなど全国1517会場を収録。非公式のファンサイトです。">
+<link rel="canonical" href="https://holofan5.github.io/Live-Venue-Shindan/">
+<meta name="theme-color" content="#05061a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ライブ会場特定診断">
+<meta property="og:title" content="ライブ会場特定診断">
+<meta property="og:description" content="思い浮かべた日本のライブ会場を、AIがいくつかの質問だけで当てる無料のブラウザゲーム。ドーム・アリーナ・ホール・ライブハウスなど全国1517会場を収録。非公式のファンサイトです。">
+<meta property="og:url" content="https://holofan5.github.io/Live-Venue-Shindan/">
+<meta property="og:image" content="https://holofan5.github.io/Live-Venue-Shindan/ogp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="ライブ会場特定診断　思い浮かべた会場を当てます！ 全国1517会場を収録。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ライブ会場特定診断">
+<meta name="twitter:description" content="思い浮かべた日本のライブ会場を、AIがいくつかの質問だけで当てる無料のブラウザゲーム。ドーム・アリーナ・ホール・ライブハウスなど全国1517会場を収録。非公式のファンサイトです。">
+<meta name="twitter:image" content="https://holofan5.github.io/Live-Venue-Shindan/ogp.jpg">
+<meta name="twitter:image:alt" content="ライブ会場特定診断　思い浮かべた会場を当てます！ 全国1517会場を収録。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305061a'/%3E%3Cpath d='M14 46h36M20 46V30M32 46V18M44 46V26' stroke='%2300f0ff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23ff2bd6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05061a;--bg2:#0b0f2e;--panel:rgba(16,20,56,.78);--line:rgba(120,140,255,.22);
+  --ink:#eef1ff;--mute:#9aa3d6;--cyan:#00f0ff;--mag:#ff2bd6;--vio:#8b5cff;--yel:#ffe45c;--grn:#3dffa8;
+  --radius:18px;
+  --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh;min-height:100dvh;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* ===== ステージの背景 ===== */
+.stage{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(ellipse 90% 60% at 50% 110%,rgba(139,92,255,.35),transparent 70%),
+  radial-gradient(ellipse 70% 50% at 50% -10%,rgba(0,240,255,.12),transparent 70%),
+  linear-gradient(180deg,#04051a 0%,#070a2a 55%,#0d0a35 100%)}
+.beam{position:absolute;top:-20vh;width:60vmax;height:140vh;transform-origin:50% 0;opacity:.32;filter:blur(2px);mix-blend-mode:screen}
+.beam.b1{left:-10vmax;background:linear-gradient(180deg,rgba(0,240,255,.9),rgba(0,240,255,0) 75%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);animation:sweep1 9s ease-in-out infinite alternate}
+.beam.b2{right:-10vmax;background:linear-gradient(180deg,rgba(255,43,214,.9),rgba(255,43,214,0) 75%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);animation:sweep2 11s ease-in-out infinite alternate}
+.beam.b3{left:30%;width:40vmax;background:linear-gradient(180deg,rgba(139,92,255,.8),rgba(139,92,255,0) 70%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);animation:sweep3 13s ease-in-out infinite alternate;opacity:.22}
+@keyframes sweep1{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
+@keyframes sweep2{from{transform:rotate(26deg)}to{transform:rotate(-14deg)}}
+@keyframes sweep3{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px);background-size:46px 46px;opacity:.12;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90'%3E%3Cpath fill='%230b0827' d='M0 90V62c4-8 12-8 16 0 1-12 12-14 15-2 2-18 12-20 15-4 3-7 11-7 14 0 2-10 11-11 14 0 1-20 12-22 15-4 4-6 11-7 15 1 2-11 11-12 14-1 3-7 11-7 14 0 2-15 10-17 13-2 4-8 11-8 14 0 3-9 11-10 14 0 1-18 11-20 14-2 4-7 11-7 15 0 3-11 11-12 14-1 2-7 11-8 14 0V90z'/%3E%3C/svg%3E") repeat-x left bottom/240px 90px,linear-gradient(180deg,transparent 60%,#05041a 60%);opacity:.95}
+.crowd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,transparent,#03030f)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== 骨組み ===== */
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 6px;max-width:640px;margin:0 auto}
+.brand{font-weight:900;font-size:15px;letter-spacing:.06em;display:flex;gap:6px;align-items:center}
+.brand b{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.7)}
+.brand i{font-style:normal;color:var(--mag);text-shadow:0 0 8px rgba(255,43,214,.7)}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;background:rgba(10,14,40,.6)}
+main{max-width:640px;margin:0 auto;padding:6px 16px 28px;min-height:calc(100vh - 160px)}
+.scr{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.03)}
+
+/* ===== ボタン ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:999px;font-weight:800;font-size:18px;letter-spacing:.06em;padding:12px 22px;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(90deg,var(--cyan),var(--vio) 55%,var(--mag));color:#060716;box-shadow:0 0 24px rgba(0,240,255,.45),0 0 44px rgba(255,43,214,.3)}
+.btn.main:hover{box-shadow:0 0 30px rgba(0,240,255,.65),0 0 60px rgba(255,43,214,.45)}
+.btn.ghost{border:2px solid var(--line);background:rgba(10,14,40,.55)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.cy{border:2px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.08);text-shadow:0 0 8px rgba(0,240,255,.5);box-shadow:0 0 16px rgba(0,240,255,.25) inset}
+.btn.mg{border:2px solid var(--mag);color:#ff7be6;background:rgba(255,43,214,.08);text-shadow:0 0 8px rgba(255,43,214,.5);box-shadow:0 0 16px rgba(255,43,214,.25) inset}
+.btn.sm{min-height:46px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .btn{white-space:nowrap;font-size:clamp(15px,4.4vw,18px);padding:12px 8px}
+.stack{display:grid;gap:12px}
+.link{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:8px 6px;min-height:40px}
+.link:hover{color:var(--ink)}
+
+/* ===== AIキャラクター ===== */
+.avatar{width:96px;height:96px;flex:none;position:relative}
+.avatar.big{width:150px;height:150px;margin:0 auto}
+.avatar svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(0,240,255,.45))}
+.avatar .eyes-happy,.avatar .eyes-sad,.avatar .eyes-wow{display:none}
+.avatar.happy .eyes-norm,.avatar.sad .eyes-norm,.avatar.wow .eyes-norm{display:none}
+.avatar.happy .eyes-happy,.avatar.sad .eyes-sad,.avatar.wow .eyes-wow{display:inline}
+.avatar .eyes-norm{animation:blink 4.5s infinite;transform-origin:60px 58px}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.avatar.think svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+.avatar.happy svg{animation:hop .6s ease-in-out 3}
+@keyframes hop{50%{transform:translateY(-10px)}}
+.avatar.sad svg{filter:drop-shadow(0 0 8px rgba(139,92,255,.5)) saturate(.7)}
+.avatar .ant{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.eq{display:flex;gap:4px;align-items:flex-end;justify-content:center;height:26px}
+.eq span{width:6px;border-radius:3px;background:linear-gradient(180deg,var(--mag),var(--cyan));animation:eq 1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.2s}.eq span:nth-child(3){animation-delay:-.5s}.eq span:nth-child(4){animation-delay:-.7s}.eq span:nth-child(5){animation-delay:-.35s}.eq span:nth-child(6){animation-delay:-.85s}.eq span:nth-child(7){animation-delay:-.1s}
+@keyframes eq{0%,100%{height:6px}50%{height:26px}}
+
+/* ===== タイトル ===== */
+.title{text-align:center;padding-top:8px}
+.logo{font-weight:900;line-height:1.1;margin:6px 0 4px;letter-spacing:.04em}
+.logo .l1{display:block;font-size:clamp(40px,12vw,68px);color:#e9fdff;text-shadow:0 0 6px var(--cyan),0 0 18px var(--cyan),0 0 40px rgba(0,240,255,.6);animation:flick 6s infinite}
+.logo .l2{display:block;font-size:clamp(34px,10vw,58px);color:#ffe9fb;text-shadow:0 0 6px var(--mag),0 0 18px var(--mag),0 0 40px rgba(255,43,214,.6)}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--yel);border:1px solid rgba(255,228,92,.5);border-radius:999px;padding:3px 12px;margin-bottom:6px;text-shadow:0 0 8px rgba(255,228,92,.5)}
+.lead{font-size:clamp(20px,5.4vw,26px);font-weight:900;margin:14px 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 auto 22px;max-width:30em}
+.sub b{color:var(--cyan);font-size:18px}
+.stats3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}
+.stats3 div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:rgba(10,14,40,.5)}
+.stats3 b{display:block;font-size:20px;color:var(--ink)}
+.stats3 span{font-size:11px;color:var(--mute)}
+.record{margin-top:16px;font-size:13px;color:var(--mute)}
+.record b{color:var(--ink)}
+
+/* ===== 質問 ===== */
+.qhead{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.qno{font-weight:900;font-size:26px;color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.7);min-width:62px;font-variant-numeric:tabular-nums}
+.prog{flex:1}
+.prog .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--vio),var(--mag));box-shadow:0 0 12px var(--mag);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.prog .lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.ai-row{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.bubble{position:relative;flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(0,240,255,.35);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:700;min-height:56px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:rgba(0,240,255,.45);border-left:0}
+.qcard{text-align:center;padding:22px 18px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+.qcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--mag));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.qicon{font-size:44px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 0 10px rgba(255,255,255,.25))}
+.qcat{display:inline-block;font-size:11px;letter-spacing:.15em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.qtext{font-size:clamp(19px,5.2vw,24px);font-weight:900;line-height:1.5}
+.answers{display:grid;gap:10px}
+.ans{min-height:54px;border-radius:14px;font-weight:800;font-size:17px;letter-spacing:.05em;border:2px solid var(--line);background:rgba(10,14,40,.62);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s,border-color .2s,background .2s,box-shadow .2s}
+.ans:active{transform:scale(.97)}
+.ans .dot{width:10px;height:10px;border-radius:50%}
+.ans.yes{border-color:rgba(0,240,255,.7)}.ans.yes .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.ans.prob{border-color:rgba(61,255,168,.45)}.ans.prob .dot{background:var(--grn)}
+.ans.idk .dot{background:#aab}
+.ans.probnot{border-color:rgba(255,160,230,.4)}.ans.probnot .dot{background:#ff9fe6}
+.ans.no{border-color:rgba(255,43,214,.7)}.ans.no .dot{background:var(--mag);box-shadow:0 0 8px var(--mag)}
+.ans:hover{background:rgba(30,36,90,.75)}
+.ans.yes:hover{box-shadow:0 0 18px rgba(0,240,255,.35)}.ans.no:hover{box-shadow:0 0 18px rgba(255,43,214,.35)}
+.ans.picked{transform:scale(.97);background:rgba(255,255,255,.14)}
+@media (min-width:560px){.answers{grid-template-columns:1fr 1fr}.answers .ans.idk{grid-column:1/-1}}
+.ans kbd{font:inherit;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:2px;display:none}
+@media (hover:hover) and (pointer:fine){.ans kbd{display:inline}}
+.qfoot{display:flex;justify-content:space-between;margin-top:12px}
+.quitbox{margin-top:10px;text-align:center;padding:16px}.quitbox p{font-weight:800;margin-bottom:12px}
+.imgprev{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:4px 0 14px}
+
+/* ===== 推測・結果 ===== */
+.center{text-align:center}
+.pre{font-size:18px;font-weight:800;color:var(--mute);margin:14px 0 6px}
+.drum{font-size:30px;letter-spacing:.3em;color:var(--yel);height:48px;animation:pulse .5s infinite}
+.answer-name{font-size:clamp(26px,8vw,40px);font-weight:900;line-height:1.3;margin:4px 0 2px;color:#fff;text-shadow:0 0 8px var(--mag),0 0 24px rgba(255,43,214,.7),0 0 46px rgba(0,240,255,.4);word-break:break-word}
+.answer-name.long{font-size:clamp(22px,6.4vw,34px)}.answer-name.xlong{font-size:clamp(19px,5.2vw,30px)}
+.answer-name.pop{animation:popin .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popin{0%{transform:scale(.4);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+.desune{font-size:22px;font-weight:900;margin-bottom:16px}
+.vcard{text-align:left;margin:14px 0 18px}
+.vcard .vt{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.vcard .vi{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.3);flex:none}
+.vcard .vn{font-weight:900;font-size:18px;line-height:1.35}
+.vcard .vk{font-size:12px;color:var(--cyan);font-weight:700}
+.vcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.vcard dt{color:var(--mute)}
+.vcard dd{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.04)}
+.chips span.hot{border-color:rgba(255,43,214,.6);color:#ffb3f0}
+.note{font-size:11px;color:var(--mute);margin-top:10px}
+.big-msg{font-size:clamp(26px,7.5vw,36px);font-weight:900;line-height:1.35;margin:10px 0 6px}
+.big-msg.win{color:#eaffff;text-shadow:0 0 10px var(--cyan),0 0 28px rgba(0,240,255,.6)}
+.big-msg.lose{color:#ffe9fb;text-shadow:0 0 10px var(--mag),0 0 28px rgba(255,43,214,.6)}
+.muted{color:var(--mute);font-size:14px}
+.share{display:grid;gap:10px;margin:18px 0 12px}
+.xbtn{background:#000;border:2px solid #fff;color:#fff;text-decoration:none}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ===== 検索 ===== */
+.search{position:relative;margin:12px 0}
+.search input{width:100%;min-height:54px;border-radius:14px;border:2px solid rgba(0,240,255,.5);background:rgba(5,8,30,.8);color:var(--ink);font-size:17px;padding:12px 16px 12px 46px;font-family:inherit}
+.search::before{content:"🔎";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px}
+.results{display:grid;gap:8px;max-height:52vh;overflow:auto;padding:2px;margin-bottom:14px;overscroll-behavior:contain}
+.res{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(10,14,40,.6);min-height:56px}
+.res:hover{border-color:var(--cyan)}
+.res .ri{font-size:22px;width:34px;text-align:center;flex:none}
+.res b{display:block;font-size:15px;line-height:1.35}
+.res small{color:var(--mute);font-size:12px}
+.res .closed{color:#ff9fe6}
+.hint{font-size:13px;color:var(--mute);text-align:center;padding:12px}
+
+/* ===== フッター・モーダル ===== */
+.credit{text-align:center;font-size:13px;color:var(--mute);padding:22px 16px calc(26px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin-top:10px;letter-spacing:.04em;position:relative;background:rgba(3,4,16,.78)}
+.credit>*{max-width:640px;margin-left:auto;margin-right:auto}
+.credit .unoff{font-size:11px;margin-bottom:8px;letter-spacing:0}
+.credit .by{font-weight:800;color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;margin-top:6px}
+.legal button{color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:36px;font-size:13px}
+.legal button:hover{color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,3,14,.78);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal[hidden]{display:none}
+.mbox{width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:#0b0f2e;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:up .25s ease;overscroll-behavior:contain}
+@media (min-width:700px){.modal{align-items:center;padding:20px}.mbox{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.policy h3{font-size:20px;margin-bottom:12px;color:var(--cyan)}
+.policy h4{font-size:15px;margin:18px 0 6px;color:#fff}
+.policy p,.policy li{font-size:14px;color:#d8dcf5}
+.policy ul,.policy ol{padding-left:1.3em;display:grid;gap:4px}
+.policy .pdate{font-size:12px;color:var(--mute);margin:16px 0 4px}
+.docnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.docnav button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;min-height:38px}
+.docnav button:hover{border-color:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#111640;border:1px solid var(--cyan);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 会場図鑑 ===== */
+.zbtn{margin-top:12px}
+.zbtn small{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:0}
+.zbadge{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 14px;background:rgba(10,14,40,.6)}
+.zbadge.new{border-color:var(--yel);box-shadow:0 0 18px rgba(255,228,92,.25) inset;animation:popin .7s cubic-bezier(.2,1.4,.4,1)}
+.zbadge .zb-i{font-size:26px}
+.zbadge>span:nth-child(2){flex:1;font-weight:800;font-size:14px;line-height:1.4}
+.zbadge b{color:var(--yel);text-shadow:0 0 8px rgba(255,228,92,.6);margin-right:4px}
+.zbadge small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.zbadge .link{white-space:nowrap;font-size:13px}
+.zhead{margin-bottom:12px}
+.zhead .ztt{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.zhead .zicon{font-size:34px;width:56px;height:56px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(255,228,92,.45);background:rgba(255,228,92,.08);flex:none}
+.zhead h2{font-size:24px;font-weight:900;line-height:1.2;color:#fff;text-shadow:0 0 10px var(--cyan),0 0 24px rgba(0,240,255,.5)}
+.zrank{font-size:13px;color:var(--mute)}.zrank b{color:var(--yel)}
+.zbar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.zbar i{display:block;height:100%;min-width:2px;background:linear-gradient(90deg,var(--yel),var(--mag));box-shadow:0 0 12px var(--mag)}
+.zprog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.zprog .lbl b{color:var(--ink);font-size:16px}
+.zreg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.zreg button{border:1px solid var(--line);border-radius:10px;padding:6px 4px;font-size:11px;line-height:1.3;display:grid;background:rgba(10,14,40,.5);color:var(--mute)}
+.zreg button b{font-size:14px;color:var(--ink)}
+.zreg button.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.3) inset}
+.zreg button.done b{color:var(--yel)}
+.zhelp{font-size:12px;margin-top:10px}
+.ztype{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.ztype button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;min-height:38px;background:rgba(10,14,40,.5)}
+.ztype button.on{border-color:var(--mag);color:#ffb3f0;background:rgba(255,43,214,.12)}
+.zgot{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:6px 0 4px;min-height:40px;cursor:pointer}
+.zgot input{width:20px;height:20px;accent-color:var(--cyan)}
+.zcount{font-size:12px;color:var(--mute);text-align:right}
+.zrecent{margin:10px 0 4px}
+.zrecent h3,.zpref{font-size:15px;font-weight:900;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:4px}
+.zrecent h3{margin-top:6px}
+.zpref small,.zrecent h3 small{font-size:12px;color:var(--mute);font-weight:700}
+.zpref small.done{color:var(--yel)}
+.zgroup{content-visibility:auto;contain-intrinsic-size:auto 480px}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ztile{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:rgba(10,14,40,.62);min-height:74px}
+.ztile:hover{border-color:var(--cyan)}
+.ztile .zi{font-size:22px;flex:none;width:28px;text-align:center}
+.ztile .zb{display:grid;min-width:0}
+.ztile .zb b{font-size:13px;line-height:1.3;word-break:break-word}
+.ztile .zb small{font-size:11px;color:var(--mute);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ztile .zno{font-size:10px;color:var(--cyan);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ztile.unk{background:rgba(6,8,26,.55);border-style:dashed}
+.ztile.unk .zi{filter:grayscale(1) brightness(.55)}
+.ztile.unk .zb b{color:#5d6596;letter-spacing:.25em}
+.ztile.unk .zno{color:#4f5884}
+.ztile.cl .zb b::after{content:" 閉館";font-size:10px;color:#ff9fe6;letter-spacing:0;font-weight:700}
+.ztile.rest .zb b::after{content:" 休館中";font-size:10px;color:#ff9fe6;letter-spacing:0;font-weight:700}
+.zfoot{margin-top:22px}
+.zreset{text-align:center;margin-top:14px}
+.zdet .vcard{margin-top:4px}
+.zmy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px;text-align:center}
+.zmy div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:rgba(10,14,40,.5)}
+.zmy b{display:block;font-size:18px}
+.zmy span{font-size:11px;color:var(--mute)}
+.zunk{text-align:center;padding:6px 0 4px}
+.zunk .zq{font-size:34px;font-weight:900;letter-spacing:.3em;color:#5d6596;margin:4px 0}
+.znav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.znav .btn[disabled]{opacity:.35;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="dots"></div>
+  <div class="crowd"></div>
+</div>
+<header class="top">
+  <div class="brand" aria-hidden="true">🎤 <b>ライブ会場</b><i>特定診断</i></div>
+  <button class="iconbtn" id="snd" type="button" aria-label="効果音">🔊</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="credit">
+  <p class="unoff">このサイトは、掲載している会場・施設の運営者や権利者とは関係のない、非公式のファンサイトです。</p>
+  <span class="by">Created by holofan5</span>
+  <div class="legal"><button type="button" data-doc="howto">遊び方</button><span aria-hidden="true">・</span><button type="button" data-doc="about">このサイトについて</button><span aria-hidden="true">・</span><button type="button" data-doc="terms">利用規約</button><span aria-hidden="true">・</span><button type="button" data-doc="policy">プライバシーポリシー</button><span aria-hidden="true">・</span><span>V1.0</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden></div>
+<script>
+"use strict";
+const VER='V1.0';
+const SITE_URL='https://holofan5.github.io/Live-Venue-Shindan/';
+const DATA=`東京ドーム|BIG EGG/ビッグエッグ|東京|文京区|水道橋・後楽園|D|55000|1988||GBhsUv
+京セラドーム大阪|^大阪ドーム/京セラドーム|大阪|大阪市||D|55000|1997||GBhsNUv
+バンテリンドーム ナゴヤ|^ナゴヤドーム/バンテリンドーム|愛知|名古屋市||D|49000|1997||GBhsNv
+みずほPayPayドーム福岡|^福岡ドーム/^福岡Yahoo!JAPANドーム/^福岡ヤフオク!ドーム/^福岡PayPayドーム/PayPayドーム|福岡|福岡市|地行浜・ももち|D|52000|1993||GBhNUWv
+大和ハウス プレミストドーム|^札幌ドーム/プレミストドーム|北海道|札幌市||D|53000|2001||GhFUNgO
+ベルーナドーム|^西武ドーム/^西武球場/^メットライフドーム|埼玉|所沢市||D|33000|1979>1999||BhsNUv
+エスコンフィールドHOKKAIDO|エスコンフィールド/エスコン/Fビレッジ|北海道|北広島市||D|35000|2023||BhNUfv
+クラサスドーム大分|^レゾナックドーム大分/^大分スポーツ公園総合競技場/レゾナックドーム大分/^ビッグアイ/^大分銀行ドーム/^昭和電工ドーム大分/大分のドーム|大分|大分市||D|40000|2001||FhUgrfK
+MUFGスタジアム（国立競技場）|国立競技場/MUFGスタジアム/新国立競技場/国立|東京|新宿区|千駄ヶ谷・神宮外苑|S|68000|1958>2019||FOgUs
+日産スタジアム|^横浜国際総合競技場/日産スタ|神奈川|横浜市|新横浜|S|72000|1998||FhNgOK
+味の素スタジアム|^東京スタジアム/味スタ|東京|調布市||S|49000|2001||FhNgOs
+埼玉スタジアム2002|埼スタ/埼玉スタジアム|埼玉|さいたま市||S|63000|2001||FhgOKf
+横浜スタジアム|ハマスタ|神奈川|横浜市|関内|S|34000|1978||bBhsKOg
+明治神宮野球場|神宮球場/神宮|東京|新宿区|千駄ヶ谷・神宮外苑|S|31000|1926||bBhv
+ZOZOマリンスタジアム|^千葉マリンスタジアム/^QVCマリンフィールド/マリンスタジアム/マリスタ|千葉|千葉市|幕張|S|30000|1990||bBhNWgQf
+阪神甲子園球場|甲子園/甲子園球場|兵庫|西宮市||S|47000|1924||bBhsv
+MAZDA Zoom-Zoom スタジアム広島|マツダスタジアム/新広島市民球場|広島|広島市||S|33000|2009||bBhNg
+楽天モバイル 最強パーク宮城|^楽天モバイルパーク宮城/^宮城球場/^クリネックススタジアム宮城/^楽天生命パーク宮城|宮城|仙台市||S|30000|1950||bBhNg
+ヤンマースタジアム長居|^長居陸上競技場/^長居スタジアム/長居|大阪|大阪市||S|47000|1964>1996||FhNgKs
+パナソニックスタジアム吹田|^市立吹田サッカースタジアム/パナスタ|大阪|吹田市||S|40000|2015||FhNgK
+Uvanceとどろきスタジアム by Fujitsu|^等々力陸上競技場/等々力/とどろきスタジアム|神奈川|川崎市||S|27000|1962||FhNgK
+メルカリスタジアム|^茨城県立カシマサッカースタジアム/カシマスタジアム|茨城|鹿嶋市||S|40000|1993||FhgO
+エディオンピースウイング広島|^広島サッカースタジアム/ピースウイング|広島|広島市||S|28500|2024||FhNgK
+PEACE STADIUM Connected by SoftBank|ピーススタジアム/長崎スタジアムシティ|長崎|長崎市||S|20000|2024||FhNvM
+キューアンドエースタジアムみやぎ|^宮城スタジアム/^ひとめぼれスタジアム宮城/宮スタ|宮城|利府町||S|49000|2000||FONgfKU
+デンカビッグスワンスタジアム|^新潟スタジアム/^東北電力ビッグスワンスタジアム/ビッグスワン|新潟|新潟市||S|42000|2001||FhNgKU
+ユアテックスタジアム仙台|^仙台スタジアム/ユアスタ|宮城|仙台市||S|19000|1997||FhNgs
+エコパスタジアム|^静岡県小笠山総合運動公園スタジアム/エコパ|静岡|袋井市||S|50000|2001||FgKf
+ベスト電器スタジアム|^博多の森球技場/^レベルファイブスタジアム/博多の森|福岡|福岡市||S|22000|1995||FhNgK
+豊田スタジアム|豊スタ|愛知|豊田市||S|45000|2001||FhgU
+ノエビアスタジアム神戸|^神戸ウイングスタジアム/^ホームズスタジアム神戸/ノエスタ|兵庫|神戸市||S|30000|2001||FhNgr
+サンガスタジアム by KYOCERA|^京都府立京都スタジアム/サンガスタジアム|京都|亀岡市||S|21600|2020||FhNgs
+日比谷公園大音楽堂|日比谷野音/野音/日比谷野外音楽堂|東京|千代田区|有楽町・丸の内・日比谷|O|3100|1923>1983|休2025|Kgsm
+大阪城音楽堂|大阪城野音/大阪城野外音楽堂|大阪|大阪市|大阪城公園|O|3300|1928>1982||Kgm
+円山公園音楽堂|円山音楽堂/円山野音|京都|京都市||O|2500|1927||Kgm
+河口湖ステラシアター|ステラシアター|山梨|富士河口湖町||O|3000|1995||gUWf
+富士急ハイランド コニファーフォレスト|コニファーフォレスト/富士急ハイランド|山梨|富士吉田市||O|20000|1986||TQs
+よみうりランド オープンシアターEAST|オープンシアターEAST/よみうりランド|東京|稲城市||O|10000|1983|2013|Tf
+国営ひたち海浜公園|ひたち海浜公園/ROCK IN JAPAN（旧会場）|茨城|ひたちなか市||O|60000|1991||KQgWf
+千葉市蘇我スポーツ公園|蘇我スポーツ公園/ROCK IN JAPAN/JAPAN JAM|千葉|千葉市||O|60000|2005||KQgWy
+苗場スキー場|フジロック/FUJI ROCK/苗場|新潟|湯沢町||O|40000|1961||QfT
+石狩湾新港 野外特設ステージ|ライジングサン/RISING SUN ROCK FESTIVAL/石狩|北海道|石狩市||O|50000|1999||QWf
+泉大津フェニックス|RUSH BALL/ラッシュボール|大阪|泉大津市||O|30000|||QWf
+舞洲スポーツアイランド|舞洲/サマソニ大阪/SUMMER SONIC大阪|大阪|大阪市|大阪ベイエリア|O|50000|||QWKfg
+国営海の中道海浜公園|海の中道|福岡|福岡市||O|20000|1981||KQgWf
+山中湖交流プラザ きらら|きらら/SWEET LOVE SHOWER/スペシャ ラブシャ|山梨|山中湖村||O|8000|2006||KQgWf
+京都府立山城総合運動公園|太陽が丘/京都大作戦|京都|宇治市||O|20000|1982||KQgf
+国営みちのく杜の湖畔公園|みちのく公園/ARABAKI ROCK FEST./アラバキ|宮城|川崎町||O|30000|1989||KQgWf
+梅小路公園|京都音楽博覧会/音博|京都|京都市||O|10000|1995||KQgs
+万博記念公園|万博公園/お祭り広場|大阪|吹田市||O|30000|1972||KQg
+国営昭和記念公園|昭和記念公園|東京|立川市||O|30000|1983||KQg
+若洲公園|METROCK/メトロック|東京|江東区|新木場|O|30000|1990||KQgWf
+中津川公園|THE SOLAR BUDOKAN/ソーラー武道館|岐阜|中津川市||O|15000|2009||KQgf
+つま恋リゾート 彩の郷|つま恋/ヤマハリゾートつま恋|静岡|掛川市||O|35000|1974||Tf
+日本武道館|武道館|東京|千代田区|九段下|A|14000|1964||UOKsy
+国立代々木競技場第一体育館|代々木第一体育館/代々木体育館/代々木第一/国立代々木|東京|渋谷区|原宿・青山|A|13000|1964||UOKgs
+国立代々木競技場第二体育館|代々木第二体育館/代々木第二|東京|渋谷区|原宿・青山|A|3200|1964||UOKgs
+東京体育館||東京|渋谷区|千駄ヶ谷・神宮外苑|A|10000|1954>1990||Ogs
+両国国技館|国技館|東京|墨田区|両国・錦糸町|A|11000|1985||Osv
+有明アリーナ||東京|江東区|お台場・有明・豊洲|A|15000|2022||OgW
+有明コロシアム|有明テニスの森|東京|江東区|お台場・有明・豊洲|A|10000|1987||OgWK
+TOYOTA ARENA TOKYO|トヨタアリーナ東京/トヨタアリーナ|東京|江東区|お台場・有明・豊洲|A|10000|2025||hNWv
+東京ビッグサイト|東京国際展示場/ビッグサイト|東京|江東区|お台場・有明・豊洲|A|20000|1996||eWgU
+京王アリーナTOKYO|^武蔵野の森総合スポーツプラザ/武蔵野の森|東京|調布市||A|10000|2017||Ogs
+EBARA WAVE アリーナおおた|^大田区総合体育館|東京|大田区||A|4000|2012||g
+駒沢オリンピック公園総合運動場体育館|駒沢体育館|東京|世田谷区||A|3500|1964||OgKU
+東京ドームシティ プリズムホール|プリズムホール|東京|文京区|水道橋・後楽園|A|3000|1990||eMv
+幕張メッセ 国際展示場|幕張メッセ/メッセ|千葉|千葉市|幕張|A|20000|1989||eWQOg
+幕張メッセ イベントホール|幕張イベントホール|千葉|千葉市|幕張|A|9000|1989||Wg
+ららアリーナ 東京ベイ|LaLa arena TOKYO-BAY/ららアリーナ|千葉|船橋市||A|10000|2024||hWv
+ちばぎんアリーナ|^千葉ポートアリーナ/ポートアリーナ|千葉|千葉市||A|7500|1991||gW
+東京ベイNKホール|NKホール|千葉|浦安市|舞浜|A|7000|1988|2005|WTv
+GMOアリーナさいたま|^さいたまスーパーアリーナ/SSA/たまアリ/スーパーアリーナ|埼玉|さいたま市|さいたま新都心|A|37000|2000|休2026|sOUg
+横浜アリーナ|横アリ|神奈川|横浜市|新横浜|A|17000|1989||sv
+Kアリーナ横浜|Kアリーナ/ケーアリーナ|神奈川|横浜市|横浜みなとみらい|A|20000|2023||mWvnU
+ぴあアリーナMM|ぴあアリーナ|神奈川|横浜市|横浜みなとみらい|A|12000|2020||mNWvn
+横浜BUNTAI|^横浜文化体育館/文体|神奈川|横浜市|関内|A|5000|1962>2024||gs
+とどろきアリーナ||神奈川|川崎市||A|6500|1995||ghK
+日本トーターグリーンドーム前橋|^ヤマダグリーンドーム前橋/^グリーンドーム前橋/グリーンドーム|群馬|前橋市||A|20000|1990||NUg
+アダストリアみとアリーナ|^水戸市東町運動公園新体育館/みとアリーナ|茨城|水戸市||A|5000|2019||Ngh
+日環アリーナ栃木|^栃木県総合運動公園新体育館|栃木|宇都宮市||A|5000|2021||NgK
+とちぎん・ブレックスアリーナ宇都宮|^ブレックスアリーナ宇都宮/^宇都宮市体育館|栃木|宇都宮市||A|2900|1979||Ngh
+大阪城ホール|城ホール|大阪|大阪市|大阪城公園|A|16000|1983||Ksg
+おおきにアリーナ舞洲|^舞洲アリーナ|大阪|大阪市|大阪ベイエリア|A|7000|1996||NgWhf
+Asueアリーナ大阪|^大阪市中央体育館/^丸善インテックアリーナ大阪|大阪|大阪市|大阪ベイエリア|A|10000|1996||NgKs
+エディオンアリーナ大阪|^大阪府立体育会館/^ボディメーカーコロシアム/府立体育会館|大阪|大阪市|心斎橋・難波|A|8000|1952>1987||Ngs
+インテックス大阪|^大阪国際見本市会場|大阪|大阪市|大阪ベイエリア|A|20000|1985||eWgQ
+東和薬品RACTABドーム|^なみはやドーム|大阪|門真市||A|10000|1996||NUg
+神戸ワールド記念ホール|ワールド記念ホール|兵庫|神戸市|ポートアイランド|A|8000|1984||gW
+ジーライオンアリーナ神戸|GLION ARENA KOBE|兵庫|神戸市||A|10000|2025||NWhv
+にっしんでんきアリーナ京都|^ハンナリーズアリーナ/かたおかアリーナ京都/^ハンナリーズアリーナ/^京都市体育館|京都|京都市||A|2500|1963||Ngh
+滋賀ダイハツアリーナ|滋賀アリーナ|滋賀|大津市||A|5000|2022||Ngh
+和歌山ビッグホエール|ビッグホエール|和歌山|和歌山市||A|8000|1997||gU
+三重県営サンアリーナ|サンアリーナ|三重|伊勢市||A|10000|1994||gUf
+クロコくんホール|^日本ガイシホール/^名古屋レインボーホール/^名古屋市総合体育館/ガイシホール|愛知|名古屋市||A|10000|1987||Ngs
+IGアリーナ|^愛知国際アリーナ|愛知|名古屋市||A|17000|2025||NKh
+愛知県体育館|ドルフィンズアリーナ|愛知|名古屋市||A|7500|1964|2026|gKh
+ポートメッセなごや|^名古屋市国際展示場|愛知|名古屋市||A|20000|1973>2022||eWg
+Aichi Sky Expo|^愛知県国際展示場|愛知|常滑市||A|6500|2019||eWg
+エコパアリーナ||静岡|袋井市||A|10000|2001||gKf
+浜松アリーナ||静岡|浜松市||A|8000|1990||g
+岐阜メモリアルセンター で愛ドーム|で愛ドーム|岐阜|岐阜市||A|4500|1991||gUK
+長野ビッグハット|ビッグハット|長野|長野市||A|10000|1995||gOU
+エムウェーブ|^長野市オリンピック記念アリーナ|長野|長野市||A|15000|1996||gOUf
+朱鷺メッセ|朱鷺メッセ 新潟コンベンションセンター|新潟|新潟市||A|8000|2003||eWg
+アオーレ長岡||新潟|長岡市||A|5000|2012||gdhU
+富山市総合体育館||富山|富山市||A|6000|1999||g
+いしかわ総合スポーツセンター||石川|金沢市||A|5000|2008||g
+石川県産業展示館||石川|金沢市||A|7000|1972||eg
+サンドーム福井||福井|越前市||A|10000|1995||gU
+セキスイハイムスーパーアリーナ|^グランディ・21/^宮城県総合運動公園総合体育館/グランディ21|宮城|利府町||A|7000|1997||NgKf
+ゼビオアリーナ仙台|ゼビオアリーナ|宮城|仙台市||A|6000|2012||Nhvs
+夢メッセみやぎ||宮城|仙台市||A|10000|1995||eWgf
+真駒内セキスイハイムアイスアリーナ|^真駒内アイスアリーナ|北海道|札幌市||A|11000|1970||NgOKf
+北海きたえーる|^北海道立総合体育センター/きたえーる|北海道|札幌市||A|10000|1999||ghs
+広島グリーンアリーナ|^広島県立総合体育館|広島|広島市||A|10000|1962>1993||gK
+広島サンプラザホール|広島サンプラザ|広島|広島市||HA|6000|1985||
+シゲトーアリーナ岡山|^ジップアリーナ岡山/^岡山県総合グラウンド体育館/^桃太郎アリーナ|岡山|岡山市||A|10000|1959>2005||NgK
+出雲ドーム||島根|出雲市||A|12000|1992||gU
+あなぶきアリーナ香川|^香川県立アリーナ|香川|高松市||A|10000|2025||NWgU
+アスティとくしま||徳島|徳島市||A|5000|1993||eg
+愛媛県武道館||愛媛|松山市||A|6500|2003||g
+マリンメッセ福岡A館|マリンメッセ福岡/マリンメッセ|福岡|福岡市|博多・ベイサイド|A|15000|1995||Wge
+マリンメッセ福岡B館||福岡|福岡市|博多・ベイサイド|A|5000|2021||Wge
+福岡国際センター||福岡|福岡市|博多・ベイサイド|A|10000|1981||Wg
+北九州メッセ|^西日本総合展示場新館/^西日本総合展示場|福岡|北九州市||A|10000|1977>1998||eWgs
+SAGAアリーナ||佐賀|佐賀市||A|8400|2023||ghU
+ハピネスアリーナ|長崎スタジアムシティ アリーナ|長崎|長崎市||A|6000|2024||hvM
+グランメッセ熊本||熊本|益城町||A|10000|1998||egf
+西原商会アリーナ|^鹿児島アリーナ|鹿児島|鹿児島市||A|6000|1992||Ng
+沖縄サントリーアリーナ|^沖縄アリーナ|沖縄|沖縄市||A|10000|2021||gh
+沖縄コンベンションセンター||沖縄|宜野湾市||AH|5000|1987||eWg
+NHKホール||東京|渋谷区|渋谷|H|3600|1973||v
+東京国際フォーラム ホールA|国際フォーラム/フォーラムA/国際フォーラムA|東京|千代田区|有楽町・丸の内・日比谷|H|5000|1997||gdeU
+東京国際フォーラム ホールC|フォーラムC/国際フォーラムC|東京|千代田区|有楽町・丸の内・日比谷|H|1500|1997||gde
+中野サンプラザ|サンプラザ/中野サンプラザホール|東京|中野区|中野|H|2222|1973|2023|sUg
+LINE CUBE SHIBUYA|^渋谷公会堂/渋公/^渋谷C.C.Lemonホール/ラインキューブ|東京|渋谷区|渋谷|H|1956|1964>2019||Ng
+東京文化会館||東京|台東区|上野|H|2303|1961|休2026|ctgsK
+サントリーホール||東京|港区|六本木・赤坂|H|2006|1986||cUNvM
+東京オペラシティ コンサートホール|オペラシティ/タケミツメモリアル|東京|新宿区|初台|H|1632|1997||cdMv
+新国立劇場 オペラパレス|新国立劇場|東京|渋谷区|初台|H|1814|1997||tgd
+すみだトリフォニーホール|トリフォニーホール|東京|墨田区|両国・錦糸町|H|1801|1997||cgs
+東京芸術劇場 コンサートホール|東京芸術劇場/芸劇|東京|豊島区|池袋|H|1999|1990||cgd
+昭和女子大学 人見記念講堂|人見記念講堂|東京|世田谷区|三軒茶屋|H|2018|1980||uv
+Bunkamura オーチャードホール|オーチャードホール/Bunkamura|東京|渋谷区|渋谷|H|2150|1989||vNM
+TBS赤坂ACTシアター|^赤坂ACTシアター|東京|港区|六本木・赤坂|H|1324|1995>2008||tvMs
+東急シアターオーブ|シアターオーブ|東京|渋谷区|渋谷|H|1972|2012||tvMdN
+帝国劇場|帝劇|東京|千代田区|有楽町・丸の内・日比谷|H|1897|1911>1966|休2025|tvs
+日生劇場||東京|千代田区|有楽町・丸の内・日比谷|H|1334|1963||tUvsN
+東京宝塚劇場||東京|千代田区|有楽町・丸の内・日比谷|H|2069|1934>2001||tvs
+日比谷公会堂||東京|千代田区|有楽町・丸の内・日比谷|H|2074|1929|休2016|gKs
+I'M A SHOW|アイマショウ|東京|千代田区|有楽町・丸の内・日比谷|HL|398|2022||Mvs
+よみうり大手町ホール||東京|千代田区|有楽町・丸の内・日比谷|H|501|2014||NvMd
+ヒューリックホール東京|^日劇/ヒューリックホール|東京|千代田区|有楽町・丸の内・日比谷|H|886|2018||NvMs
+日本青年館ホール|日本青年館|東京|新宿区|千駄ヶ谷・神宮外苑|H|1249|1925>2017||v
+Kanadevia Hall|^TOKYO DOME CITY HALL/^JCBホール/TDCホール|東京|文京区|水道橋・後楽園|HL|3000|2008||Mvs
+文京シビックホール||東京|文京区|水道橋・後楽園|H|1802|2000||gd
+東京ガーデンシアター|ガーデンシアター|東京|江東区|お台場・有明・豊洲|HA|8000|2020||WMvm
+ゆうぽうとホール|五反田ゆうぽうと/ゆうぽうと|東京|品川区|品川・目黒|H|1800|1982|2015|s
+東京厚生年金会館|厚生年金会館|東京|新宿区|新宿|H|2062|1961|2010|
+新宿コマ劇場|コマ劇場/コマ劇|東京|新宿区|新宿|H|2088|1956|2008|tUv
+新宿文化センター||東京|新宿区|新宿|H|1802|1979||g
+J:COMホール八王子|^オリンパスホール八王子|東京|八王子市||H|2021|1962>2011||NgdM
+府中の森芸術劇場 どりーむホール|府中の森芸術劇場|東京|府中市||H|2027|1991||gK
+立川ステージガーデン||東京|立川市||HA|2500|2020||Mv
+町田市民ホール||東京|町田市||H|862|1978||g
+なかのZERO 大ホール|なかのZERO/中野ZERO|東京|中野区|中野|H|1292|1993||g
+練馬文化センター||東京|練馬区||H|1500|1983||g
+北とぴあ さくらホール|北とぴあ|東京|北区||H|1300|1990||gs
+大田区民ホール・アプリコ|アプリコ|東京|大田区||H|1477|1998||gs
+江戸川区総合文化センター||東京|江戸川区||H|1500|1983|休2026|g
+パルテノン多摩||東京|多摩市||H|1414|1987>2022||gU
+武蔵野市民文化会館||東京|武蔵野市||H|1300|1984||g
+調布市グリーンホール||東京|調布市||H|1300|1977||gs
+浅草公会堂||東京|台東区||H|1082|1977||gs
+ティアラこうとう||東京|江東区||H|1234|1994|休2025|g
+かつしかシンフォニーヒルズ||東京|葛飾区||H|1318|1992||cg
+サンシャイン劇場||東京|豊島区|池袋|H|808|1978||tvM
+東京建物 Brillia HALL|^豊島区立芸術文化劇場/ブリリアホール|東京|豊島区|池袋|H|1300|2019||tNgM
+明治座||東京|中央区||H|1368|1873>1993||tvM
+シアター1010||東京|足立区||H|701|2004||tgMd
+板橋区立文化会館||東京|板橋区||H|1300|1982||g
+杉並公会堂||東京|杉並区||H|1190|1957>2006||cg
+めぐろパーシモンホール||東京|目黒区||H|1200|2002||gK
+パシフィコ横浜 国立大ホール|パシフィコ横浜/パシフィコ/国立大ホール|神奈川|横浜市|横浜みなとみらい|H|5000|1994||eWg
+横浜みなとみらいホール|みなとみらいホール|神奈川|横浜市|横浜みなとみらい|H|2020|1998||cgdM
+神奈川県民ホール|県民ホール|神奈川|横浜市|関内|H|2493|1975|休2025|gW
+神奈川県立音楽堂|県立音楽堂|神奈川|横浜市|関内|H|1054|1954||cg
+KAAT神奈川芸術劇場|KAAT/カート|神奈川|横浜市|関内|H|1200|2011||tg
+横浜市関内ホール|関内ホール|神奈川|横浜市|関内|H|1100|1986||gs
+鎌倉芸術館||神奈川|鎌倉市||H|1500|1993||g
+相模女子大学グリーンホール|^相模原市文化会館/グリーンホール相模大野|神奈川|相模原市||H|1790|1990||Ngs
+カルッツかわさき|^川崎市スポーツ・文化総合センター|神奈川|川崎市|川崎|HA|2000|2017||g
+ミューザ川崎シンフォニーホール|ミューザ川崎/ミューザ|神奈川|川崎市|川崎|H|1997|2004||cUgdM
+大和市文化創造拠点シリウス|シリウス/やまと芸術文化ホール|神奈川|大和市||H|1007|2016||gs
+ハーモニーホール座間||神奈川|座間市||H|1310|1995||g
+茅ヶ崎市民文化会館||神奈川|茅ヶ崎市||H|1200|1980||g
+厚木市文化会館||神奈川|厚木市||H|1400|1978||g
+横須賀芸術劇場||神奈川|横須賀市||H|1806|1994||tgWsU
+小田原三の丸ホール||神奈川|小田原市||H|1200|2021||g
+藤沢市民会館||神奈川|藤沢市||H|1400|1968|休2026|g
+海老名市文化会館||神奈川|海老名市||H|1300|1980||g
+大宮ソニックシティ|ソニックシティ|埼玉|さいたま市|大宮|H|2505|1988||gsM
+川口総合文化センター・リリア|リリア|埼玉|川口市||H|2002|1990||gd
+埼玉会館||埼玉|さいたま市||H|1313|1926>1966||g
+さいたま市文化センター||埼玉|さいたま市||H|2000|1985||g
+ウェスタ川越||埼玉|川越市||H|1712|2015||g
+所沢市民文化センター ミューズ|ミューズ アークホール|埼玉|所沢市||H|2002|1993||cg
+戸田市文化会館||埼玉|戸田市||H|1200|1981||g
+サンシティ越谷市民ホール|越谷サンシティ|埼玉|越谷市||H|1700|1985||g
+三郷市文化会館||埼玉|三郷市||H|1292|1984||g
+熊谷文化創造館 さくらめいと|さくらめいと|埼玉|熊谷市||H|1000|1998||g
+和光市民文化センター サンアゼリア|サンアゼリア|埼玉|和光市||H|1000|1993||g
+正和工業にじいろホール|^春日部市民文化会館|埼玉|春日部市||H|1300|1983||g
+草加市文化会館||埼玉|草加市||H|1198|1972||g
+千葉県文化会館||千葉|千葉市||H|1800|1967||gK
+市川市文化会館||千葉|市川市||H|1950|1985||g
+森のホール21|^松戸市文化会館|千葉|松戸市||H|1955|1993||gKf
+柏市民文化会館||千葉|柏市||H|1300|1972||g
+君津市民文化ホール||千葉|君津市||H|1200|1990||g
+成田国際文化会館||千葉|成田市||H|1200|1975||g
+浦安市文化会館||千葉|浦安市||H|1188|1981||g
+舞浜アンフィシアター|アンフィシアター|千葉|浦安市|舞浜|H|2170|2008>2012||TUvs
+ザ・ヒロサワ・シティ会館|^茨城県立県民文化センター|茨城|水戸市||H|1500|1966||Ng
+水戸市民会館||茨城|水戸市||H|2000|1972>2023||gU
+ノバホール||茨城|つくば市||H|1000|1983||gs
+宇都宮市文化会館||栃木|宇都宮市||H|2000|1980||g
+栃木県総合文化センター||栃木|宇都宮市||H|1600|1991||g
+那須野が原ハーモニーホール||栃木|大田原市||H|1300|1994||cg
+高崎芸術劇場||群馬|高崎市||H|2027|2019||gd
+ベイシア文化ホール|^群馬県民会館|群馬|前橋市||H|2000|1971||Ng
+太田市民会館||群馬|太田市||H|1500|1969>2017||g
+美喜仁桐生文化会館|^桐生市市民文化会館|群馬|桐生市||H|1600|1997||g
+YCC県民文化ホール|^山梨県立県民文化ホール/^コラニー文化ホール|山梨|甲府市||H|2000|1982||Ng
+ホクト文化ホール|^長野県県民文化会館|長野|長野市||H|2173|1983||Ng
+まつもと市民芸術館||長野|松本市||H|1800|1959>2004||tgU
+キッセイ文化ホール|^長野県松本文化会館|長野|松本市||H|2000|1992||Ngf
+サントミューゼ|上田市交流文化芸術センター|長野|上田市||H|1530|2014||g
+新潟県民会館||新潟|新潟市||H|1730|1967||gK
+りゅーとぴあ|新潟市民芸術文化会館|新潟|新潟市||H|1884|1998||cgUK
+新潟テルサ||新潟|新潟市||H|1500|1994||g
+オーバード・ホール|富山市芸術文化ホール|富山|富山市||H|2196|1996|休2025|tgs
+富山県民会館||富山|富山市||H|1105|1964||g
+本多の森 北電ホール|^石川厚生年金会館/^本多の森ホール|石川|金沢市||H|1700|1977||NgK
+金沢歌劇座|^金沢市観光会館|石川|金沢市||H|1896|1962||g
+石川県立音楽堂||石川|金沢市||H|1560|2001||cgd
+フェニックス・プラザ||福井|福井市||H|2000|1985||g
+ハーモニーホールふくい||福井|福井市||H|1456|1997||cg
+アクトシティ浜松 大ホール|アクトシティ浜松/アクトシティ|静岡|浜松市||H|2336|1994||gdM
+静岡市民文化会館||静岡|静岡市||H|1968|1978||g
+グランシップ|静岡県コンベンションアーツセンター|静岡|静岡市||H|4000|1999||egUs
+清水文化会館マリナート|マリナート|静岡|静岡市||H|1500|2012||gW
+富士市文化会館ロゼシアター|ロゼシアター|静岡|富士市||H|1638|1993||g
+沼津市民文化センター||静岡|沼津市||H|1500|1982||g
+三島市民文化会館||静岡|三島市||H|1200|1991||g
+名古屋国際会議場 センチュリーホール|センチュリーホール/名古屋国際会議場|愛知|名古屋市||H|3012|1990|休2025|egK
+愛知県芸術劇場 大ホール|愛知県芸術劇場/愛知芸文|愛知|名古屋市|栄|H|2480|1992||tgdM
+愛知県芸術劇場 コンサートホール|愛知芸文コンサートホール|愛知|名古屋市|栄|H|1800|1992||cgdM
+Niterra日本特殊陶業市民会館 フォレストホール|^日本特殊陶業市民会館 フォレストホール/^名古屋市民会館/^中京大学文化市民会館/特殊陶業市民会館|愛知|名古屋市|金山|H|2291|1972||Ngs
+Niterra日本特殊陶業市民会館 ビレッジホール|^日本特殊陶業市民会館 ビレッジホール/^名古屋市民会館 中ホール|愛知|名古屋市|金山|H|1112|1972||Ngs
+御園座||愛知|名古屋市|栄|H|1300|1896>2018||tvM
+中日劇場||愛知|名古屋市|栄|H|1400|1966|2018|tvM
+刈谷市総合文化センター アイリス||愛知|刈谷市||H|1500|2010||gs
+岡崎市民会館||愛知|岡崎市||H|1500|1967||g
+豊田市民文化会館||愛知|豊田市||H|1500|1975>1981||g
+穂の国とよはし芸術劇場 PLAT|PLAT|愛知|豊橋市||H|778|2013||tgd
+一宮市民会館||愛知|一宮市||H|1500|1974|休2025|g
+春日井市民会館||愛知|春日井市||H|1300|1966||g
+長良川国際会議場||岐阜|岐阜市||H|1700|1995||eg
+ぎふしんフォーラム|^岐阜市民会館|岐阜|岐阜市||H|1500|1967||g
+三重県文化会館||三重|津市||H|1903|1994||g
+四日市市文化会館||三重|四日市市||H|1500|1982||g
+シンフォニアテクノロジー響ホール伊勢|^伊勢市観光文化会館|三重|伊勢市||H|1200|1971||Ng
+フェスティバルホール|大阪フェスティバルホール/フェス|大阪|大阪市|梅田・中之島|H|2700|1958>2013||vdM
+オリックス劇場|^大阪厚生年金会館|大阪|大阪市|心斎橋・難波|H|2400|1968||Nvs
+NHK大阪ホール||大阪|大阪市|大阪城公園|H|1418|2001||vs
+グランキューブ大阪|^大阪府立国際会議場|大阪|大阪市|梅田・中之島|H|2754|2000||egW
+ザ・シンフォニーホール|シンフォニーホール|大阪|大阪市|梅田・中之島|H|1704|1982||cv
+森ノ宮ピロティホール||大阪|大阪市|大阪城公園|H|1068|1979||gs
+梅田芸術劇場 メインホール|^梅田コマ劇場/梅田芸術劇場/梅芸|大阪|大阪市|梅田・中之島|H|1905|1956>1992||tvMs
+梅田芸術劇場 シアター・ドラマシティ|ドラマシティ|大阪|大阪市|梅田・中之島|H|898|1992||tvMs
+SkyシアターMBS||大阪|大阪市|梅田・中之島|H|1200|2024||tNMd
+新歌舞伎座||大阪|大阪市||H|1453|1958>2010||tvMd
+COOL JAPAN PARK OSAKA WWホール|クールジャパンパーク大阪 WWホール|大阪|大阪市|大阪城公園|H|1146|2019||Kvt
+COOL JAPAN PARK OSAKA TTホール|クールジャパンパーク大阪 TTホール|大阪|大阪市|大阪城公園|H|725|2019||Kvt
+住友生命いずみホール|いずみホール|大阪|大阪市|大阪城公園|H|821|1990||cvN
+サンケイホールブリーゼ|ブリーゼ|大阪|大阪市|梅田・中之島|H|912|1952>2008||NvM
+フェニーチェ堺|堺市民芸術文化ホール|大阪|堺市||H|2000|2019||g
+東大阪市文化創造館||大阪|東大阪市||H|1500|2019||g
+枚方市総合文化芸術センター||大阪|枚方市||H|1468|2021||g
+南海浪切ホール|^岸和田市立浪切ホール/浪切ホール|大阪|岸和田市||H|1500|2002||gW
+八尾市文化会館 プリズムホール|八尾プリズムホール|大阪|八尾市||H|1400|1988||g
+豊中市立文化芸術センター||大阪|豊中市||H|1344|2016||g
+吹田市文化会館 メイシアター|メイシアター|大阪|吹田市||H|1400|1985||g
+高槻城公園芸術文化劇場||大阪|高槻市||H|1500|1964>2023||gK
+おにクル|茨木市文化・子育て複合施設|大阪|茨木市||H|1200|2023||g
+神戸国際会館 こくさいホール|神戸国際会館|兵庫|神戸市|三宮|H|2022|1956>1999||vdM
+神戸文化ホール||兵庫|神戸市||H|2043|1973||gs
+神戸ポートピアホール|ポートピアホール|兵庫|神戸市|ポートアイランド|H|1700|1997||Wv
+兵庫県立芸術文化センター|芸文センター|兵庫|西宮市||H|2001|2005||ctgd
+あましんアルカイックホール|尼崎市総合文化センター/アルカイックホール|兵庫|尼崎市||H|1820|1982||Ng
+アクリエひめじ|姫路市文化コンベンションセンター|兵庫|姫路市||H|2010|2021||egs
+宝塚大劇場||兵庫|宝塚市||H|2550|1924>1993||tv
+ロームシアター京都|^京都会館|京都|京都市||H|2005|1960>2016||NgK
+京都コンサートホール||京都|京都市||H|1833|1995||cgUs
+京都劇場||京都|京都市||H|941|1997||tvMd
+KBSホール|京都KBSホール|京都|京都市||H|600|||v
+なら100年会館||奈良|奈良市||H|1476|1999||gUs
+奈良県文化会館||奈良|奈良市||H|1300|1968||g
+DMG MORIやまと郡山城ホール|^やまと郡山城ホール|奈良|大和郡山市||H|1000|2001||g
+びわ湖ホール|滋賀県立芸術劇場 びわ湖ホール|滋賀|大津市||H|1848|1998|休2026|ctgW
+ひこね市文化プラザ||滋賀|彦根市||H|1700|1997||g
+和歌山県民文化会館||和歌山|和歌山市||H|2000|1970||g
+東京エレクトロンホール宮城|^宮城県民会館|宮城|仙台市||H|1590|1964||Ng
+仙台サンプラザホール|仙台サンプラザ|宮城|仙台市||H|2054|1991||
+仙台銀行ホール イズミティ21|イズミティ21|宮城|仙台市||H|1450|1987||Ngs
+日立システムズホール仙台|^仙台市青年文化センター|宮城|仙台市||H|800|1990||Ngd
+電力ホール||宮城|仙台市||H|1000|1960>2002||vM
+トーサイクラシックホール岩手|^岩手県民会館|岩手|盛岡市||H|1991|1973||g
+盛岡市民文化ホール|マリオス|岩手|盛岡市||H|1500|1997||gd
+さくらホールfeat.ツガワ|^北上市文化交流センター さくらホール/さくらホール|岩手|北上市||H|1500|2003||g
+やまぎん県民ホール|^山形県総合文化芸術館|山形|山形市||H|2001|2020||Ngs
+あきた芸術劇場ミルハス|ミルハス|秋田|秋田市||H|2000|2022||g
+リンクステーションホール青森|^青森市文化会館|青森|青森市||H|2031|1982||Ng
+SG GROUP ホールはちのへ|^八戸市公会堂|青森|八戸市||H|1400|1975||g
+弘前市民会館||青森|弘前市||H|1300|1964||gK
+けんしん郡山文化センター|^郡山市民文化センター|福島|郡山市||H|1998|1984||Ng
+いわき芸術文化交流館アリオス|アリオス|福島|いわき市||H|1705|2008||cg
+とうほう・みんなの文化センター|^福島県文化センター|福島|福島市||H|1900|1970||Ng
+札幌文化芸術劇場 hitaru|hitaru/ヒタル|北海道|札幌市|大通|H|2302|2018||tgdM
+札幌コンサートホール Kitara|Kitara/キタラ|北海道|札幌市||H|2008|1997||cgK
+カナモトホール|^札幌市民ホール/^わくわくホリデーホール|北海道|札幌市|大通|H|1500|1958>2008||Ng
+ニトリ文化ホール|^北海道厚生年金会館|北海道|札幌市|大通|H|2300|1971|2018|N
+札幌市教育文化会館|教文|北海道|札幌市|大通|H|1100|1977||g
+道新ホール||北海道|札幌市|大通|H|700|1963|2024|vM
+旭川市民文化会館||北海道|旭川市||H|1500|1975||g
+函館サーモン・まるなまホール|^函館市民会館|北海道|函館市||H|1500|1970||g
+帯広市民文化ホール||北海道|帯広市||H|1400|1989||g
+コーチャンフォー釧路文化ホール|^釧路市民文化会館|北海道|釧路市||H|1500|1979||Ng
+上野学園ホール|^広島県立文化芸術ホール/^広島厚生年金会館/^ALSOKホール|広島|広島市||H|1700|1972||Ng
+広島文化学園HBGホール|^広島市文化交流会館/^広島郵便貯金ホール|広島|広島市||H|2001|1985||Ng
+JMSアステールプラザ|アステールプラザ|広島|広島市||H|1200|1991||Ng
+広島国際会議場 フェニックスホール|フェニックスホール|広島|広島市||H|1504|1955>1989||egK
+ふくやま芸術文化ホール リーデンローズ|リーデンローズ|広島|福山市||H|2003|1994||cg
+呉信用金庫ホール|^呉市文化ホール|広島|呉市||H|1802|1989||g
+東広島芸術文化ホール くらら|くらら|広島|東広島市||H|1200|2016||g
+岡山芸術創造劇場 ハレノワ|ハレノワ|岡山|岡山市||H|1753|2023||tg
+岡山シンフォニーホール||岡山|岡山市||H|2001|1991|休2025|cgM
+倉敷市民会館||岡山|倉敷市||H|1980|1972||g
+とりぎん文化会館|^鳥取県民文化会館|鳥取|鳥取市||H|2000|1993||Ng
+米子コンベンションセンター BiG SHiP|BiG SHiP/ビッグシップ|鳥取|米子市||H|2000|1998||egU
+島根県民会館||島根|松江市||H|1600|1968||g
+周南市文化会館||山口|周南市||H|1800|1982||g
+KDDI維新ホール||山口|山口市||H|2000|2021||Ngd
+下関市民会館||山口|下関市||H|1500|1977||g
+宇部市渡辺翁記念会館|渡辺翁記念会館|山口|宇部市||H|1300|1937||gU
+レクザムホール|^香川県県民ホール/アクトレクザム|香川|高松市||H|2000|1988||NgW
+サンポートホール高松||香川|高松市||H|1500|2004||gWdM
+愛媛県県民文化会館|^ひめぎんホール|愛媛|松山市||H|3000|1986||Ng
+松山市民会館||愛媛|松山市||H|2000|1965||gK
+あわぎんホール|^徳島県郷土文化会館|徳島|徳島市||H|1100|1971||Ng
+鳴門市文化会館||徳島|鳴門市||H|1500|1982|休2021|g
+新来島高知重工ホール|^高知県立県民文化ホール|高知|高知市||H|1500|1976||g
+福岡サンパレス|サンパレス|福岡|福岡市|博多・ベイサイド|H|2316|1981||Wv
+福岡市民会館||福岡|福岡市|天神|H|1770|1963|2025|gK
+アクロス福岡 シンフォニーホール|アクロス福岡/アクロス|福岡|福岡市|天神|H|1867|1995||cgdUM
+北九州ソレイユホール|^九州厚生年金会館|福岡|北九州市||H|2000|1984|休2025|v
+J:COM 北九州芸術劇場|^北九州芸術劇場|福岡|北九州市||H|1269|2003||tgM
+久留米シティプラザ||福岡|久留米市||H|1500|2016||g
+ミズ ウェルビー ホール|^佐賀市文化会館|佐賀|佐賀市||H|1800|1989||g
+ベネックス長崎ブリックホール|^長崎ブリックホール|長崎|長崎市||H|2000|1998||g
+アルカスSASEBO|アルカス佐世保|長崎|佐世保市||H|2000|2001||gs
+熊本城ホール||熊本|熊本市||H|2300|2019||gdM
+市民会館シアーズホーム夢ホール|^熊本市民会館/夢ホール|熊本|熊本市||H|1600|1968||Ng
+熊本県立劇場||熊本|熊本市||H|1800|1982|休2026|g
+iichiko総合文化センター|^大分県立総合文化センター/iichikoグランシアタ|大分|大分市||H|2000|1998||NgM
+ビーコンプラザ|別府国際コンベンションセンター|大分|別府市||H|2400|1995||egU
+宮崎市民文化ホール||宮崎|宮崎市||H|1800|1996||g
+メディキット県民文化センター|^宮崎県立芸術劇場|宮崎|宮崎市||H|1800|1993||Ng
+宝山ホール|^鹿児島県文化センター|鹿児島|鹿児島市||H|1500|1966||Ng
+川商ホール|^鹿児島市民文化ホール|鹿児島|鹿児島市||H|2000|1983||Ng
+那覇文化芸術劇場 なはーと|なはーと|沖縄|那覇市||H|1600|2021||g
+Zepp DiverCity (TOKYO)|Zepp DiverCity/ゼップダイバーシティ/Zeppダイバー|東京|江東区|お台場・有明・豊洲|L|2473|2012||MWv
+Zepp Haneda (TOKYO)|Zepp Haneda/ゼップ羽田/Zepp羽田|東京|大田区||L|2925|2020||MdWv
+Zepp Shinjuku (TOKYO)|Zepp Shinjuku/ゼップ新宿/Zepp新宿|東京|新宿区|新宿|L|1500|2023||Mv
+Zepp Tokyo|ゼップ東京/Zepp東京|東京|江東区|お台場・有明・豊洲|L|2709|1999|2022|MWv
+KT Zepp Yokohama|Zepp Yokohama/ゼップ横浜|神奈川|横浜市|横浜みなとみらい|L|2146|2020||Mvs
+Zepp Osaka Bayside|ゼップ大阪ベイサイド/Zeppベイサイド|大阪|大阪市|大阪ベイエリア|L|2801|2017||Wvs
+Zepp Namba (OSAKA)|Zepp Namba/ゼップなんば/Zeppなんば|大阪|大阪市|心斎橋・難波|L|2530|2012||vs
+Zepp Nagoya|ゼップ名古屋|愛知|名古屋市|名駅|L|1792|2005||v
+Zepp Sapporo|ゼップ札幌|北海道|札幌市|すすきの|L|2009|1998||v
+Zepp Fukuoka|ゼップ福岡|福岡|福岡市|地行浜・ももち|L|1526|2018||MWv
+Zepp Sendai|ゼップ仙台|宮城|仙台市||L|1500|2000|2012|v
+Zepp Osaka|ゼップ大阪|大阪|大阪市|大阪ベイエリア|L|2400|1998|2012|Wv
+Zepp Blue Theater Roppongi|ゼップブルーシアター六本木|東京|港区|六本木・赤坂|L|900|2007|2017|tvx
+豊洲PIT|豊洲ピット|東京|江東区|お台場・有明・豊洲|L|3100|2014||Wv
+新木場STUDIO COAST|スタジオコースト/ageHa|東京|江東区|新木場|L|2400|2002|2022|Wvk
+EX THEATER ROPPONGI|EXシアター六本木/EXシアター|東京|港区|六本木・赤坂|LH|1746|2013||vN
+マイナビBLITZ赤坂|^赤坂BLITZ/赤坂ブリッツ|東京|港区|六本木・赤坂|L|1300|1996>2008|2020|NvMs
+SHIBUYA-AX|渋谷AX|東京|渋谷区|原宿・青山|L|1700|2000|2014|v
+日清パワーステーション|パワステ|東京|新宿区|新宿|L|600|1988|1998|vN
+LIQUIDROOM|リキッドルーム/リキッド|東京|渋谷区|恵比寿・代官山|L|900|1994>2004||vs
+恵比寿 ザ・ガーデンホール|ザ・ガーデンホール/ガーデンホール|東京|目黒区|恵比寿・代官山|LH|1500|1994||vM
+Spotify O-EAST|^SHIBUYA O-EAST/TSUTAYA O-EAST/^SHIBUYA O-EAST/TSUTAYA O-EAST/渋谷O-EAST/O-EAST/^ON AIR EAST|東京|渋谷区|渋谷|L|1300|1991>2003||v
+Spotify O-WEST|^SHIBUYA O-WEST/TSUTAYA O-WEST/^SHIBUYA O-WEST/渋谷O-WEST/O-WEST/^ON AIR WEST|東京|渋谷区|渋谷|L|600|1993||v
+Spotify O-nest|^SHIBUYA O-nest/TSUTAYA O-nest/^SHIBUYA O-nest/渋谷O-nest/O-nest|東京|渋谷区|渋谷|L|250|1996||v
+Spotify O-Crest|^SHIBUYA O-Crest/TSUTAYA O-Crest/^SHIBUYA O-Crest/渋谷O-Crest/O-Crest|東京|渋谷区|渋谷|L|250|2003||v
+渋谷CLUB QUATTRO|渋谷クアトロ/クアトロ|東京|渋谷区|渋谷|L|800|1988||v
+Shibuya WWW|WWW/渋谷WWW|東京|渋谷区|渋谷|L|500|2010||v
+Shibuya WWW X|WWW X/渋谷WWWX|東京|渋谷区|渋谷|L|700|2016||v
+duo MUSIC EXCHANGE|渋谷duo/デュオ|東京|渋谷区|渋谷|L|700|2004||v
+clubasia|渋谷clubasia/クラブエイジア|東京|渋谷区|渋谷|L|300|1996||vk
+渋谷La.mama|ラママ|東京|渋谷区|渋谷|L|250|1982||v
+渋谷eggman|エッグマン|東京|渋谷区|渋谷|L|350|1981||v
+渋谷CYCLONE|サイクロン|東京|渋谷区|渋谷|L|300|1997||v
+渋谷GARRET|ギャレット|東京|渋谷区|渋谷|L|250|2013||v
+渋谷LUSH|ラッシュ|東京|渋谷区|渋谷|L|200|2005||v
+Veats Shibuya|ヴィーツ渋谷|東京|渋谷区|渋谷|L|600|2019||v
+SHIBUYA PLEASURE PLEASURE|^Mt.RAINIER HALL SHIBUYA PLEASURE PLEASURE/渋谷 Mt.RAINIER HALL/^渋谷 Mt.RAINIER HALL/マウントレーニアホール|東京|渋谷区|渋谷|L|300|2010||vxM
+渋谷ストリームホール|STREAM HALL|東京|渋谷区|渋谷|L|700|2018||vMd
+渋谷チェルシーホテル|チェルシーホテル|東京|渋谷区|渋谷|L|250|2003||v
+WOMB|ウーム/渋谷WOMB|東京|渋谷区|渋谷|L|1500|2000||vk
+Harlem|ハーレム/渋谷Harlem|東京|渋谷区|渋谷|L|700|1997||vk
+代官山UNIT|UNIT/ユニット|東京|渋谷区|恵比寿・代官山|L|600|2004||v
+代官山SPACE ODD|SPACE ODD/スペースオッド|東京|渋谷区|恵比寿・代官山|L|400|2014||v
+晴れたら空に豆まいて|晴れ豆|東京|渋谷区|恵比寿・代官山|L|200|2006||vx
+恵比寿天窓.switch|天窓スイッチ|東京|渋谷区|恵比寿・代官山|L|130|2006|2020|v
+原宿アストロホール|アストロホール|東京|渋谷区|原宿・青山|L|400|2000|2017|v
+原宿クロコダイル|クロコダイル|東京|渋谷区|原宿・青山|L|200|1977||vj
+表参道WALL&WALL|WALL&WALL/ウォールアンドウォール|東京|港区|原宿・青山|L|300|2016||vs
+月見ル君想フ|月見る君想ふ|東京|港区|原宿・青山|L|150|2004||v
+BLUE NOTE TOKYO|ブルーノート東京/ブルーノート|東京|港区|原宿・青山|L|300|1988>1998||vjx
+Billboard Live TOKYO|ビルボードライブ東京/ビルボード東京|東京|港区|六本木・赤坂|L|300|2007||vjxMd
+COTTON CLUB|コットンクラブ|東京|千代田区|有楽町・丸の内・日比谷|L|250|2005||vjxMd
+六本木SuperDeluxe|SuperDeluxe/スーパーデラックス|東京|港区|六本木・赤坂|L|300|2002|2019|v
+目黒BLUES ALLEY JAPAN|ブルースアレイ|東京|目黒区|品川・目黒|L|200|1990||vjxs
+新宿PIT INN|ピットイン|東京|新宿区|新宿|L|100|1965>1992||vjx
+新宿LOFT|ロフト/新宿ロフト|東京|新宿区|新宿|L|500|1976>1999||v
+新宿ロフトプラスワン|ロフトプラスワン|東京|新宿区|新宿|L|150|1995>1998||vx
+新宿ReNY|ReNY/リニー|東京|新宿区|新宿|L|700|2014||v
+新宿MARZ|マーズ|東京|新宿区|新宿|L|350|2005||v
+新宿Marble|マーブル|東京|新宿区|新宿|L|250|2004||v
+新宿MOTION|モーション|東京|新宿区|新宿|L|120|2005||v
+新宿ACB HALL|ACB HALL/アシベ|東京|新宿区|新宿|L|300|1968||v
+新宿FACE|新宿フェイス|東京|新宿区|新宿|L|600|2005|2026|vyM
+新宿Antiknock|アンチノック|東京|新宿区|新宿|L|200|1985||v
+新宿Zirco Tokyo|Zirco Tokyo/ジルコ|東京|新宿区|新宿|L|300|2016||v
+新宿Wildside Tokyo|Wildside Tokyo/ワイルドサイド|東京|新宿区|新宿|L|200|2009||v
+新宿red cloth|red cloth/レッドクロス|東京|新宿区|新宿|L|250|2003||v
+ZEROTOKYO|ゼロトーキョー|東京|新宿区|新宿|L|1000|2023||vkM
+下北沢SHELTER|SHELTER/シェルター/下北シェルター|東京|世田谷区|下北沢|L|250|1991||v
+下北沢BASEMENTBAR|BASEMENTBAR/ベースメントバー|東京|世田谷区|下北沢|L|200|1995||v
+下北沢THREE|THREE/スリー|東京|世田谷区|下北沢|L|150|2009||v
+下北沢GARDEN|GARDEN/下北沢ガーデン|東京|世田谷区|下北沢|L|500||2020|v
+下北沢CLUB Que|CLUB Que/クラブキュー|東京|世田谷区|下北沢|L|250|1994||v
+下北沢CLUB251|CLUB251/251|東京|世田谷区|下北沢|L|200|1993||v
+下北沢ERA|ERA/エラ|東京|世田谷区|下北沢|L|200|2002||v
+下北沢MOSAiC|MOSAiC/モザイク|東京|世田谷区|下北沢|L|200|2004||v
+下北沢DaisyBar|DaisyBar/デイジーバー|東京|世田谷区|下北沢|L|200|2005||v
+下北沢440|440/フォーフォーティー|東京|世田谷区|下北沢|L|100|2002||vx
+下北沢ReG|ReG/レグ|東京|世田谷区|下北沢|L|200|2010||v
+下北沢LIVEHOLIC|LIVEHOLIC/ライブホリック|東京|世田谷区|下北沢|L|250|2015||v
+下北沢SPREAD|SPREAD/スプレッド|東京|世田谷区|下北沢|L|150|2020||v
+下北沢Flowers Loft|フラワーズロフト|東京|世田谷区|下北沢|L|200|2020||v
+新代田FEVER|FEVER/フィーバー|東京|世田谷区|下北沢|L|300|2009||vs
+高円寺HIGH|高円寺ハイ|東京|杉並区|高円寺|L|300|2008||v
+高円寺ShowBoat|ショウボート|東京|杉並区|高円寺|L|200|1993||v
+東高円寺U.F.O.CLUB|UFO CLUB/UFOクラブ|東京|杉並区|高円寺|L|150|1996||v
+東高円寺二万電圧|二万電圧/^高円寺20000V|東京|杉並区|高円寺|L|200|1989>2010||v
+高円寺Club ROOTS!|Club ROOTS!/ルーツ|東京|杉並区|高円寺|L|200|2005||v
+吉祥寺CLUB SEATA|CLUB SEATA/クラブシータ|東京|武蔵野市|吉祥寺|L|500|2009||vM
+吉祥寺WARP|WARP/ワープ|東京|武蔵野市|吉祥寺|L|180|1998||v
+吉祥寺Planet K|Planet K/プラネットK|東京|武蔵野市|吉祥寺|L|200|1999>2023||v
+吉祥寺STAR PINE'S CAFE|スターパインズカフェ|東京|武蔵野市|吉祥寺|L|300|1997||vj
+吉祥寺シルバーエレファント|シルエレ|東京|武蔵野市|吉祥寺|L|100|1978||v
+池袋EDGE|EDGE/エッジ|東京|豊島区|池袋|L|300|||v
+池袋harevutai|harevutai/ハレブタイ|東京|豊島区|池袋|L|500|2019||vM
+池袋Live Garage Adm|Adm/アドム|東京|豊島区|池袋|L|300|1991||v
+池袋CYBER|CYBER/サイバー|東京|豊島区|池袋|L|200|||v
+池袋BlackHole|BlackHole/ブラックホール|東京|豊島区|池袋|L|300|||v
+中野MOONSTEP|MOONSTEP/ムーンステップ|東京|中野区|中野|L|200|2006||v
+秋葉原CLUB GOODMAN|CLUB GOODMAN/グッドマン|東京|千代田区|秋葉原|L|250|1996||v
+秋葉原MOGRA|MOGRA/モグラ|東京|千代田区|秋葉原|L|200|2009||vk
+三軒茶屋HEAVEN'S DOOR|HEAVEN'S DOOR/ヘブンズドア|東京|世田谷区|三軒茶屋|L|200|1990||v
+目黒鹿鳴館|鹿鳴館|東京|品川区|品川・目黒|L|300|1980|2025|vs
+品川ステラボール|ステラボール|東京|港区|品川・目黒|LH|1800|2005||vs
+東京キネマ倶楽部|キネマ倶楽部|東京|台東区|鶯谷|L|700|2000||vs
+赤羽ReNY alpha|赤羽ReNY|東京|北区|赤羽|L|600|2019||v
+町田The Play House|The Play House/プレイハウス|東京|町田市||L|300|1983||v
+八王子Match Vox|Match Vox/マッチボックス|東京|八王子市||L|300|||v
+立川BABEL|BABEL/バベル|東京|立川市||L|300|2008||v
+CLUB CITTA'|クラブチッタ/クラブチッタ川崎/チッタ|神奈川|川崎市|川崎|L|1300|1988>2002||vMs
+横浜F.A.D|F.A.D YOKOHAMA/エフエーディー|神奈川|横浜市|関内|L|400|1996||v
+横浜1000 CLUB|1000 CLUB/サウザンドクラブ|神奈川|横浜市|関内|L|1000|2020>2026||v
+横浜7th AVENUE|7th AVENUE/セブンスアベニュー|神奈川|横浜市|関内|L|300|1985||v
+横浜BB street|BB street/BBストリート|神奈川|横浜市|関内|L|200|1997||v
+横浜Thumbs Up|Thumbs Up/サムズアップ|神奈川|横浜市||L|200||2026|vj
+Billboard Live YOKOHAMA|ビルボードライブ横浜|神奈川|横浜市|横浜みなとみらい|L|400|2020||vjxM
+千葉LOOK|LOOK/ルック|千葉|千葉市||L|300|1989||v
+柏PALOOZA|PALOOZA/パルーザ|千葉|柏市||L|300|2009||v
+HEAVEN'S ROCK さいたま新都心 VJ-3|HEAVEN'S ROCKさいたま新都心/ヘブンズロック|埼玉|さいたま市|さいたま新都心|L|600|||v
+西川口Hearts|Hearts/ハーツ|埼玉|川口市||L|300|1999>2007||v
+水戸LIGHT HOUSE|LIGHT HOUSE/ライトハウス|茨城|水戸市||L|300|1989>1998||v
+HEAVEN'S ROCK 宇都宮 VJ-2|HEAVEN'S ROCK宇都宮|栃木|宇都宮市||L|500|2000||v
+高崎club FLEEZ|club FLEEZ/フリーズ|群馬|高崎市||L|500|2004||v
+甲府KAZOO HALL|KAZOO HALL/カズーホール|山梨|甲府市||L|300|2001>2005||v
+なんばHatch|ハッチ|大阪|大阪市|心斎橋・難波|L|1500|2002||vMsW
+心斎橋BIGCAT|BIGCAT/ビッグキャット|大阪|大阪市|心斎橋・難波|L|850|1997||vM
+梅田CLUB QUATTRO|梅田クアトロ|大阪|大阪市|梅田・中之島|L|700|1991>2012||v
+梅田Shangri-La|シャングリラ|大阪|大阪市|梅田・中之島|L|400|2005||v
+umeda TRAD|^梅田AKASO/AKASO/アカソ|大阪|大阪市|梅田・中之島|L|800|2009|2024|v
+梅田Zeela|Zeela/ジーラ|大阪|大阪市|梅田・中之島|L|300|2013||v
+Billboard Live OSAKA|ビルボードライブ大阪|大阪|大阪市|梅田・中之島|L|300|1990>2007||vjxMd
+心斎橋JANUS|Music Club JANUS/ジャニス|大阪|大阪市|心斎橋・難波|L|400|2010||v
+心斎橋club Pangea|Pangea/パンゲア|大阪|大阪市|心斎橋・難波|L|200|2011||v
+心斎橋SUNHALL|SUNHALL/サンホール|大阪|大阪市|心斎橋・難波|L|400|1987>2014||v
+心斎橋OSAKA MUSE|OSAKA MUSE/大阪ミューズ/^心斎橋ミューズホール|大阪|大阪市|心斎橋・難波|L|400|1987||v
+南堀江knave|knave/ネイブ|大阪|大阪市|心斎橋・難波|L|230|2002||v
+ESAKA MUSE|江坂MUSE/江坂ミューズ|大阪|吹田市||L|400|1989||vs
+阿倍野ROCKTOWN|ROCKTOWN/ロックタウン|大阪|大阪市||L|300|2011||v
+十三FANDANGO|FANDANGO/ファンダンゴ|大阪|大阪市||L|300|1986||v
+京都磔磔|磔磔/たくたく|京都|京都市||L|350|1974||v
+拾得|じっとく|京都|京都市||L|150|1973||vj
+KYOTO MUSE|京都MUSE/京都ミューズ/^京都ミューズホール|京都|京都市||L|350|1990||v
+京都METRO|METRO/メトロ|京都|京都市||L|300|1990||vdk
+神戸チキンジョージ|チキンジョージ|兵庫|神戸市|三宮|L|500|1980>2008||v
+神戸太陽と虎|太陽と虎|兵庫|神戸市|三宮|L|300|2010||v
+神戸VARIT.|VARIT./バリット|兵庫|神戸市|三宮|L|300|2004||v
+名古屋DIAMOND HALL|ダイアモンドホール/DIAMOND HALL|愛知|名古屋市|栄|L|1000|1992||v
+名古屋CLUB QUATTRO|名古屋クアトロ|愛知|名古屋市|栄|L|600|1989||vM
+名古屋ElectricLadyLand|E.L.L/エレクトリックレディランド|愛知|名古屋市|大須|L|500|1977>2000||v
+名古屋BOTTOM LINE|ボトムライン|愛知|名古屋市|今池|L|800|1989||v
+名古屋HUCK FINN|ハックフィン|愛知|名古屋市|今池|L|250|1981||v
+名古屋CLUB UPSET|CLUB UPSET/アップセット|愛知|名古屋市|池下|L|300|2005||v
+名古屋APOLLO BASE|APOLLO BASE/アポロベイス/^名古屋APOLLO THEATER|愛知|名古屋市|栄|L|300|2000|2022|v
+新栄HeartLand|^名古屋HeartLand/HeartLand/ハートランド|愛知|名古屋市|新栄|L|300|1984>2015||v
+静岡Sunash|Sunash/サナッシュ|静岡|静岡市||L|400|1997||v
+静岡UMBER|UMBER/アンバー|静岡|静岡市||L|300|2011||v
+浜松窓枠|窓枠/まどわく|静岡|浜松市||L|500|2004>2010||v
+岐阜Club-G|Club-G/クラブG|岐阜|岐阜市||L|300|2004||v
+金沢EIGHT HALL|EIGHT HALL/エイトホール|石川|金沢市||L|700|||v
+金沢AZ|AZ/エーゼット|石川|金沢市||L|300|1992||v
+富山MAIRO|MAIRO/マイロ|富山|富山市||L|500|2000||v
+福井CHOP|CHOP/チョップ|福井|福井市||L|250|1983>1994||v
+新潟LOTS|NIIGATA LOTS/ロッツ|新潟|新潟市||L|700|2003||v
+新潟GOLDEN PIGS RED STAGE|GOLDEN PIGS/ゴールデンピッグス|新潟|新潟市||L|300|2010||v
+新潟CLUB RIVERST|CLUB RIVERST/リバースト|新潟|新潟市||L|180|2008||v
+長野CLUB JUNK BOX|長野ジャンクボックス|長野|長野市||L|385|1999>2021||v
+松本ALECX|ALECX/アレックス|長野|松本市||L|500|||v
+仙台Rensa|Rensa/レンサ|宮城|仙台市||L|700|2011||vM
+仙台darwin|darwin/ダーウィン|宮城|仙台市||L|300|2009||v
+仙台MACANA|MACANA/マカナ|宮城|仙台市||L|300|1996||v
+SENDAI GIGS|仙台GIGS/ギグス|宮城|仙台市||L|1500|2017||v
+仙台CLUB JUNK BOX|仙台ジャンクボックス|宮城|仙台市||L|400|2000|2024|v
+仙台PIT|仙台ピット|宮城|仙台市||L|1500|2016||v
+郡山HIPSHOT JAPAN|HIPSHOT JAPAN/ヒップショットジャパン|福島|郡山市||L|500|1998||v
+いわきclub SONIC|club SONIC/クラブソニック|福島|いわき市||L|400|||v
+盛岡Club Change WAVE|Club Change WAVE/チェンジウェーブ|岩手|盛岡市||L|400|2006>2011||v
+秋田Club SWINDLE|Club SWINDLE/スウィンドル|秋田|秋田市||L|300|2002||v
+青森Quarter|Quarter/クォーター|青森|青森市||L|300|||v
+八戸ROXX|ROXX/ロックス|青森|八戸市||L|400|1989||v
+山形ミュージック昭和Session|昭和セッション|山形|山形市||L|300|||v
+札幌PENNY LANE24|PENNY LANE24/ペニーレーン24/ペニーレーン|北海道|札幌市||L|500|1982>1990||v
+札幌KRAPS HALL|KRAPS HALL/クラップスホール|北海道|札幌市|すすきの|L|200|2001|2019|v
+札幌cube garden|cube garden/キューブガーデン|北海道|札幌市||L|600|2008||v
+札幌BESSIE HALL|BESSIE HALL/ベッシーホール|北海道|札幌市|すすきの|L|250|1986||v
+札幌Sound Lab mole|Sound Lab mole/サウンドラボモール|北海道|札幌市|すすきの|L|300|2006||v
+札幌FACTORY HALL|FACTORY HALL/ファクトリーホール|北海道|札幌市||L|660|||vM
+函館club COCOA|club COCOA/ココア|北海道|函館市||L|300|||v
+旭川CASINO DRIVE|CASINO DRIVE/カジノドライブ|北海道|旭川市||L|300|||v
+広島CLUB QUATTRO|広島クアトロ|広島|広島市||L|800|2001||vM
+広島BLUE LIVE|BLUE LIVE/ブルーライブ|広島|広島市||L|1000|||v
+広島Cave-Be|Cave-Be/ケイヴビー|広島|広島市||L|300|||v
+広島ナミキジャンクション|ナミキジャンクション|広島|広島市||L|300|||v
+広島SECOND CRUTCH|SECOND CRUTCH/セカンドクラッチ|広島|広島市||L|300|1986||v
+岡山CRAZYMAMA KINGDOM|CRAZYMAMA KINGDOM/クレイジーママキングダム|岡山|岡山市||L|800|2007||v
+岡山YEBISU YA PRO|YEBISU YA PRO/エビスヤプロ|岡山|岡山市||L|500|||v
+岡山PEPPERLAND|PEPPERLAND/ペパーランド|岡山|岡山市||L|200|1974||v
+周南RISING HALL|RISING HALL/ライジングホール|山口|周南市||L|500|2015||v
+米子AZTiC laughs|AZTiC laughs/ラフズ|鳥取|米子市||L|300|||v
+松江AZTiC canova|AZTiC canova/カノヴァ|島根|松江市||L|300|||v
+高松festhalle|festhalle/フェストハレ|香川|高松市||L|950|2016||v
+高松DIME|DIME/ダイム|香川|高松市||L|300|||v
+松山W studio RED|W studio RED/ダブルスタジオレッド|愛媛|松山市||L|450|2015||v
+松山サロンキティ|サロンキティ|愛媛|松山市||L|350|1994||v
+徳島club GRINDHOUSE|club GRINDHOUSE/グラインドハウス|徳島|徳島市||L|400|2010||v
+高知X-pt.|X-pt./クロスポイント|高知|高知市||L|350|2006||v
+高知CARAVAN SARY|CARAVAN SARY/キャラバンサライ|高知|高知市||L|400|1981||v
+福岡DRUM LOGOS|DRUM LOGOS/ドラムロゴス|福岡|福岡市|天神|L|1000|||vW
+福岡DRUM Be-1|DRUM Be-1/ドラムビーワン|福岡|福岡市|天神|L|300|||v
+福岡BEAT STATION|BEAT STATION/ビートステーション|福岡|福岡市|天神|L|500|||v
+福岡DRUM SON|DRUM SON/ドラムサン|福岡|福岡市|天神|L|300|||v
+福岡INSA|INSA/インサ|福岡|福岡市|天神|L|300|||v
+福岡UTERO|UTERO/ユーテロ|福岡|福岡市|天神|L|200|2010||v
+福岡Gate's7|Gate's7/ゲイツセブン|福岡|福岡市|博多・ベイサイド|L|600|||vM
+小倉FUSE|FUSE/フューズ|福岡|北九州市||L|400|2006||v
+佐賀GEILS|GEILS/ガイルズ|佐賀|佐賀市||L|300|1980||v
+長崎DRUM Be-7|DRUM Be-7/ドラムビーセブン|長崎|長崎市||L|300|||v
+熊本B.9 V1|熊本B.9/B.9/^DRUM Be-9 V1|熊本|熊本市||L|700|||v
+熊本Django|Django/ジャンゴ|熊本|熊本市||L|300|1994||v
+大分DRUM Be-0|DRUM Be-0/ドラムビーゼロ/^大分DRUM TOPS|大分|大分市||L|300|||v
+宮崎SR BOX|SR BOX/SRボックス|宮崎|宮崎市||L|300||2022|v
+宮崎WEATHER KING|WEATHER KING/ウェザーキング|宮崎|宮崎市||L|200|||v
+鹿児島CAPARVO HALL|CAPARVO HALL/キャパルボホール|鹿児島|鹿児島市||L|700|1999||vM
+鹿児島SR HALL|SR HALL/SRホール|鹿児島|鹿児島市||L|180|1999||v
+那覇Output|Output/アウトプット|沖縄|那覇市||L|300|2012||v
+桜坂セントラル||沖縄|那覇市||L|360|2007||v
+ミュージックタウン音市場|音市場|沖縄|沖縄市||L|1000|2007||gM
+日本製鉄紀尾井ホール|^紀尾井ホール|東京|千代田区||H|800|1995|休2025|cv
+シアターGロッソ|Gロッソ|東京|文京区|水道橋・後楽園|H|700|2009||tTvM
+PARCO劇場|パルコ劇場|東京|渋谷区|渋谷|H|636|1973>2020||tvM
+山野ホール||東京|渋谷区|原宿・青山|H|800|2007|休2024|vs
+日本橋三井ホール||東京|中央区||HL|1000|2010||vMNd
+有楽町よみうりホール|よみうりホール|東京|千代田区|有楽町・丸の内・日比谷|H|1100|1957||vMs
+タワーホール船堀||東京|江戸川区||H|800|1999||gUs
+横浜武道館||神奈川|横浜市|関内|A|3000|2020||gs
+ATCホール||大阪|大阪市|大阪ベイエリア|A|3000|1994||eWvM
+みやこめっせ|^京都市勧業館|京都|京都市||A|3000|1937>1996||egK
+寺田町Fireloop|^天王寺Fireloop/Fireloop/ファイアーループ|大阪|大阪市||L|200|2001>2010||v
+心斎橋VARON|VARON/ヴァロン|大阪|大阪市|心斎橋・難波|L|300|2012||v
+アメリカ村DROP|DROP/ドロップ|大阪|大阪市|心斎橋・難波|L|300|2003||v
+北堀江club vijon|club vijon/ビジョン|大阪|大阪市|心斎橋・難波|L|250|2002||v
+なんばROCKETS|club ROCKETS/ロケッツ|大阪|大阪市|心斎橋・難波|L|400||2016|v
+京都GROWLY|GROWLY/グロウリー|京都|京都市||L|250|2012|2024|v
+京都nano|nano/ナノ|京都|京都市||L|80|2004||v
+京都MOJO|MOJO/モジョ|京都|京都市||L|250|1999||v
+神戸Harbor Studio|Harbor Studio/ハーバースタジオ|兵庫|神戸市||L|600|2016||vW
+神戸クラブ月世界|クラブ月世界/月世界|兵庫|神戸市||L|400|1969>2005||v
+名古屋RAD HALL|RAD HALL/ラドホール|愛知|名古屋市|大須|L|400|||v
+名古屋SPADE BOX|SPADE BOX/スペードボックス|愛知|名古屋市|新栄|L|400|2015||v
+名古屋ell.FITS ALL|ell.FITS ALL/エルフィッツオール|愛知|名古屋市|大須|L|300|2000||v
+名古屋今池TOKUZO|TOKUZO/得三|愛知|名古屋市|今池|L|200|1998||vj
+札幌SPiCE|SPiCE/スパイス/^札幌DUCE SAPPORO/^DUCE SAPPORO|北海道|札幌市|すすきの|L|300|2011||v
+札幌COLONY|COLONY/コロニー|北海道|札幌市|すすきの|L|180|2001||v
+仙台enn 2nd|enn 2nd/エンセカンド|宮城|仙台市||L|300|2010||v
+仙台HooK|HooK SENDAI/フック|宮城|仙台市||L|300|2003|2019|v
+仙台FLYING SON|FLYING SON/フライングソン|宮城|仙台市||L|300|||v
+福岡graf|graf/グラフ|福岡|福岡市|天神|L|200|||v
+福岡Queblick|Queblick/キューブリック|福岡|福岡市||L|250|||v
+福岡the voodoo lounge|voodoo lounge/ブードゥーラウンジ|福岡|福岡市|天神|L|250|1999||vj
+広島LIVE VANQUISH|LIVE VANQUISH/ヴァンキッシュ|広島|広島市||L|450|||v
+広島4.14|4.14/フォーワンフォー|広島|広島市||L|200|||v
+金沢vanvanV4|vanvanV4/バンバンブイフォー|石川|金沢市||L|300|||v
+新潟GOLDEN PIGS BLACK STAGE|GOLDEN PIGS BLACK/ゴールデンピッグスブラック|新潟|新潟市||L|200|||v
+長野LIVE HOUSE J|LIVE HOUSE J/ライブハウスJ|長野|長野市||L|300|1993||v
+松本Sound Hall a.C|Sound Hall a.C/エーシー|長野|松本市||L|300|||v
+浜松FORCE|FORCE/フォース|静岡|浜松市||L|400|||v
+浜松メスカリンドライブ|メスカリンドライブ|静岡|浜松市||L|300|||v
+静岡Freakyshow|Freakyshow/フリーキーショウ|静岡|静岡市||L|150|||v
+岐阜ants|ants/アンツ|岐阜|岐阜市||L|230|2011||v
+四日市CLUB CHAOS|CLUB CHAOS/カオス|三重|四日市市||L|130|1997||v
+富山Soul Power|Soul Power/ソウルパワー|富山|富山市||L|300|||v
+郡山#9|#9/ナンバーナイン|福島|郡山市||L|300|||v
+福島OUTLINE|OUTLINE/アウトライン|福島|福島市||L|300|||v
+宇都宮HELLO DOLLY|HELLO DOLLY/ハロードーリー|栃木|宇都宮市||L|250|1999||v
+つくばPARKDINER|PARKDINER/パークダイナー|茨城|つくば市||L|180|1995>2021||v
+前橋DYVER|DYVER/ダイバー|群馬|前橋市||L|200|2006||v
+HEAVEN'S ROCK 熊谷 VJ-1|HEAVEN'S ROCK熊谷/^熊谷VOGUE|埼玉|熊谷市||L|400|1993||v
+稲毛K's Dream|K's Dream/ケーズドリーム|千葉|千葉市||L|200|1995>2001||v
+柏ALIVE|ALIVE/アライブ|千葉|柏市||L|250|1990||v
+越谷EASYGOINGS|EASYGOINGS/イージーゴーイングス|埼玉|越谷市||L|250|2004||v
+横浜club Lizard|club Lizard/リザード|神奈川|横浜市||L|300|2002|2017|v
+大分T.O.P.S Bitts HALL|T.O.P.S/トップス|大分|大分市||L|400||2025|v
+熊本NAVARO|NAVARO/ナバロ|熊本|熊本市||L|300|||v
+熊本B.9 V2|B.9 V2/^DRUM Be-9 V2|熊本|熊本市||L|300|||v
+長崎Studio Do!|Studio Do!/スタジオドゥ|長崎|長崎市||L|70|1985>2021||v
+Shibuya LOVEZ|渋谷LOVEZ/ラブズ/LOVEZ/シブヤラブズ|東京|渋谷区|渋谷|L|2026|2026||vq
+渋谷Star lounge|Star lounge/スターラウンジ|東京|渋谷区|渋谷|L|250|2010||v
+渋谷HOME|HOME/ホーム|東京|渋谷区|渋谷|L|80|2008||v
+渋谷aube|aube/オーブ|東京|渋谷区|渋谷|L|250|2006||v
+渋谷TAKE OFF 7|TAKE OFF 7/テイクオフセブン|東京|渋谷区|渋谷|L|200|1980>2009||v
+渋谷7th FLOOR|7th FLOOR/セブンスフロア|東京|渋谷区|渋谷|L|150|||vx
+渋谷Milkyway|Milkyway/ミルキーウェイ|東京|渋谷区|渋谷|L|200|2010||v
+渋谷近未来会館|近未来会館|東京|渋谷区|渋谷|L|300|2021||v
+渋谷CLUB CRAWL|CLUB CRAWL/クロール|東京|渋谷区|渋谷|L|200|2005||v
+渋谷R-Lounge|R-Lounge/アールラウンジ|東京|渋谷区|渋谷|L|300|2012||v
+公園通りクラシックス|公園通りクラシックス 渋谷|東京|渋谷区|渋谷|L|100|2016|2025|vx
+JZ Brat SOUND OF TOKYO|JZ Brat/ジェイジーブラット|東京|渋谷区|渋谷|L|200|2001||vjxM
+VUENOS|ヴエノス/渋谷VUENOS|東京|渋谷区|渋谷|L|500|1998|2020|vk
+CIRCUS Tokyo|サーカストーキョー|東京|渋谷区|渋谷|L|300|2015||vk
+恵比寿CreAto|CreAto/クリアート|東京|渋谷区|恵比寿・代官山|L|200|2015||v
+恵比寿BATICA|BATICA/バチカ|東京|渋谷区|恵比寿・代官山|L|120|2011||v
+BLUE NOTE PLACE|ブルーノートプレイス|東京|渋谷区|恵比寿・代官山|L|200|2022||vjxM
+代官山LOOP|LOOP/ループ|東京|渋谷区|恵比寿・代官山|L|150|||v
+白金高輪SELENE b2|SELENE b2/セレネ|東京|港区||L|300|2017||v
+BODY&SOUL|^南青山BODY&SOUL/BODY&SOUL/ボディアンドソウル|東京|渋谷区|渋谷|L|100|1974>2026||vjx
+六本木Alfie|Alfie/アルフィー|東京|港区|六本木・赤坂|L|80|1980||vjx
+赤坂グラフィティ|赤坂graffiti/グラフィティ|東京|港区|六本木・赤坂|L|150|||vx
+新宿NINE SPICES|NINE SPICES/ナインスパイス|東京|新宿区|新宿|L|200|2007||v
+新宿SAMURAI|SAMURAI/サムライ|東京|新宿区|新宿|L|150|2016||v
+新宿club SCIENCE|club SCIENCE/サイエンス|東京|新宿区|新宿|L|300|2015||v
+HOLIDAY SHINJUKU|ホリデー新宿|東京|新宿区|新宿|L|450|2004||v
+新宿SACT!|SACT!/サクト|東京|新宿区|新宿|L|200|||v
+新宿RUIDO K4|RUIDO K4/ルイード|東京|新宿区|新宿|L|300|2005|2020|v
+新大久保EARTHDOM|EARTHDOM/アースダム/^新宿D.O.M|東京|新宿区|新宿|L|200|2006||v
+東京グローブ座|グローブ座|東京|新宿区|新宿|H|700|1988||tUv
+紀伊國屋ホール|新宿紀伊國屋ホール|東京|新宿区|新宿|H|418|1964||tvM
+こくみん共済 coop ホール／スペース・ゼロ|スペース・ゼロ/スペースゼロ/^全労済ホール|東京|渋谷区|新宿|H|550|1989||vM
+下北沢近道|近道|東京|世田谷区|下北沢|L|100|||v
+下北沢Laguna|Laguna/ラグーナ|東京|世田谷区|下北沢|L|200|||v
+下北沢Com.Cafe音倉|音倉/おとくら|東京|世田谷区|下北沢|L|100|||vx
+下北沢LIVE HAUS|LIVE HAUS/ライブハウス下北沢|東京|世田谷区|下北沢|L|90|2020||v
+下北沢ADRIFT|ADRIFT/アドリフト|東京|世田谷区|下北沢|L|150|||v
+下北沢mona records|mona records/モナレコード|東京|世田谷区|下北沢|L|100|2004||vx
+北沢タウンホール||東京|世田谷区|下北沢|H|270|1990||g
+高円寺JIROKICHI|JIROKICHI/次郎吉|東京|杉並区|高円寺|L|100|1975||vj
+高円寺MISSION'S|MISSION'S/ミッションズ|東京|杉並区|高円寺|L|200|||v
+阿佐ヶ谷ロフトA|ロフトA|東京|杉並区||L|150|2008||vx
+荻窪Club Doctor|Club Doctor/クラブドクター|東京|杉並区||L|50|2012||v
+吉祥寺曼荼羅|曼荼羅|東京|武蔵野市|吉祥寺|L|100|1971>1974||vx
+吉祥寺ROCK JOINT GB|ROCK JOINT GB|東京|武蔵野市|吉祥寺|L|200|2008||v
+吉祥寺SOMETIME|SOMETIME/サムタイム|東京|武蔵野市|吉祥寺|L|100|1975||vjx
+池袋手刀|手刀/しゅとう|東京|豊島区|池袋|L|200|2002||v
+池袋Live inn Rosa|Live inn Rosa/ロサ|東京|豊島区|池袋|L|300|2000||v
+大塚Hearts+|Hearts+/ハーツプラス|東京|豊島区||L|200|2012||v
+大塚Deepa|Deepa/ディーパ|東京|豊島区||L|230|2008||v
+中野heavysick ZERO|heavysick ZERO/ヘビーシック|東京|中野区|中野|L|150|2002||v
+秋葉原TwinBox AKIHABARA|TwinBox AKIHABARA/ツインボックス|東京|千代田区|秋葉原|L|200|2012||v
+神田明神ホール||東京|千代田区|秋葉原|H|700|2018||v
+TOKYO FM HALL|エフエムホール|東京|千代田区||H|300|1985||vM
+目黒Live Station|ライブステーション|東京|目黒区|品川・目黒|L|300|1986||v
+町田CLASSIX|CLASSIX/クラシックス|東京|町田市||L|200|2018||v
+町田Nutty's|Nutty's/ナッティーズ|東京|町田市||L|200|2011||v
+八王子RIPS|RIPS/リップス|東京|八王子市||L|222|1998||v
+府中Flight|Flight/フライト|東京|府中市||L|150|1990||v
+浅草花劇場|花劇場|東京|台東区||H|500|2019||vT
+ニューピアホール||東京|港区||H|700|1991||vWs
+両国KFC Hall|KFCホール|東京|墨田区|両国・錦糸町|H|360|2000||vM
+日本橋公会堂|日本橋劇場|東京|中央区||H|450|||g
+日経ホール||東京|千代田区|有楽町・丸の内・日比谷|H|610|2009||vMd
+イイノホール||東京|千代田区||H|500|1960>2011||vMd
+有楽町朝日ホール|朝日ホール|東京|千代田区|有楽町・丸の内・日比谷|H|700|1984||vMs
+王子ホール||東京|中央区||H|315|1992||cvM
+浜離宮朝日ホール||東京|中央区||H|552|1992||cvM
+Hakuju Hall|ハクジュホール|東京|渋谷区||H|300|2003||cvM
+TOPPANホール|^トッパンホール|東京|文京区||H|408|2000||cvM
+第一生命ホール||東京|中央区||H|767|1952>2001||cvMW
+日比谷シアタークリエ|シアタークリエ|東京|千代田区|有楽町・丸の内・日比谷|H|609|2007||tvMs
+Bunkamura シアターコクーン|シアターコクーン|東京|渋谷区|渋谷|H|747|1989|休2023|tvM
+新橋演舞場||東京|中央区||H|1428|1925>1982||tvM
+天王洲 銀河劇場|銀河劇場|東京|品川区|品川・目黒|H|746|1992||tvMW
+東京芸術劇場 プレイハウス||東京|豊島区|池袋|H|834|1990||tgd
+世田谷パブリックシアター||東京|世田谷区|三軒茶屋|H|600|1997||tgdM
+世田谷区民会館||東京|世田谷区||H|1200|1959||g
+渋谷区文化総合センター大和田 さくらホール|さくらホール 渋谷|東京|渋谷区|渋谷|H|735|2010||cg
+品川区立総合区民会館 きゅりあん|きゅりあん|東京|品川区||H|1082|1989||gd
+サンパール荒川||東京|荒川区||H|1200|1975||g
+かめありリリオホール||東京|葛飾区||H|600|1996||gdM
+三鷹市公会堂||東京|三鷹市||H|700|1965||g
+宮地楽器ホール|^小金井市民交流センター|東京|小金井市||H|600|2012||Ngs
+東大和市民会館ハミングホール|ハミングホール|東京|東大和市||H|800|2001||Ng
+タクトホームこもれびGRAFAREホール|^保谷こもれびホール/^西東京市保谷こもれびホール/こもれびホール|東京|西東京市||H|800|1998||g
+八王子市芸術文化会館 いちょうホール|いちょうホール|東京|八王子市||H|800|1994||g
+狛江エコルマホール|エコルマホール|東京|狛江市||H|700|1995||gsM
+たましんRISURUホール|^立川市市民会館|東京|立川市||H|1200|1974||Ng
+清瀬けやきホール||東京|清瀬市||H|500|2010||g
+豊島公会堂||東京|豊島区|池袋|H|800|1952|2016|g
+九段会館||東京|千代田区|九段下|H|1100|1934|2011|U
+青山学院記念館||東京|渋谷区|原宿・青山|A|3000|1964||uv
+ひがしんアリーナ|^墨田区総合体育館|東京|墨田区|両国・錦糸町|A|2000|1967>2010||g
+アリーナ立川立飛||東京|立川市||A|3000|2017||Nhv
+代々木公園 野外ステージ|代々木公園イベント広場 野外ステージ|東京|渋谷区|原宿・青山|O|1000|||Kg
+渋谷club乙-kinoto-|club乙/キノト|東京|渋谷区|渋谷|L|200|||v
+SOUND MUSEUM VISION|VISION/ヴィジョン|東京|渋谷区|渋谷|L|1500|2011||vk
+ATOM TOKYO|ATOM/アトム|東京|渋谷区|渋谷|L|2200|2000||vk
+渋谷ヒカリエホール|ヒカリエホール|東京|渋谷区|渋谷|H|1000|2012||vMde
+THEATER MILANO-Za|シアターミラノ座/ミラノ座|東京|新宿区|新宿|H|900|2023||tvM
+ルミネtheよしもと|ルミネ|東京|新宿区|新宿|H|458|2001||tvMd
+高田馬場AREA|AREA/エリア|東京|新宿区||L|300||2021|v
+高田馬場CLUB PHASE|CLUB PHASE/フェイズ|東京|豊島区||L|300|2001||v
+西永福JAM|JAM/^新宿JAM|東京|杉並区||L|200|1980>2018||v
+六本木ヒルズアリーナ|ヒルズアリーナ|東京|港区|六本木・赤坂|O|1000|2003||vMr
+草月ホール|草月会館ホール|東京|港区|六本木・赤坂|H|500|1977||vM
+博品館劇場|博品館|東京|中央区||H|381|1978||tvM
+ヤマハホール|銀座ヤマハホール|東京|中央区||H|333|1953>2010||cvM
+ビッグサイトTFTホール|^TFTホール/東京ファッションタウン|東京|江東区|お台場・有明・豊洲|H|1000|1996||vMe
+IHIステージアラウンド東京|ステージアラウンド|東京|江東区|お台場・有明・豊洲|H|1300|2017|2024|tUv
+後楽園ホール|後楽園|東京|文京区|水道橋・後楽園|H|1800|1962||yvM
+Mixalive TOKYO|ミクサライブ|東京|豊島区|池袋|H|400|2020|2026|vM
+下北沢ろくでもない夜|ろくでもない夜/^下北沢屋根裏|東京|世田谷区|下北沢|L|150|2015||v
+下北沢風知空知|風知空知/ふうちくうち|東京|世田谷区|下北沢|L|100|||vx
+本多劇場|下北沢本多劇場|東京|世田谷区|下北沢|H|386|1982||tv
+ザ・スズナリ|スズナリ|東京|世田谷区|下北沢|H|116|1981||tv
+三軒茶屋GRAPEFRUIT MOON|GRAPEFRUIT MOON/グレープフルーツムーン|東京|世田谷区|三軒茶屋|L|80|2000||v
+品川プリンスホテル クラブeX|クラブeX|東京|港区|品川・目黒|H|500|2009||vMU
+日本大学カザルスホール|^カザルスホール/お茶の水カザルスホール|東京|千代田区||H|511|1987|2010|cv
+上野恩賜公園野外ステージ|水上音楽堂/上野野音|東京|台東区||O|1100|1953>2008||Kg
+青山円形劇場|こどもの城 青山円形劇場|東京|渋谷区|原宿・青山|H|370|1985|2015|tUg
+ひの煉瓦ホール|^日野市民会館|東京|日野市||H|1100|1985||g
+FOSTERホール|^KOTORIホール/^昭島市民会館 KOTORIホール/KOTORIホール/コトリホール|東京|昭島市||H|1200|1982||Ng
+福生市民会館||東京|福生市||H|1300|1977||g
+ルネこだいら|小平市民文化会館|東京|小平市||H|1300|1993||g
+渋谷DESEO|DESEO/デセオ|東京|渋谷区|渋谷|L|250|1998>2018||v
+渋谷RUBY ROOM|RUBY ROOM/ルビールーム|東京|渋谷区|渋谷|L|100|2002||v
+渋谷gee-ge.|gee-ge./ジージ|東京|渋谷区|渋谷|L|150|2010||v
+東京国際フォーラム ホールB7|ホールB7|東京|千代田区|有楽町・丸の内・日比谷|H|800|1997||gd
+新横浜NEW SIDE BEACH!!|NEW SIDE BEACH/ニューサイドビーチ|神奈川|横浜市||L|300|||v
+横浜ベイホール|BAY HALL/ベイホール|神奈川|横浜市||L|1000|1995||vW
+横浜ランドマークホール|ランドマークホール|神奈川|横浜市|横浜みなとみらい|H|600|1993||vM
+横浜にぎわい座|にぎわい座|神奈川|横浜市||H|391|2002||tg
+神奈川県立青少年センター|青少年センター|神奈川|横浜市||H|800|1962||g
+横浜赤レンガ倉庫 イベント広場|赤レンガ倉庫/赤レンガパーク|神奈川|横浜市|横浜みなとみらい|O|5000|2002||WgQ
+臨港パーク|横浜臨港パーク|神奈川|横浜市|横浜みなとみらい|O|10000|1989||WKg
+大さん橋ホール|横浜港大さん橋ホール|神奈川|横浜市||H|1000|2002||gWU
+横浜国際プール|横浜国際プール メインアリーナ|神奈川|横浜市||A|5000|1998|休2026|gy
+ニッパツ三ツ沢球技場|三ツ沢球技場|神奈川|横浜市||S|15000|1955||NFhgK
+相模原市民会館||神奈川|相模原市||H|1300|1965||g
+ほねごり杜のホールはしもと|^杜のホールはしもと/もりのホールはしもと|神奈川|相模原市||H|560|2001||gMs
+ひらしん平塚文化芸術ホール|^平塚市民センター|神奈川|平塚市||H|1200|2022||Ng
+本厚木Thunder Snake|Thunder Snake/サンダースネーク|神奈川|厚木市||L|200|2002||v
+NACK5スタジアム大宮|大宮公園サッカー場|埼玉|さいたま市||S|15500|1960>2007||NFhgK
+浦和駒場スタジアム|駒場スタジアム|埼玉|さいたま市||S|21500|1967||Fhg
+サイデン化学アリーナさいたま|^さいたま市記念総合体育館|埼玉|さいたま市||A|3000|2003||gy
+あげお富士住建ホール|^上尾市文化センター|埼玉|上尾市||H|1050|1972||g
+朝霞市民会館 ゆめぱれす|ゆめぱれす|埼玉|朝霞市||H|922|1976||g
+久喜総合文化会館||埼玉|久喜市||H|1200|1987||g
+クレアこうのす|クレア鴻巣/鴻巣市文化センター|埼玉|鴻巣市||H|1292|2000||g
+キラリ☆ふじみ|富士見市民文化会館/キラリふじみ|埼玉|富士見市||H|800|2002||g
+フクダ電子アリーナ|フクアリ|千葉|千葉市||S|18500|2005||NFhgs
+三協フロンテア柏スタジアム|日立柏サッカー場|千葉|柏市||S|15000|1985||NFhv
+幕張海浜公園|幕張ビーチ|千葉|千葉市||O|50000|1987||KWQg
+船橋市民文化ホール||千葉|船橋市||H|1000|1978||g
+船橋アリーナ||千葉|船橋市||A|4000|1993||gy
+市原市市民会館||千葉|市原市||H|1500|1974||g
+佐倉ハーモニーホール|^佐倉市民音楽ホール|千葉|佐倉市||H|667|1984||g
+八千代市市民会館||千葉|八千代市||H|1300|1973||g
+ケーズデンキスタジアム水戸|水戸市立競技場|茨城|水戸市||S|12000|1987>2009||NFhg
+クラフトシビックホール土浦|^土浦市民会館|茨城|土浦市||H|1200|1969||g
+ひたちなか市文化会館||茨城|ひたちなか市||H|1500|1984||g
+カンセキスタジアムとちぎ|栃木県総合運動公園陸上競技場|栃木|宇都宮市||S|25000|2020||NFhg
+小山市立文化センター||栃木|小山市||H|1012|1978||g
+ALSOKぐんまアリーナ|ぐんまアリーナ/群馬県総合スポーツセンター|群馬|前橋市||A|5000|1996||Ngy
+正田醤油スタジアム群馬|群馬県立敷島公園陸上競技場|群馬|前橋市||S|15000|1951||NFhgK
+昌賢学園まえばしホール|^前橋市民文化会館|群馬|前橋市||H|1500|1982||g
+メガネのイタガキ文化ホール伊勢崎|^伊勢崎市文化会館|群馬|伊勢崎市||H|1500|1981||g
+群馬音楽センター||群馬|高崎市||H|1900|1961||gU
+長岡市立劇場||新潟|長岡市||H|1500|1973||g
+長岡リリックホール|リリックホール|新潟|長岡市||H|700|1996||cg
+ハードオフエコスタジアム新潟|新潟県立野球場|新潟|新潟市||S|30000|2009||Nbg
+新潟市産業振興センター||新潟|新潟市||A|5000|1987||ge
+上越文化会館||新潟|上越市||H|1500|1978||g
+上越EARTH|EARTH/アース|新潟|上越市||L|200|2005||v
+長野ネオンホール|ネオンホール|長野|長野市||L|60|||v
+長野市芸術館||長野|長野市||H|1300|2016||g
+茅野市民館||長野|茅野市||H|780|2005||gd
+サンプロ アルウィン|松本平広域公園総合球技場/アルウィン|長野|松本市||S|20000|2001||NFhg
+飯田文化会館||長野|飯田市||H|1294|1972||g
+伊那文化会館||長野|伊那市||H|1300|1988||g
+LIVE ROXY SHIZUOKA|ROXY静岡/ロキシー|静岡|静岡市||L|300|2018||v
+静岡SOUND SHOWER ark|SOUND SHOWER ark/サウンドシャワーアーク|静岡|静岡市||L|300|||v
+IAIスタジアム日本平|日本平スタジアム|静岡|静岡市||S|20000|1991||NFhg
+ヤマハスタジアム|ヤマハスタジアム 磐田|静岡|磐田市||S|15000|1978||Fhv
+焼津市文化センター||静岡|焼津市||H|1200|1985||g
+豊橋club KNOT|club KNOT/クラブノット|愛知|豊橋市||L|300|2008||v
+アイプラザ豊橋||愛知|豊橋市||H|1469|1976||g
+豊橋市公会堂||愛知|豊橋市||H|601|1931||g
+岡崎CAM HALL|CAM HALL/カムホール|愛知|岡崎市||L|300|||v
+名古屋CLUB ROCK'N'ROLL|ロックンロール|愛知|名古屋市||L|150|1992||v
+新栄Shangri-La|名古屋Shangri-La/新栄シャングリラ|愛知|名古屋市|新栄|L|360|2022||v
+新栄DAYTRIVE|DAYTRIVE/デイトライブ|愛知|名古屋市||L|300|||v
+名古屋ReNY limited|ReNY limited|愛知|名古屋市|栄|L|780|2017||v
+名古屋ell.SIZE|ell.SIZE/エルサイズ|愛知|名古屋市||L|250|2007||v
+名古屋Party'z|Party'z/パーティーズ|愛知|名古屋市||L|300|2011||v
+ウインクあいち|愛知県産業労働センター|愛知|名古屋市||H|800|2009||gsM
+岡谷鋼機名古屋公会堂|^名古屋市公会堂|愛知|名古屋市||H|2000|1930||gK
+名古屋市芸術創造センター|芸術創造センター|愛知|名古屋市||H|600|1983||g
+愛・地球博記念公園|モリコロパーク|愛知|長久手市||O|20000|2006||KgQ
+東海市芸術劇場||愛知|東海市||H|1000|2015||gM
+瀧上工業雁宿ホール|^雁宿ホール/半田市福祉文化会館|愛知|半田市||H|1200|1988||g
+へきしんギャラクシープラザ|^安城市文化センター|愛知|安城市||H|502|1981||g
+バロー文化ホール|多治見市文化会館|岐阜|多治見市||H|1300|1981||Ng
+可児市文化創造センター ala|ala/アーラ|岐阜|可児市||H|1000|2002||g
+大垣市民会館||岐阜|大垣市||H|1500|1968|2024|g
+関市文化会館||岐阜|関市||H|1200|1966>1978||g
+松阪M'AXA|M'AXA/マクサ|三重|松阪市||L|300|1994||v
+NTNシティホール|桑名市民会館|三重|桑名市||H|1400|1967||Ng
+鈴鹿市文化会館||三重|鈴鹿市||H|466|1988||g
+クラギ文化ホール|松阪市民文化会館|三重|松阪市||H|1300|1982||Ng
+金沢GOLD CREEK|GOLD CREEK/ゴールドクリーク|石川|金沢市||L|200|||v
+金沢もっきりや|もっきりや|石川|金沢市||L|60|1971||vjx
+金沢市文化ホール||石川|金沢市||H|899|1982||g
+團十郎芸術劇場うらら|^こまつ芸術劇場うらら/うらら|石川|小松市||H|800|2004||g
+黒部市国際文化センター コラーレ|コラーレ|富山|黒部市||H|900|1995||g
+心斎橋FANJ|FANJ/ファンジ/心斎橋ファンジ|大阪|大阪市|心斎橋・難波|L|200|||v
+FANJ twice|ファンジツイス|大阪|大阪市|心斎橋・難波|L|300|||v
+南堀江SOCORE FACTORY|SOCORE FACTORY/ソコラファクトリー|大阪|大阪市|心斎橋・難波|L|300|2014||v
+心斎橋BRONZE|BRONZE/ブロンズ|大阪|大阪市|心斎橋・難波|L|200|2014||v
+心斎橋hills パン工場|hillsパン工場/ヒルズパン工場|大阪|大阪市|心斎橋・難波|L|250|2003||v
+心斎橋KING COBRA|KING COBRA/キングコブラ|大阪|大阪市|心斎橋・難波|L|300|||v
+心斎橋CONPASS|CONPASS/コンパス|大阪|大阪市|心斎橋・難波|L|300|2012||v
+YES THEATER|イエスシアター|大阪|大阪市|心斎橋・難波|H|324|2015||vM
+大阪松竹座|松竹座|大阪|大阪市|心斎橋・難波|H|1000|1923>1997|2026|tv
+なんばグランド花月|NGK|大阪|大阪市|心斎橋・難波|H|858|1987||tv
+国立文楽劇場|文楽劇場|大阪|大阪市||H|753|1984||tg
+梅田NOON+CAFE|NOON+CAFE/ヌーン|大阪|大阪市|梅田・中之島|L|300|||vk
+HEP HALL|HEPホール|大阪|大阪市|梅田・中之島|H|300|1998||vM
+大阪四季劇場|四季劇場 大阪|大阪|大阪市|梅田・中之島|H|1200|2005||tvM
+堂島リバーフォーラム||大阪|大阪市|梅田・中之島|H|2100|2008||vW
+ABCホール||大阪|大阪市|梅田・中之島|H|300|1966>2008||vM
+大阪市中央公会堂|中之島公会堂|大阪|大阪市|梅田・中之島|H|1100|1918||gKW
+COOL JAPAN PARK OSAKA SSホール|SSホール|大阪|大阪市|大阪城公園|H|700|2019||vK
+シアターBRAVA!|^MBS劇場|大阪|大阪市|大阪城公園|H|1100|1999|2016|tv
+IMPホール|松下IMPホール|大阪|大阪市|大阪城公園|H|857|1990||vM
+YANMAR HANASAKA STADIUM|^ヨドコウ桜スタジアム/桜スタジアム/長居球技場|大阪|大阪市||S|25000|1987>2021||NFhgK
+服部緑地野外音楽堂|服部緑地 野音|大阪|豊中市||O|3000|1991||Kg
+神戸ART HOUSE|ART HOUSE/アートハウス|兵庫|神戸市||L|220|1985||v
+姫路Beta|Beta/ベータ|兵庫|姫路市||L|180|1995||v
+ほっともっとフィールド神戸|^グリーンスタジアム神戸/^スカイマークスタジアム|兵庫|神戸市||S|35000|1988||NbgK
+メリケンパーク||兵庫|神戸市||O|10000|1987||WKg
+神戸国際展示場||兵庫|神戸市||A|5000|1981||geW
+姫路市文化センター||兵庫|姫路市||H|1600|1972|2021|g
+加古川市民会館||兵庫|加古川市||H|1500|1973||g
+明石市立市民会館 アワーズホール|アワーズホール|兵庫|明石市||H|1000|1971||Ng
+三田市総合文化センター 郷の音ホール|郷の音ホール|兵庫|三田市||H|1200|2007||g
+いたみホール|伊丹市立文化会館|兵庫|伊丹市||H|1200|1998||g
+京都VOXhall|VOXhall/ヴォックスホール|京都|京都市||L|200|1980|2020|v
+京都都雅都雅|都雅都雅/とがとが|京都|京都市||L|200|1992||v
+京都UrBANGUILD|UrBANGUILD/アバンギルド|京都|京都市||L|150|2006||v
+京都RAG|LIVE SPOT RAG/ラグ|京都|京都市||L|150|1981>1988||vj
+南座|京都四條南座|京都|京都市||H|1000|1929>2018||tv
+京都府立府民ホール アルティ|アルティ|京都|京都市||H|500|1988||g
+たけびしスタジアム京都|西京極陸上競技場|京都|京都市||S|20000|1942||NFg
+島津アリーナ京都|京都府立体育館|京都|京都市||A|8000|1971||Ngy
+長岡京記念文化会館||京都|長岡京市||H|1200|1988||g
+宇治市文化会館||京都|宇治市||H|1400|1984||g
+舞鶴市総合文化会館||京都|舞鶴市||H|1500|1983||g
+奈良NEVERLAND|NEVERLAND/ネバーランド|奈良|奈良市||L|230|1996||v
+橿原文化会館||奈良|橿原市||H|1300|1982||g
+和歌山SHELTER|和歌山シェルター|和歌山|和歌山市||L|400|2012||v
+和歌山CLUB GATE|CLUB GATE/ゲート|和歌山|和歌山市||L|250|1998>2019||v
+紀南文化会館||和歌山|田辺市||H|1200|1984|休2026|g
+烏丸半島|イナズマロック フェス 会場/FEST. INAZUMA/イナズマロック フェス|滋賀|草津市||O|30000|||WKgQ
+守山市民ホール||滋賀|守山市||H|1300|1986||g
+栗東芸術文化会館さきら|さきら|滋賀|栗東市||H|800|1999||g
+長浜文化芸術会館||滋賀|長浜市||H|458|1975||g
+札幌KLUB COUNTER ACTION|COUNTER ACTION/カウンターアクション|北海道|札幌市|すすきの|L|250|1995||v
+札幌SUSUKINO 810|SUSUKINO 810/810|北海道|札幌市|すすきの|L|300|||v
+札幌HALL SPIRITUAL LOUNGE|SPIRITUAL LOUNGE/スピリチュアルラウンジ|北海道|札幌市||L|300|2003>2025||v
+札幌Sound Crue|Sound Crue/サウンドクルー|北海道|札幌市||L|200|||v
+札幌共済ホール|共済ホール|北海道|札幌市||H|650|1967||vM
+札幌芸術の森 野外ステージ|芸術の森|北海道|札幌市||O|7500|1990>2004||Kgf
+つどーむ|札幌コミュニティドーム|北海道|札幌市||A|5000|1997||gUf
+函館サーモン・まるなまアリーナ|^函館アリーナ|北海道|函館市||A|5000|2015||gy
+北見芸術文化ホール||北海道|北見市||H|576|1998||g
+仙台enn 3rd|enn 3rd/エン サード|宮城|仙台市||L|300|2010||v
+仙台retro Back Page|retro Back Page/レトロバックページ|宮城|仙台市||L|200|1983||v
+川内萩ホール|東北大学百周年記念会館|宮城|仙台市||H|1235|1960>2008||uc
+マルホンまきあーとテラス|石巻市複合文化施設|宮城|石巻市||H|1250|2021||Ng
+the five morioka|盛岡the five morioka/ファイブ|岩手|盛岡市||L|200|2014||v
+SWS東日本シビックホール一関|^一関文化センター|岩手|一関市||H|1200|1984||g
+奥州市文化会館 Zホール|Zホール|岩手|奥州市||H|1500|1992||g
+秋田LIVE SPOT 2000|LIVE SPOT 2000|秋田|秋田市||L|200|||v
+CNAアリーナ★あきた|秋田市立体育館|秋田|秋田市||A|5000|1994||NgyU
+弘前Mag-Net|Mag-Net/マグネット|青森|弘前市||L|200|||v
+マエダアリーナ|新青森県総合運動公園 マエダアリーナ|青森|青森市||A|5000|2003||Ngy
+酒田hope|hope/ホープ|山形|酒田市||L|150|2011||v
+酒田市民会館 希望ホール|希望ホール|山形|酒田市||H|1300|1962>2004||g
+荘銀タクト鶴岡|鶴岡市文化会館|山形|鶴岡市||H|1120|1971>2018||NgU
+NDソフトスタジアム山形|山形県総合運動公園陸上競技場|山形|天童市||S|20000|1991||NFhg
+山形Sandinista|Sandinista/サンディニスタ|山形|山形市||L|200|||v
+山形市民会館||山形|山形市||H|1200|1973||g
+會津風雅堂||福島|会津若松市||H|1700|1994||g
+白河文化交流館 コミネス|コミネス|福島|白河市||H|1100|2016||g
+広島BACK BEAT|BACK BEAT/バックビート|広島|広島市||L|300|2008||v
+広島Live Juke|Live Juke/ライブジューク|広島|広島市||L|200|2010||v
+広島SIX ONE Live STAR|SIX ONE/シックスワン|広島|広島市||L|220|2023||v
+三原市芸術文化センター ポポロ|ポポロ|広島|三原市||H|1200|2007||g
+岡山IMAGE|IMAGE/イマージュ|岡山|岡山市||L|300|||v
+岡山MO:GLA|MO:GLA/岡山モグラ|岡山|岡山市||L|200|||v
+倉敷市芸文館|芸文館|岡山|倉敷市||H|880|1993||g
+倉敷マスカットスタジアム|マスカットスタジアム|岡山|倉敷市||S|30000|1995||bg
+JFE晴れの国スタジアム|^シティライトスタジアム/岡山県総合グラウンド陸上競技場|岡山|岡山市||S|20000|1957>2003||NFhgK
+津山文化センター||岡山|津山市||H|1200|1966||g
+グラントワ|島根県芸術文化センター|島根|益田市||H|1500|2005||gU
+倉吉未来中心||鳥取|倉吉市||H|1500|2001||g
+山口きらら博記念公園|きらら浜|山口|山口市||O|30000|2002||WKg
+海峡メッセ下関||山口|下関市||A|3000|1996||geW
+シンフォニア岩国||山口|岩国市||H|1200|1996||cg
+山口市民会館||山口|山口市||H|1400|1971||g
+高松MONSTER|MONSTER/モンスター|香川|高松市||L|500|2011||v
+高松TOONICE|TOONICE/トゥーナイス|香川|高松市||L|300|||v
+国営讃岐まんのう公園|まんのう公園|香川|まんのう町||O|20000|1998||KgfQ
+丸亀市綾歌総合文化会館 アイレックス|アイレックス|香川|丸亀市||H|1000|1996||g
+今治市公会堂||愛媛|今治市||H|1200|1958||g
+宇和島市立南予文化会館|南予文化会館|愛媛|宇和島市||H|1200|1987|休2024|g
+徳島jitterbug|jitterbug/ジッターバグ|徳島|徳島市||L|200|||v
+徳島CROWBAR|CROWBAR/クローバー|徳島|徳島市||L|200|2004||v
+阿南市文化会館 夢ホール|阿南夢ホール|徳島|阿南市||H|693|1999||g
+高知BAY5 SQUARE|BAY5 SQUARE/ベイファイブ|高知|高知市||L|500|||v
+高知市文化プラザ かるぽーと|かるぽーと|高知|高知市||H|1500|2002||g
+博多座||福岡|福岡市|博多・ベイサイド|H|1500|1999||tvd
+クラフティア劇場|^キャナルシティ劇場/キャナルシティ|福岡|福岡市|博多・ベイサイド|H|1100|1996||tvM
+福岡Early Believers|Early Believers/アーリービリーバーズ|福岡|福岡市|天神|L|300|||v
+福岡Kieth Flack|Kieth Flack/キースフラック|福岡|福岡市|天神|L|200|1994||v
+イムズホール||福岡|福岡市|天神|H|300|1989|2021|vM
+照葉積水ハウスアリーナ|アイランドシティ照葉/照葉アリーナ|福岡|福岡市||A|5000|2018||Nhgy
+大野城まどかぴあ|まどかぴあ|福岡|大野城市||H|1000|1996||g
+響ホール|北九州市立響ホール|福岡|北九州市||H|720|1993||cg
+ミクニワールドスタジアム北九州|北九州スタジアム|福岡|北九州市||S|15000|2017||NFhgW
+佐賀RAG-G|RAG-G/ラグジー|佐賀|佐賀市||L|200|||v
+長崎市公会堂||長崎|長崎市||H|1700|1962|2015|g
+諫早文化会館||長崎|諫早市||H|1300|1980||g
+えがお健康スタジアム|熊本県民総合運動公園陸上競技場|熊本|熊本市||S|30000|1998||NFhg
+大分Club SPOT|Club SPOT/スポット|大分|大分市||L|200|1989||v
+宮崎LAZARUS|LAZARUS/ラザルス|宮崎|宮崎市||L|200|2021||v
+ひなたサンマリンスタジアム宮崎|サンマリンスタジアム|宮崎|宮崎市||S|30000|2001||NbgK
+都城市総合文化ホール||宮崎|都城市||H|1500|2006||g
+鹿児島LIVE HEAVEN|LIVE HEAVEN/ライブヘブン|鹿児島|鹿児島市||L|300|||v
+みやまコンセール|霧島国際音楽ホール|鹿児島|霧島市||H|800|1994||cgf
+白波スタジアム|鹿児島県立鴨池陸上競技場|鹿児島|鹿児島市||S|20000|1970||NFhg
+那覇G-shelter|G-shelter/ジーシェルター|沖縄|那覇市||L|200|||v
+桜坂劇場|桜坂|沖縄|那覇市||H|300|1952>2005||v
+国立劇場おきなわ||沖縄|浦添市||H|630|2004||tg
+沖縄セルラースタジアム那覇|那覇市営奥武山野球場|沖縄|那覇市||S|30000|1960>2010||NbgK
+宜野湾海浜公園 屋外劇場|宜野湾 野外劇場|沖縄|宜野湾市||O|5000|1987||WKg
+アイム・ユニバース てだこホール|^浦添市てだこホール/^てだこホール/浦添市てだこホール|沖縄|浦添市||H|1000|2007||g
+名護市民会館||沖縄|名護市||H|1100|1985||g
+SKE48劇場|^SUNSHINE STUDIO/サンシャインサカエ|愛知|名古屋市|栄|H|299|2008>2012||dMv
+愛知厚生年金会館||愛知|名古屋市||H|1666|1980|2008|
+名古屋文理大学文化フォーラム|稲沢市民会館|愛知|稲沢市||H|1304|1995||Ng
+小牧市市民会館|小牧市民会館|愛知|小牧市||H|1334|1971||g
+Home&nicoホール|江南市民文化会館|愛知|江南市||H|1400|1984||Ng
+LIVEHOUSE SOUNDNOTE NAGOYA|SOUNDNOTE/サウンドノート|愛知|名古屋市||L|150|2013||v
+新潟フェイズ|NIIGATA PHASE|新潟|新潟市||L|1200|1992|2007|vW
+新潟市音楽文化会館||新潟|新潟市||H|530|1977||gc
+犬山市民文化会館||愛知|犬山市||H|1220|1982||g
+長久手市文化の家|^長久手町文化の家/文化の家|愛知|長久手市||H|717|1998||g
+長野市民会館||長野|長野市||H|1816|1961|2011|g
+静岡音楽館AOI|AOI/アオイ|静岡|静岡市||H|618|1995||gcsM
+軽井沢大賀ホール|大賀ホール|長野|軽井沢町||H|784|2005||cU
+サラマンカホール|岐阜県県民ふれあい会館コンサートホール|岐阜|岐阜市||H|708|1994||gcf
+柏崎市文化会館アルフォーレ|アルフォーレ|新潟|柏崎市||H|1102|2012||g
+静岡県草薙総合運動場体育館 このはなアリーナ|このはなアリーナ/^静岡草薙体育館/草薙体育館|静岡|静岡市||A|4000|1966>2015||gysK
+福井市文化会館||福井|福井市||H|1162|1968|2021|g
+加賀市文化会館|カモナホール|石川|加賀市||H|1426|1979||gf
+ライフポートとよはし||愛知|豊橋市||H|1000|1994||gfW
+三井住友海上しらかわホール|しらかわホール/^住友海上しらかわホール|愛知|名古屋市||H|633|1994|2024|cvs
+COMTEC PORTBASE|PORTBASE/ポートベイス|愛知|名古屋市||L|2244|2025||Nvsq
+スカイホール豊田|豊田市総合体育館|愛知|豊田市||A|6500|2007||gy
+豊田市コンサートホール||愛知|豊田市||H|1004|1998||gcsM
+宗次ホール||愛知|名古屋市|栄|H|310|2007||cvs
+苗場プリンスホテル ブリザーディウム|ブリザーディウム/ブリザーディウム苗場/苗場プリンスホテル|新潟|湯沢町||H|1000|1991||vTf
+浜松市教育文化会館|はまホール|静岡|浜松市||H|1492|1961|2015|g
+磐田市民文化会館 かたりあ|かたりあ/磐田市民文化会館|静岡|磐田市||H|1508|1979>2022||gf
+カノラホール|岡谷市文化会館|長野|岡谷市||H|1460|1989||g
+レザンホール|塩尻市文化会館|長野|塩尻市||H|1206|1996||g
+実践倫理宏正会研修会館|^金沢実践倫理記念会館/実践倫理記念会館|石川|金沢市||H|3800|1970||vf
+福井まちなか文化施設 響のホール|響のホール|福井|福井市||L|213|2004|2020|
+北國新聞赤羽ホール|赤羽ホール|石川|金沢市||H|504|2008||vc
+メセナホール|須坂市文化会館|長野|須坂市||H|1124|1991||g
+飛騨市文化交流センター|スピリットガーデンホール|岐阜|飛騨市||H|702|2006||gcs
+小松市公会堂||石川|小松市||H|1078|1959|2024|g
+名鉄ホール||愛知|名古屋市|名駅|H|926|1957|2015|tvsM
+愛知文化講堂||愛知|名古屋市||H|1438|1958|1992|
+安城市民会館|サルビアホール|愛知|安城市||H|1200|1972||g
+八ヶ岳高原音楽堂||長野|南牧村||H|250|1988||cf
+妙高市文化ホール|^新井総合文化ホール|新潟|妙高市||H|1018|1983||g
+岡山市民会館||岡山|岡山市||H|1718|1963|2024|g
+徳島市立文化センター|徳島市文化センター|徳島|徳島市||H|1151|1963|2015|g
+米子市公会堂||鳥取|米子市||H|1120|1958||g
+コンベックス岡山|岡山県総合展示場|岡山|岡山市||A|4300|1991||egf
+ホットスタッフフィールド広島|^エディオンスタジアム広島/広島ビッグアーチ/ビッグアーチ/広島広域公園陸上競技場|広島|広島市||S|50000|1992||FNgK
+ウッドワンさくらぴあ|はつかいち文化ホール/さくらぴあ|広島|廿日市市||H|1095|1997||Ng
+しまなみ交流館|テアトロシェルネ|広島|尾道市||H|690|1999||gs
+広島県民文化センターふくやま|県民文化センターふくやま|広島|福山市||H|530|1991||gs
+広島大学サタケメモリアルホール|サタケメモリアルホール|広島|東広島市||H|1000|2003||u
+岡山市総合文化体育館|カルチャーパーク|岡山|岡山市||A|8000|1982||gyf
+岡山市立市民文化ホール|岡山市民文化ホール|岡山|岡山市||H|802|1976|2024|g
+スターピアくだまつ|下松市文化会館|山口|下松市||H|1000|1993||g
+防府市地域交流センター アスピラート|アスピラート/防府市地域交流センター|山口|防府市||H|602|1998||gsm
+さぬき市野外音楽広場テアトロン|テアトロン|香川|さぬき市||O|10000|1991||gfK
+丸亀市民会館 THEATRE MAdo|THEATRE MAdo/丸亀市民会館|香川|丸亀市||H|1301|1969>2026||g
+出雲市民会館||島根|出雲市||H|1210|1981||g
+松江市営野球場||島根|松江市||S|14951|1978||bgK
+松江市総合文化センター プラバホール|プラバホール/松江市総合文化センター|島根|松江市||H|808|1986||gc
+高梁総合文化会館||岡山|高梁市||H|1008|1985||g
+ニンジニアスタジアム|愛媛県総合運動公園陸上競技場/ニンスタ|愛媛|松山市||S|21419|1979||FNgK
+ルネッサながと|山口県民芸術文化ホールながと|山口|長門市||H|812|2000||g
+高松市民会館||香川|高松市||H|2000|1961|2004|g
+広島市民球場 (初代)|旧広島市民球場/初代広島市民球場|広島|広島市||S|31984|1957|2010|bBhg
+岡山CRAZYMAMA 2ndRoom|CRAZYMAMA 2ndRoom/クレイジーママ セカンドルーム|岡山|岡山市||L|180|2000||vq
+高松オリーブホール|オリーブホール|香川|高松市||L|350|1982||vM
+しこちゅ～ホール|四国中央市市民文化ホール|愛媛|四国中央市||H|1007|2019||g
+西条市総合文化会館||愛媛|西条市||H|1152|1996||g
+観音寺ハイスタッフホール|観音寺市民会館/ハイスタッフホール|香川|観音寺市||H|1200|1970>2017||gs
+防府市公会堂|三友サルビアホール|山口|防府市||H|1388|1960||g
+岡山LiveStage Ark|LiveStage Ark|岡山|岡山市||L|200|2006||v
+高知ri:ver|ri:ver|高知|高知市||L|80|2018||vM
+カメイアリーナ仙台|仙台市体育館|宮城|仙台市||A|5705|1984|休2025|Ngy
+ビッグパレットふくしま|福島県産業交流館|福島|郡山市||A|5500|1998||egf
+宝来屋 ボンズアリーナ|^宝来屋 郡山総合体育館/郡山総合体育館|福島|郡山市||A|5013|1974||Ngy
+盛岡タカヤアリーナ|盛岡市総合アリーナ/^盛岡市アイスアリーナ|岩手|盛岡市||A|5058|1989||Ngyf
+フラット八戸|FLAT HACHINOHE|青森|八戸市||A|5000|2020||vsy
+道北アークス大雪アリーナ|旭川大雪アリーナ/大雪アリーナ|北海道|旭川市||A|9133|1986||Ngy
+いわみざわ公園|JOIN ALIVE/ジョインアライブ/キタオン/いわみざわ公園野外音楽堂キタオン|北海道|岩見沢市||O|20000|1981||KQgf
+小樽市民会館||北海道|小樽市||H|1216|1963||g
+苫小牧市民文化ホール|ART CUBES/アートキューブス/^苫小牧市民会館|北海道|苫小牧市||H|1200|1968>2026||g
+函館市芸術ホール||北海道|函館市||H|838|1998||cg
+釜石市民ホール TETTO|TETTO/テット/釜石市民ホール|岩手|釜石市||H|1215|2017||g
+カダーレ|由利本荘市文化交流館 カダーレ/由利本荘市文化交流館|秋田|由利本荘市||H|1110|2011||gs
+タイハクホール名取|名取市文化会館|宮城|名取市||H|1327|1997||g
+天童市市民文化会館||山形|天童市||H|1110|1974||g
+仙台市民会館||宮城|仙台市||H|1265|1973||gK
+山形県県民会館|山形県民会館|山形|山形市||H|1496|1962|2019|g
+秋田市文化会館||秋田|秋田市||H|1188|1980|2022|g
+酒田MUSIC FACTORY|MUSIC FACTORY/ミュージックファクトリー|山形|酒田市||L|250|2004||vsq
+南陽市文化会館|^シェルターなんようホール|山形|南陽市||H|1403|2015||g
+盛岡劇場||岩手|盛岡市||H|518|1913>1990||gt
+リアスホール|大船渡市民文化会館|岩手|大船渡市||H|1100|2009||g
+月寒グリーンドーム|北海道立産業共進会場/^月寒アルファコートドーム/^北翔クロテック月寒ドーム/^ケーズデンキ月寒ドーム|北海道|札幌市||A|5831|1972|2016|egU
+南相馬市民文化会館|ゆめはっと/^原町市民文化会館|福島|南相馬市||H|1109|2004||g
+札幌サンプラザ|札幌サンプラザ コンサートホール|北海道|札幌市||H|506|1986||cgs
+江別市民会館||北海道|江別市||H|1005|1973||g
+久慈市文化会館|アンバーホール|岩手|久慈市||H|1178|1999||g
+秋田県立体育館||秋田|秋田市||A|6000|1968||gyKf
+能代市文化会館||秋田|能代市||H|1181|1980||g
+札幌メディアパーク・スピカ|スピカ/SPICA|北海道|札幌市||A|2009|2000|2008|
+旭川市大雪クリスタルホール|大雪クリスタルホール|北海道|旭川市||H|597|1993||cg
+旭川市公会堂||北海道|旭川市||H|717|1958||gK
+横手市民会館||秋田|横手市||H|928|1968||g
+村田工務所 パタ崎さんHall おおさき|大崎市民会館/^古川市民会館/パタ崎さんHall|宮城|大崎市||H|904|1966||Ng
+新庄市民文化会館||山形|新庄市||H|1034|1981||g
+相馬市民会館||福島|相馬市||H|922|1967>2013||g
+さいたま市民会館おおみや|RaiBoC Hall/レイボックホール/市民会館おおみや/^大宮市民会館|埼玉|さいたま市|大宮|H|1400|1970>2022||gMs
+彩の国さいたま芸術劇場|さいたま芸術劇場/彩の国|埼玉|さいたま市||H|776|1994||gt
+坂戸市文化会館 ふれあ|坂戸市文化会館/ふれあ|埼玉|坂戸市||H|1088|1975||g
+東松山市民文化センター|^埼玉県立東松山文化会館|埼玉|東松山市||H|1200|1976||g
+熊谷会館|埼玉県熊谷会館|埼玉|熊谷市||H|1500|1971|2015|g
+蓮田市総合文化会館 ハストピア|ハストピア/蓮田市総合文化会館|埼玉|蓮田市||H|634|2017||g
+ところざわサクラタウン ジャパンパビリオン|ジャパンパビリオン/サクラタウン/ジャパンパビリオン ホールA|埼玉|所沢市||L|1800|2020||vq
+大宮hisomine|hisomine/ヒソミネ/潜み音|埼玉|さいたま市||L|70|2013||vs
+京葉銀行文化プラザ|千葉市文化交流プラザ/^ぱ・る・るプラザ千葉|千葉|千葉市||H|719|2000|2018|Ng
+千葉市民会館||千葉|千葉市||H|1001|1973||gs
+習志野文化ホール||千葉|習志野市||H|1475|1978|休2023|gMs
+青葉の森公園芸術文化ホール|千葉県青葉の森公園芸術文化ホール|千葉|千葉市||H|877|1992||gK
+松戸市民会館||千葉|松戸市||H|1212|1964||g
+Sound Stream sakura|サンスト/サウンドストリームサクラ/^志津サウンドストリーム|千葉|佐倉市||L|200|2000||v
+千葉市文化センター||千葉|千葉市||H|497|1989||gs
+芝山文化センター||千葉|芝山町||H|802|1989||g
+つくばカピオ|カピオ/つくばカピオアリーナ/^サイバーダインアリーナ|茨城|つくば市||A|2736|1996||gy
+つくば国際会議場|エポカルつくば|茨城|つくば市||H|1258|1999||ge
+水戸芸術館|Art Tower Mito/ATM|茨城|水戸市||H|680|1990||gcU
+日立シビックセンター|日立シビックセンター 音楽ホール|茨城|日立市||H|825|1990||gs
+神栖市文化センター||茨城|神栖市||H|1002|1981||g
+常陸太田市民交流センター パルティホール|パルティホール/常陸太田市民交流センター|茨城|常陸太田市||H|1004|1988||g
+高正U&Iセンターホール|鹿嶋勤労文化会館/^鹿島共同福祉施設|茨城|鹿嶋市||H|754|1987||Ng
+ライトキューブ宇都宮|宇都宮駅東口交流拠点施設/ライトキューブ|栃木|宇都宮市||A|2000|2022||gde
+とちぎ岩下の新生姜ホール|栃木市栃木文化会館/栃木文化会館/^栃木市文化会館|栃木|栃木市||H|1204|1983||Ng
+佐野市文化会館||栃木|佐野市||H|1437|1979|休2024|g
+日光市今市文化会館|今市文化会館/^今市市文化会館|栃木|日光市||H|1066|1977||g
+栃木県教育会館||栃木|宇都宮市||H|1026|1935>1979||
+Gメッセ群馬|群馬コンベンションセンター/Gメッセ|群馬|高崎市||A|10000|2020||ge
+高崎アリーナ|^高崎市新体育館|群馬|高崎市||A|6015|2017||gy
+高崎市文化会館||群馬|高崎市||H|701|1984||g
+藤岡市みかぼみらい館|みかぼみらい館/みらい館|群馬|藤岡市||H|1100|1995||g
+富岡市かぶら文化ホール|かぶら文化ホール/群馬県立自然史博物館附帯ホール|群馬|富岡市||H|1100|1996||g
+太田市新田文化会館 エアリスホール|エアリスホール/太田市新田文化会館/新田文化会館|群馬|太田市||H|1005|1996||g
+神戸総合運動公園ユニバー記念競技場|ユニバー記念競技場/神戸総合運動公園陸上競技場/ユニバー|兵庫|神戸市||S|45000|1985||FgK
+阪急西宮スタジアム|^阪急西宮球場/西宮球場|兵庫|西宮市||S|40000|1937|2002|bBhv
+AiiA 2.5 Theater Kobe|^新神戸オリエンタル劇場/アイア2.5シアター神戸|兵庫|神戸市||H|668|1988||Mvtx
+神戸新聞松方ホール|松方ホール|兵庫|神戸市||H|706|1996||Mvcx
+宝塚ベガ・ホール|ベガ・ホール/ベガホール|兵庫|宝塚市||H|372|1980||gcx
+国立京都国際会館|京都国際会館/ICC Kyoto|京都|京都市||H|1840|1966||geU
+和歌山城ホール|^和歌山市民会館/新和歌山市民会館|和歌山|和歌山市||H|954|1979>2021||gx
+滋賀県立文化産業交流会館|文産会館|滋賀|米原市||H|2074|1988||g
+大津市民会館||滋賀|大津市||H|1300|1975||g
+神戸ブルーポート|ブルーポート/BLUEPORT|兵庫|神戸市|三宮|L|200|2003||vq
+U★STONE|ユーストン/大津U★STONE|滋賀|大津市||L|400|2005||v
+神戸朝日ホール|神戸朝日ビル|兵庫|神戸市||H|505|1994>2023||Mvx
+豊岡市民会館||兵庫|豊岡市||H|1118|1971|2026|g
+文化パルク城陽|プラムホール|京都|城陽市||H|1305|1995||g
+ルネサンス クラシックス芦屋ルナ・ホール|芦屋ルナ・ホール/ルナ・ホール/芦屋市民センター|兵庫|芦屋市||H|662|1970||Ng
+宝塚バウホール|バウホール|兵庫|宝塚市||H|526|1978||vtx
+神戸芸術センター|神戸芸術劇場|兵庫|神戸市||H|1100|2008||v
+丹波篠山市立田園交響ホール|^たんば田園交響ホール/^篠山市立たんば田園交響ホール/田園交響ホール|兵庫|丹波篠山市||H|800|1988||gcx
+小野市うるおい交流館エクラ|エクラ/エクラホール|兵庫|小野市||H|502|2005||gcx
+しづかホール||兵庫|淡路市||H|802|1994||gmx
+かしはら万葉ホール|ロマントピアホール|奈良|橿原市||H|850|1996||g
+志摩市阿児アリーナ|阿児アリーナ/オーシャンホール|三重|志摩市||A|1700|1991||gy
+東員町総合文化センター|ひばりホール|三重|東員町||H|702|1989||g
+丸尾建築あすかホール|あすかホール/太子町立文化会館|兵庫|太子町||H|800|1993||Ng
+きびドーム||和歌山|有田川町||H|300|1995||gU
+宮津会館||京都|宮津市||H|800|1967||g
+九電記念体育館||福岡|福岡市||A|2372|1964|2019|yg
+西鉄ホール||福岡|福岡市|天神|H|464|1999||Mv
+北九州メディアドーム|メディアドーム|福岡|北九州市||A|20000|1998||yg
+アスペクタ|野外劇場アスペクタ|熊本|南阿蘇村||O|20000|1987||fg
+那覇市民会館||沖縄|那覇市||H|1372|1970|2016|g
+石橋文化ホール|石橋文化センター|福岡|久留米市||H|1092|1963||g
+沖縄県立武道館||沖縄|那覇市||A|3000|1995||yg
+沖縄市民会館||沖縄|沖縄市||H|1561|1981||g
+シーガイアコンベンションセンター|サミットホール/シーガイア|宮崎|宮崎市||A|5000|1994||Tev
+ホルトホール大分|HorutoHall OITA|大分|大分市||H|1201|2013||g
+大分文化会館||大分|大分市||H|1876|1966|2013|g
+宗像ユリックス|ユリックス ハーモニーホール|福岡|宗像市||H|622|1988||g
+稲佐山公園野外ステージ|稲佐山公園/稲佐山|長崎|長崎市||O|15000|1990||Kg
+石垣市民会館||沖縄|石垣市||H|1010|1986||g
+読谷村文化センター 鳳ホール|読谷村文化センター/鳳ホール|沖縄|読谷村||H|724|1999||g
+SAWARAPIA|^ももちパレス/福岡県立ももち文化センター/サワラピア|福岡|福岡市||H|800|1973||Ng
+筑紫野市文化会館||福岡|筑紫野市||H|801|1984||g
+福岡市民ホール||福岡|福岡市|天神|H|2016|2025||g
+八幡市民会館|北九州市立八幡市民会館|福岡|北九州市||H|1454|1958|2016|g
+北九州市立総合体育館||福岡|北九州市||A|11000|1974||yg
+長崎市民会館||長崎|長崎市||H|977|1974||g
+八代市厚生会館||熊本|八代市||H|964|1962|2023|g
+都城市民会館||宮崎|都城市||H|1407|1966|2007|gU
+17LIVE HKT48劇場|^西日本シティ銀行HKT48劇場|福岡|福岡市|地行浜・ももち|H|300|2020|2026|vM
+HKT48劇場 ホークスタウン|初代HKT48劇場|福岡|福岡市|地行浜・ももち|H|300|2011|2016|vM
+ウェルとばた||福岡|北九州市||H|800|2002||g
+パトリア日田|日田市民文化会館|大分|日田市||H|1008|2007||g
+照和|ライブ喫茶照和|福岡|福岡市|天神|L|60|1970>1991||jv
+Zepp Fukuoka ホークスタウン|初代Zepp Fukuoka|福岡|福岡市|地行浜・ももち|L|2001|1999|2016|vq
+JR九州ホール||福岡|福岡市|博多・ベイサイド|H|680|2011||dMv
+福岡CB|LIVEHOUSE CB/シービー|福岡|福岡市||L|250|2000||v
+大分AT HALL|AT HALL/エーティーホール|大分|大分市||L|140|2004||v
+武雄STUDIO INPUT|STUDIO INPUT/スタジオインプット|佐賀|武雄市||L|120|1991||v
+GORILLA HALL OSAKA|ゴリラホール/GORILLA HALL|大阪|大阪市||L|1130|2023||vq
+梅田BananaHall|バナナホール/BananaHall|大阪|大阪市|梅田・中之島|L|500|1981>2017||v
+BAYSIDE Jenny|ベイサイドジェニー|大阪|大阪市|大阪ベイエリア|L|2000|1990|2006|vWq
+三国ヶ丘FUZZ|FUZZ/ファズ|大阪|堺市||L|200|1999||vs
+あいおいニッセイ同和損保ザ・フェニックスホール|ザ・フェニックスホール|大阪|大阪市|梅田・中之島|H|335|1995||NcvMs
+池田市民文化会館|アゼリアホール|大阪|池田市||H|1072|1975||g
+エブノ泉の森ホール|泉の森ホール/泉佐野市立文化会館|大阪|泉佐野市||H|1376|1996||Ng
+東京建物 Brillia HALL 箕面|箕面市立文化芸能劇場/ブリリアホール箕面|大阪|箕面市||H|1401|2021||Ng
+NMB48劇場||大阪|大阪市|心斎橋・難波|H|233|2011||vMx
+近鉄劇場|^近鉄会館|大阪|大阪市||H|954|1985|2004|tv
+メルパルク大阪|^大阪郵便貯金会館/メルパルクホール大阪|大阪|大阪市||H|1010|1970>1990|2023|v
+近鉄アート館||大阪|大阪市||H|318|1988>2014||tvM
+大阪国際交流センター||大阪|大阪市||H|1006|1987||g
+河内長野市立文化会館 ラブリーホール|ラブリーホール|大阪|河内長野市||H|1308|1992||g
+大阪狭山市文化会館 SAYAKAホール|SAYAKAホール/さやかホール|大阪|大阪狭山市||H|1208|1994||g
+Yogibo META VALLEY|メタバレー/ヨギボーメタバレー|大阪|大阪市|心斎橋・難波|L|600|2023||Nvsq
+Yogibo HOLY MOUNTAIN|ホーリーマウンテン/ヨギボーホーリーマウンテン|大阪|大阪市|心斎橋・難波|L|240|2023||Nvsq
+和泉シティプラザ 弥生の風ホール|和泉シティプラザ/いずみシティプラザ|大阪|和泉市||H|664|2003||g
+大阪スタヂアム|大阪球場/大阪スタジアム|大阪|大阪市|心斎橋・難波|S|32000|1950|1998|bBhvs
+東大阪市花園ラグビー場|花園ラグビー場/花園|大阪|東大阪市||S|27345|1929||FgK
+松原市文化会館||大阪|松原市||H|543|1977||g
+すばるホール|富田林市すばるホール|大阪|富田林市||H|806|1991||g
+club JOULE|JOULE/ジュール/クラブジュール|大阪|大阪市|心斎橋・難波|L|800|1999>2009||vkq
+LIVEHOUSE39|ライブハウスサンキュー|大阪|大阪市||L|300|2002||v
+国際障害者交流センター ビッグ・アイ|ビッグ・アイ|大阪|堺市||H|1500|2001||gs
+堺市立栂文化会館|栂文化会館|大阪|堺市||H|709|1984||gs
+ソフィア・堺|堺市教育文化センター/堺市立中文化会館|大阪|堺市||H|794|1994||g
+クリエイティブセンター大阪|名村造船所跡地/CCO/BLACK CHAMBER/studio PARTITA|大阪|大阪市||L|2000|2007||vW
+リサイタルホール||大阪|大阪市|梅田・中之島|H|632|1958|2009|vW
+十三GABU|246ライブハウスGABU/GABU/ガブ|大阪|大阪市||L|500|2017||v
+心斎橋ANIMA|ANIMA/Live House Anima/アニマ|大阪|大阪市|心斎橋・難波|L|350|2019||v
+グランドサロン十三|グランドサロン|大阪|大阪市||L|200|1969||vjx
+StepHALL|ステップホール|大阪|大阪市||L|100|2018||vs
+NAMBA Mele|難波Mele/なんばMele/メレ|大阪|大阪市|心斎橋・難波|L|150|2011||vs
+心斎橋soma|THE LIVE HOUSE soma/soma/ソーマ|大阪|大阪市|心斎橋・難波|L|360|2007||v
+梅田HARDRAIN|HARDRAIN/ハードレイン/RAINDOGS UNDERGROUND HARDRAIN|大阪|大阪市|梅田・中之島|L|100|1999||v
+GANZ toi toi toi|梅田GANZ toi toi toi/ガンズトイトイトイ|大阪|大阪市|梅田・中之島|L|200|2014||v
+湊町VOLCANO|VOLCANO/ボルケーノ|大阪|大阪市|心斎橋・難波|L|120|2010||v
+MILULARI|難波MILULARI/ミルラリ|大阪|大阪市|心斎橋・難波|L|100|2016||v
+アゼリア大正|大正地区文化交流プラザ・アゼリア大正|大阪|大阪市||H|300|1999||gfUy
+横浜BLITZ|ブリッツ/横浜ブリッツ|神奈川|横浜市|横浜みなとみらい|L|1700|2004|2013|sqv
+エスフォルタアリーナ八王子|八王子市総合体育館/エスフォルタアリーナ|東京|八王子市||A|2000|2014||sNghy
+町田市立総合体育館||東京|町田市||A|2784|1990||ghy
+パシフィコ横浜ノース|PACIFICO North/ノース|神奈川|横浜市|横浜みなとみらい|A|6000|2020||sWge
+川崎市教育文化会館|^川崎市産業文化会館/産文|神奈川|川崎市||H|1961|1967|2018|g
+湘南台文化センター 市民シアター|湘南台市民シアター/湘南台文化センター|神奈川|藤沢市||H|600|1990||sUg
+フィリアホール|横浜市青葉区民文化センター フィリアホール|神奈川|横浜市||H|500|1993||sMg
+青梅市民会館||東京|青梅市||H|585|1966|2017|g
+秦野市文化会館||神奈川|秦野市||H|1455|1980||fg
+杉田劇場|横浜市磯子区民文化センター 杉田劇場/杉劇|神奈川|横浜市||H|310|2005||sg
+ラゾーナ川崎プラザソル|プラザソル|神奈川|川崎市||H|210|2006||dMv
+武蔵野スイングホール|スイングホール|東京|武蔵野市||H|180|1996||sg
+藤沢市秋葉台文化体育館|秋葉台文化体育館/秋葉台体育館|神奈川|藤沢市||A|3000|1984||fUgy
+大和スポーツセンター体育会館|大和スポーツセンター|神奈川|大和市||A|2152|1987||sgy
+相模原市立総合体育館|相模原ギオンアリーナ/ギオンアリーナ|神奈川|相模原市||A|1598|1981||fgy
+横浜赤レンガ倉庫1号館 ホール|赤レンガ倉庫1号館/赤レンガホール|神奈川|横浜市|横浜みなとみらい|H|400|2002||Wg
+府中グリーンプラザ|けやきホール|東京|府中市||H|494|1980|2018|sg
+横浜市開港記念会館|開港記念会館/ジャックの塔|神奈川|横浜市|関内|H|481|1917||sUg
+かながわアートホール||神奈川|横浜市||H|300|1992||f
+和光大学ポプリホール鶴川|ポプリホール鶴川/町田市鶴川緑の交流館|東京|町田市||H|300|2012||sNg
+ヨコスカ・ベイサイド・ポケット|ベイサイド・ポケット/横須賀芸術劇場 小劇場|神奈川|横須賀市||H|850|1994||g
+調布市文化会館たづくり くすのきホール|たづくり/くすのきホール|東京|調布市||H|506|1995||sg
+新都市ホール|横浜新都市ホール/そごう横浜 新都市ホール|神奈川|横浜市||H|994|1985||M
+横浜市教育会館||神奈川|横浜市||H|506|1937>1999||
+武蔵野公会堂||東京|武蔵野市|吉祥寺|H|350|1964||sg
+川崎市麻生市民館||神奈川|川崎市||H|1010|1985||sg
+横浜市神奈川公会堂|神奈川公会堂|神奈川|横浜市||H|562|1978||sg
+クリフサイド|^山手舞踏場/CLIFF SIDE|神奈川|横浜市||L|250|1946||jv
+川崎市立労働会館|サンピアン川崎/サンピアンかわさき|神奈川|川崎市||H|762|1981|休2023|g
+メルパルクホール東京|メルパルクホール/^東京郵便貯金会館/^郵便貯金ホール|東京|港区||H|1582|1971|2022|
+ディファ有明|^MZA有明/ディファ|東京|江東区|お台場・有明・豊洲|L|1823|1988>2000|2018|syv
+青山劇場||東京|渋谷区|原宿・青山|H|1200|1985|2015|t
+ヴェルファーレ|velfarre|東京|港区|六本木・赤坂|L|1500|1994|2006|vk
+AKB48劇場|AKB劇場|東京|千代田区|秋葉原|L|250|2005||Mv
+ジュリアナ東京|ジュリアナ|東京|港区||L|2000|1991|1994|vk
+日本教育会館 一ツ橋ホール|一ツ橋ホール/日本教育会館|東京|千代田区||H|802|1977||s
+ヤクルトホール||東京|港区||H|550|1972|2024|Mv
+ニッショーホール|日本消防会館ニッショーホール|東京|港区||H|1000|1981>2024||v
+品川インターシティホール|インターシティホール|東京|港区|品川・目黒|H|700|1998||Mv
+科学技術館 サイエンスホール|サイエンスホール/科学技術館|東京|千代田区|九段下|H|410|1964||K
+座・高円寺|座高円寺/杉並区立杉並芸術会館|東京|杉並区|高円寺|H|316|2009||sgt
+STB139 スイートベイジル|STB139/スイートベイジル|東京|港区|六本木・赤坂|L|250|1998|2014|vj
+新宿BLAZE|BLAZE/ブレイズ|東京|新宿区|新宿|L|800|2010|2024|v
+紀伊國屋サザンシアター TAKASHIMAYA|^紀伊國屋サザンシアター/サザンシアター|東京|渋谷区|新宿|H|468|1996||Mvt
+ディアステージ|秋葉原ディアステージ|東京|千代田区|秋葉原|L|60|2007||v
+AKIBAカルチャーズ劇場|カルチャーズ劇場/秋葉原カルチャーズ劇場|東京|千代田区|秋葉原|L|298|2013||Mv
+後楽園球場||東京|文京区|水道橋・後楽園|S|42337|1937|1987|sbBhv
+共立講堂|共立女子大学 共立講堂|東京|千代田区||H|2578|1938||su
+渋谷ジァン・ジァン|ジァン・ジァン/ジァンジァン|東京|渋谷区|渋谷|H|200|1969|2000|v
+シアターアプル|新宿シアターアプル|東京|新宿区|新宿|H|700|1982|2008|vt
+新宿ルイード|初代新宿ルイード|東京|新宿区|新宿|L|400|1972|1987|sv
+原宿RUIDO|原宿ルイード|東京|渋谷区|原宿・青山|L|300|1989>2022||v
+渋谷RUIDO K2|渋谷ルイードK2/RUIDO K2|東京|渋谷区|渋谷|L|230|2003|2021|sv
+池袋RUIDO K3|池袋ルイードK3/RUIDO K3|東京|豊島区|池袋|L|170|2009|2020|sv
+青山RizM|RizM/リズム/あおやまリズム|東京|港区|原宿・青山|L|250|2016||v
+旧東京音楽学校奏楽堂|奏楽堂/旧奏楽堂|東京|台東区|上野|H|338|1890||gKcx
+津田ホール||東京|渋谷区|千駄ヶ谷・神宮外苑|H|490|1988|2015|c
+ル テアトル銀座 by PARCO|ル テアトル銀座/^銀座セゾン劇場|東京|中央区||H|772|1987|2013|vt
+IMM THEATER|アイム・シアター/IMMシアター|東京|文京区|水道橋・後楽園|H|705|2024||sv
+あうるすぽっと|豊島区立舞台芸術交流センター|東京|豊島区|池袋|H|301|2007||dgMt
+LOFT9 Shibuya|LOFT9/ロフトナイン|東京|渋谷区|渋谷|L|150|2016||v
+Naked Loft|ネイキッドロフト|東京|新宿区|新宿|L|50|2004|2020|v
+四谷アウトブレイク|OUTBREAK/アウトブレイク/四谷OUTBREAK|東京|新宿区||L|230|2004||v
+下北沢GARAGE|GARAGE/ガレージ/下北沢ガレージ|東京|世田谷区|下北沢|L|150|1994|2021|v
+新高円寺LOFT X|LOFT X/ロフトエックス|東京|杉並区|高円寺|L|100|2019||sv
+浅草国際劇場|国際劇場|東京|台東区||H|3860|1937|1982|v
+大田区民プラザ||東京|大田区||H|511|1987||sg
+ギャラクシティ 西新井文化ホール|西新井文化ホール/ギャラクシティ/足立区こども未来創造館|東京|足立区||H|902|1994||sg
+電通四季劇場［海］|四季劇場海/海劇場/大同生命ミュージカルシアター 電通四季劇場［海］|東京|港区||H|1216|2002||svt
+有明四季劇場|四季劇場 有明|東京|江東区|お台場・有明・豊洲|H|1200|2021||sMvt
+TOKIO TOKYO|トキオトーキョー|東京|渋谷区|渋谷|L|233|2021||sv
+Zher the ZOO YOYOGI|Zher the ZOO|東京|渋谷区||L|280|2005|2020|v
+仮面女子CAFE P.A.R.M.S|P.A.R.M.S/仮面女子CAFE|東京|千代田区|秋葉原|L|400|2012||sMv
+江古田マーキー|マーキー|東京|練馬区||L|70|1978||v
+蒲郡市民会館||愛知|蒲郡市||H|1598|1973||sgnx
+知立市文化会館|パティオ池鯉鮒/かきつばたホール|愛知|知立市||H|1004|2000||fgnx
+津島市文化会館||愛知|津島市||H|1217|1997||gnx
+カネヨシプレイス|みよし市勤労文化会館/^文化センターサンアート/^サンアート|愛知|みよし市||H|1033|1993||fNgnx
+幸田町民会館|幸田町民会館さくらホール|愛知|幸田町||H|1004|1996||gnx
+尾張旭市文化会館||愛知|尾張旭市||H|906|1981||gnx
+不二羽島文化センター|羽島市文化センター/スカイホール|岐阜|羽島市||H|1290|1998||Ngnx
+高山市民文化会館||岐阜|高山市||H|1272|1982||sgnx
+プリニーの市民会館|各務原市民会館|岐阜|各務原市||H|1216|1977||fNgnx
+富士宮市民文化会館||静岡|富士宮市||H|1218|1981||gnx
+菊川文化会館アエル|アエル/AEL|静岡|菊川市||H|1201|1992||fgntx
+東京エレクトロン韮崎文化ホール|韮崎市文化ホール/韮崎文化ホール|山梨|韮崎市||H|1000|1995||fNgnx
+リッチダイヤモンド総合市民会館|甲府市総合市民会館/総合市民会館|山梨|甲府市||A|2000|1990||Ngy
+新発田市民文化会館||新潟|新発田市||H|916|1980||fgnx
+越後妻有文化ホール 段十ろう|段十ろう/十日町市中央公民館|新潟|十日町市||H|708|2017||gnx
+長岡市厚生会館||新潟|長岡市||A|4000|1958|2009|sgy
+新潟市体育館||新潟|新潟市||A|4000|1960||KgyU
+新川文化ホール|ミラージュホール/富山県新川文化ホール|富山|魚津市||H|1188|1994||fgnx
+高周波文化ホール|射水市新湊中央文化会館/新湊中央文化会館|富山|射水市||H|1220|1981||sNgnx
+高岡市民会館||富山|高岡市||H|1613|1966|2018|Kgnx
+北アルプス文化センター||富山|上市町||H|1000|1985||gnx
+津幡町文化会館シグナス|津幡町文化会館/シグナス|石川|津幡町||H|802|2005||gnx
+小浜市文化会館||福井|小浜市||H|936|1971||gnx
+東御市文化会館|サンテラスホール/^東部町文化会館|長野|東御市||H|762|1991||gnx
+Lives NAGOYA|ライブズ名古屋/ライブズナゴヤ|愛知|名古屋市||L|1272|2022||sWvq
+名古屋JAMMIN'|JAMMIN'/ジャミン|愛知|名古屋市|栄|L|450|2013||sv
+今池CLUB 3STAR|CLUB 3STAR/3STAR/スリースター|愛知|名古屋市|今池|L|200|2004||svq
+今池GROW|GROW/グロウ|愛知|名古屋市|今池|L|150|2017||svq
+ROXX栄|ロックス栄/栄ROXX|愛知|名古屋市|栄|L|120|2012||v
+福井HALL BEE|HALL BEE/ホールビー|福井|福井市||L|130|1985||v
+大垣ミュージックジャーナル|ミュージックジャーナル|岐阜|大垣市||L|80|1982||fv
+金沢REDSUN|REDSUN/レッドサン|石川|金沢市||L|400|2024||v
+藤枝ココペリ|ココペリ/KOKOPELLI|静岡|藤枝市||L|100|2006||sv
+静岡Magical River|Magical River/マジカルリバー|静岡|静岡市||L|200|2024||dMv
+関3Records|3Records/サンレコーズ|岐阜|関市||L|200|2026||v
+SUPERNOVA KAWASAKI|スーパーノヴァ川崎/SUPERNOVA|神奈川|川崎市|川崎|L|500|2023||svq
+横浜BAYSIS|BAYSIS/ベイシス|神奈川|横浜市|関内|L|300|2006||vq
+横浜ReNY beta|YOKOHAMA ReNY β/ReNY beta/レニーベータ|神奈川|横浜市|関内|L|400|2024||svq
+相模原ギオンスタジアム|相模原麻溝公園競技場/ギオンスタジアム/ギオンス|神奈川|相模原市||S|15300|2007||NgFhKf
+小田原市民会館||神奈川|小田原市||H|1400|1962|2021|g
+綾瀬市オーエンス文化会館|綾瀬市文化会館|神奈川|綾瀬市||H|1350|1981||Ng
+横須賀市文化会館||神奈川|横須賀市||H|1098|1965||g
+伊勢原市民文化会館||神奈川|伊勢原市||H|1204|1980||g
+秩父ミューズパーク 野外ステージ|守屋八潮スカイステージ/秩父ミューズパーク/埼玉トヨペット秩父グリーンミューズパーク|埼玉|秩父市||O|5000|1991||gK
+狭山市市民会館||埼玉|狭山市||H|1398|1979||g
+羽生市産業文化ホール||埼玉|羽生市||H|1286|1984||g
+深谷市民文化会館||埼玉|深谷市||H|1164|1981||g
+川越ROTOM|ROTOM/ロトム|埼玉|川越市||L|80|2014||v
+バタフライアリーナ所沢|所沢市民体育館|埼玉|所沢市||A|4308|2004||Nghy
+袖ケ浦海浜公園|氣志團万博|千葉|袖ケ浦市||O|25000|2004||gKWQ
+柏ThumbUp|Thumb Up/サンブアップ|千葉|柏市||L|250|2009||vq
+東金文化会館||千葉|東金市||H|1215|1987||g
+千葉県南総文化ホール|南総文化ホール|千葉|館山市||H|1200|1997||g
+野田ガスホール|野田市文化会館|千葉|野田市||H|1226|1974||Ng
+club SONIC mito|クラブソニック水戸/SONIC mito|茨城|水戸市||L|200|2003||vq
+日立市民会館|日立市日立市民会館|茨城|日立市||H|1309|1965||g
+結城市民文化センター アクロス|アクロス結城/結城市民文化センター|茨城|結城市||H|1286|1991||g
+大昭ホール龍ケ崎|龍ケ崎市文化会館|茨城|龍ケ崎市||H|1200|1985||Ng
+牛久市中央生涯学習センター 文化ホール|牛久市中央生涯学習センター|茨城|牛久市||H|1198|1987||g
+大正堂くろいそみるひぃホール|那須塩原市黒磯文化会館/黒磯文化会館|栃木|那須塩原市||H|1456|1982||Ng
+かぬまケーブルテレビホール|鹿沼市民文化センター|栃木|鹿沼市||H|1302|1984||Ng
+KOBELCO 真岡いちごホール|真岡市民会館|栃木|真岡市||H|1109|1974||Ng
+栃木市大平文化会館|^おおひら町民ホール|栃木|栃木市||H|801|1988||g
+オープンハウスアリーナ太田|太田市総合体育館/OPEN HOUSE ARENA OTA|群馬|太田市||A|5000|2023||Nghyf
+館林市文化会館カルピスホール|館林市文化会館|群馬|館林市||H|1200|1974||Ng
+渋川市民会館||群馬|渋川市||H|1259|1976||g
+ぐんま未来大学ホールPAL|笠懸野文化ホール/パル|群馬|みどり市||H|1019|1993||Ng
+LIVE SQUARE 2nd LINE|2nd LINE/セカンドライン/福島2nd LINE|大阪|大阪市||L|250|2002||vs
+amHALL|梅田amHALL/アムホール|大阪|大阪市|梅田・中之島|L|400|1985||vs
+大阪RUIDO|OSAKA RUIDO/心斎橋RUIDO/大阪ルイード|大阪|大阪市|心斎橋・難波|L|300|2008||v
+江戸堀VOXX|VOXX/肥後橋VOXX|大阪|大阪市||L|150|2010||vs
+堺FANDANGO|堺ファンダンゴ|大阪|堺市||L|260|1987||vs
+堺東Goith|Goith/ゴイス|大阪|堺市||L|200|2014||vs
+LIVE HOUSE SHO|高槻SHO/ライブハウスショウ|大阪|高槻市||L|100|1995||v
+京都FANJ|FANJ京都/キョウトファンジェイ|京都|京都市||L|600|2008||vs
+京都ARCDEUX|ARCDEUX/アークデュー/アークデュウ|京都|京都市||L|250|1988||vs
+西院GATTACA|LIVE HOUSE GATTACA/GATTACA/ガタカ|京都|京都市||L|180|2012||vs
+木屋町DEWEY|LIVE HOUSE DEWEY/DEWEY/デューイ|京都|京都市||L|120|2011||vs
+京都TRUST|TRUST/トラスト|京都|京都市||L|200|2016>2022||vs
+西院OOH-LA-LA|OOH-LA-LA/ウーララ|京都|京都市||L|120|2000>2012||vs
+live music club PADOMA|PADOMA/パドマ/三宮PADOMA|兵庫|神戸市|三宮|L|220|2022||v
+神戸煉瓦倉庫K-wave|K-wave/煉瓦倉庫K-wave/ケーウェーブ|兵庫|神戸市||L|250|2016||vW
+神戸CASHBOX|Live House CASHBOX/CASH BOX/キャッシュボックス|兵庫|神戸市|三宮|L|250|1995||v
+神戸SONE|ソネ/Live House SONE/三宮SONE|兵庫|神戸市|三宮|L|150|1969||vjx
+東加古川STAR DANCE|STAR DANCE/スターダンス|兵庫|加古川市||L|300|1995||v
+EVANS CASTLE HALL|エヴァンスキャッスルホール/EVANS KINGDOM|奈良|奈良市||L|550|2019||vU
+奈良ビバリーヒルズ|ビバリーヒルズ|奈良|奈良市||L|120|1980||v
+名張Club ROCK UP|Club ROCK UP/ロックアップ|三重|名張市||L|250|2011||v
+長浜106s|106s|滋賀|長浜市||L|200|2026||vs
+和歌山LIVE SPACE MOMENTS|ライブ・スペース モーメンツ/MOMENTS/モーメンツ|和歌山|和歌山市||L|120|2016||v
+寝屋川市立市民会館|寝屋川市民会館|大阪|寝屋川市||H|1209|1970||g
+大東市立文化ホール サーティホール|サーティホール/大東サーティホール|大阪|大東市||H|1224|1987||g
+貝塚市民文化会館 コスモスシアター|コスモスシアター|大阪|貝塚市||H|1224|1993||g
+西宮市民会館 アミティ・ベイコムホール|^アミティホール/アミティ・ベイコムホール/西宮市民会館|兵庫|西宮市||H|1180|1967||Ng
+三木市文化会館||兵庫|三木市||H|1288|1986||g
+赤穂化成ハーモニーホール|赤穂市文化会館/^赤穂市文化会館ハーモニーホール|兵庫|赤穂市||H|1168|1992||Ng
+大和高田さざんかホール|大和高田市文化会館/さざんかホール|奈良|大和高田市||H|1040|1996||g
+イスのサンケイホール鈴鹿|鈴鹿市民会館|三重|鈴鹿市||H|1275|1968||Ng
+近江八幡市文化会館||滋賀|近江八幡市||H|1130|1979||g
+鹿児島県総合体育センター体育館|鹿児島県体育館|鹿児島|鹿児島市||A|4400|1960||gy
+鹿児島県立鴨池野球場|平和リース球場/鴨池野球場|鹿児島|鹿児島市||S|21000|1970||bgK
+大分イベントホール||大分|大分市||A|2000|1983|2021|ve
+南城市文化センター・シュガーホール|シュガーホール/^佐敷町文化センター・シュガーホール|沖縄|南城市||H|525|1994||cgmx
+とぎつカナリーホール|カナリーホール|長崎|時津町||H|770|2002||cg
+八千代座||熊本|山鹿市||H|700|1910||tgUx
+谷山サザンホール|サザンホール|鹿児島|鹿児島市||H|806|1989||cg
+鹿児島市中央公民館|^鹿児島市公会堂|鹿児島|鹿児島市||H|712|1927||g
+阿久根市民交流センター|風テラスあくね|鹿児島|阿久根市||H|541|2018||g
+豊後大野市総合文化センター|エイトピアおおの|大分|豊後大野市||H|1001|1998||g
+岡垣サンリーアイ|サンリーアイ|福岡|岡垣町||H|598|1993||g
+そぴあしんぐう||福岡|新宮町||H|595|2001||g
+NBCビデオホール||長崎|長崎市||H|300|1972|2022|v
+UNITEDLAB||福岡|福岡市|天神|L|1200|2020||vq
+島原復興アリーナ||長崎|島原市||A|5000|2000||gy
+大牟田文化会館||福岡|大牟田市||H|1518|1986||g
+イイヅカコスモスコモン|飯塚市文化会館/コスモスコモン|福岡|飯塚市||H|1504|1992||g
+サザンクス筑後||福岡|筑後市||H|1311|1995||g
+鳥栖市民文化会館||佐賀|鳥栖市||H|1518|1982||g
+武雄市文化会館||佐賀|武雄市||H|1380|1975||g
+島原文化会館||長崎|島原市||H|1202|1974||g
+平戸文化センター||長崎|平戸市||H|1973|1985||gy
+荒尾総合文化センター|ありあけホール|熊本|荒尾市||H|1208|1986||g
+水俣市文化会館||熊本|水俣市||H|938|1978||g
+ウサノピア|宇佐文化会館/宇佐市宇佐文化会館|大分|宇佐市||H|1197|1983||g
+延岡総合文化センター||宮崎|延岡市||H|1306|1985||g
+日向市文化交流センター||宮崎|日向市||H|1539|1990||g
+宜野湾市民会館||沖縄|宜野湾市||H|1196|1983||g
+北ガス市民ホール|北見市民会館|北海道|北見市||H|1450|1972||gnx
+岩見沢市民会館・文化センター|まなみーる/岩見沢市民会館|北海道|岩見沢市||H|1165|1963>2003||gnx
+真駒内セキスイハイムスタジアム|真駒内屋外競技場/^真駒内オープンスタジアム/^真駒内スピードスケート競技場|北海道|札幌市||S|17324|1970||fKNgOy
+北斗市総合文化センター|かなでーる|北海道|北斗市||H|1000|1997||gnx
+下北文化会館||青森|むつ市||H|1186|1985||gnx
+盛運輸アリーナ|青森県営スケート場|青森|青森市||A|10000|1985||fNgy
+ツガワ未来館アピオ|岩手産業文化センター/アピオ|岩手|滝沢市||A|8000|1985||fNge
+花巻市文化会館||岩手|花巻市||H|1105|1975||gnx
+宮古KLUB COUNTER ACTION|KLUB COUNTER ACTION 宮古/カウンターアクション宮古|岩手|宮古市||L|250|2012||vq
+登米祝祭劇場|水の里ホール|宮城|登米市||H|894|1994||gnx
+ニプロハチ公ドーム|大館樹海ドーム/樹海ドーム|秋田|大館市||D|15000|1997||bNgUy
+山形テルサ||山形|山形市||H|806|2001||cgx
+米沢市市民文化会館|米沢市民文化会館|山形|米沢市||H|1200|1969||gnx
+パルセいいざか|福島市飯坂温泉観光会館|福島|福島市||H|1940|1992||gn
+福島市音楽堂|^ふくしん夢の音楽堂|福島|福島市||H|1002|1984||cgx
+鳥取市民会館||鳥取|鳥取市||H|933|1967|休2026|gnx
+みなとテラス|境港市民交流センター|鳥取|境港市||H|808|2022||gnx
+石央文化ホール||島根|浜田市||H|1156|1994||gnx
+安来市総合文化ホール アルテピア|アルテピア/安来市総合文化ホール|島根|安来市||H|988|2017||gnx
+総社市民会館|総社市総合文化センター|岡山|総社市||H|1018|1973||gnx
+三次市民ホール きりり|きりり/三次市民ホール|広島|三次市||H|1006|2014||gnx
+維新百年記念公園野外音楽堂|ビッグシェル|山口|山口市||O|1667|1994||Kgn
+光市民ホール||山口|光市||H|1028|1972||gnx
+藍住町総合文化ホール||徳島|藍住町||H|633|2019||gnx
+徳島HOTROD|LiveHouse HOTROD Tokushima/HOT ROD/ホットロッド|徳島|徳島市||L|120|2016||vq
+サクラートたどつ|多度津町民会館|香川|多度津町||H|1000|1991||gnx
+新居浜市市民文化センター|文セン/新居浜市民文化センター|愛媛|新居浜市||H|1163|1962||gnx
+内子座||愛媛|内子町||H|650|1916|休2024|tgUx
+高知県立県民体育館|高知県民体育館|高知|高知市||A|4644|1973||gy
+四万十市総合文化センター しまんとぴあ|しまんとぴあ/四万十市総合文化センター|高知|四万十市||H|805|2024||gnx
+普門館|ふもんかん|東京|杉並区||H|4900|1970|2018|vx
+文京公会堂||東京|文京区|水道橋・後楽園|H|2008|1959|1977|g
+こまばエミナース|^国民年金中央会館|東京|目黒区||H|500|1979|2010|x
+日本工学院アリーナ|^片柳アリーナ|東京|大田区||A|4000|2016||uvy
+SGCホール有明|SGC HALL ARIAKE/東京ドリームパーク|東京|江東区|お台場・有明・豊洲|H|5306|2026||Mv
+EXシアター有明|EX THEATER ARIAKE/東京ドリームパーク|東京|江東区|お台場・有明・豊洲|H|1546|2026||Mv
+KICHIJOJI SHUFFLE|吉祥寺SHUFFLE/吉祥寺シャッフル|東京|武蔵野市|吉祥寺|L|160|2007||v
+DESEO mini|DESEO mini with VILLAGE VANGUARD/デセオミニ|東京|渋谷区|渋谷|L|150|2015>2018||v
+ATOM TOKYO-SHINJUKU-|ATOM新宿/アトム新宿|東京|新宿区|新宿|L|3500|2024||Mvk
+セシオン杉並|杉並区立社会教育センター|東京|杉並区|高円寺|H|491|1989||gs
+板橋区立グリーンホール|^板橋産業文化会館/^板橋産文ホール|東京|板橋区||H|300|1969||g
+大泉学園ゆめりあホール|練馬区立大泉学園ホール/ゆめりあホール|東京|練馬区||H|176|2002||gs
+明治大学アカデミーホール|アカデミーホール|東京|千代田区||H|1192|2004||u
+早稲田大学大隈記念講堂|大隈講堂|東京|新宿区||H|1123|1927||u
+吉祥寺シアター||東京|武蔵野市|吉祥寺|H|239|2005||gt
+シアターΧ|シアターX/シアターカイ|東京|墨田区|両国・錦糸町|H|300|1992||sMvt
+AiiA 2.5 Theater Tokyo|アイアシアタートーキョー/^渋谷マッスルシアター/^AiiA Theater Tokyo|東京|渋谷区|渋谷|H|830|2007|2018|Kvt
+スタァライト劇場|^上野学園 石橋メモリアルホール/^石橋メモリアルホール/^飛行船シアター|東京|台東区||H|508|1974>2010||vc
+俳優座劇場||東京|港区|六本木・赤坂|H|300|1954|2025|vt
+銀座ケントス|KENTO'S銀座/ケントス銀座|東京|中央区||L|220|1989||vjx
+STUDIO Dee|^Live Hall CROSSROAD/スタジオディー|東京|新宿区|新宿|L|250|2004||v
+代アニLIVEステーション|代アニライブステーション|東京|新宿区||L|200|2015||vq
+原宿ストロボカフェ|ストロボカフェ/STROBE CAFE|東京|渋谷区|原宿・青山|L|180|2014||v
+VANILLA|クラブバニラ/バニラ六本木|東京|港区|六本木・赤坂|L|3000|2003|2007|Mvk
+国立劇場||東京|千代田区||H|1610|1966|休2023|gt
+新国立劇場 中劇場|中劇場|東京|渋谷区||H|1038|1997||gt
+三越劇場|^三越ホール|東京|中央区||H|514|1927||Mvt
+TOKYO NODE HALL|TOKYO NODE/トウキョウノード|東京|港区||H|338|2023||Mv
+久保記念講堂|久保講堂|東京|千代田区||H|1000|1958|1984|v
+曳舟文化センター|曳舟文化センター 劇場ホール|東京|墨田区||H|582|1987||g`;
+/* ===== 質問エンジン（DOMに依存しない部分） ===== */
+const PREF_FULL={北海道:'北海道',東京:'東京都',大阪:'大阪府',京都:'京都府'};
+const prefFull=p=>PREF_FULL[p]||p+'県';
+const REGION_OF={北海道:'北海道・東北',青森:'北海道・東北',岩手:'北海道・東北',宮城:'北海道・東北',秋田:'北海道・東北',山形:'北海道・東北',福島:'北海道・東北',
+茨城:'関東',栃木:'関東',群馬:'関東',埼玉:'関東',千葉:'関東',東京:'関東',神奈川:'関東',
+新潟:'中部',富山:'中部',石川:'中部',福井:'中部',山梨:'中部',長野:'中部',岐阜:'中部',静岡:'中部',愛知:'中部',
+三重:'関西',滋賀:'関西',京都:'関西',大阪:'関西',兵庫:'関西',奈良:'関西',和歌山:'関西',
+鳥取:'中国・四国',島根:'中国・四国',岡山:'中国・四国',広島:'中国・四国',山口:'中国・四国',徳島:'中国・四国',香川:'中国・四国',愛媛:'中国・四国',高知:'中国・四国',
+福岡:'九州・沖縄',佐賀:'九州・沖縄',長崎:'九州・沖縄',熊本:'九州・沖縄',大分:'九州・沖縄',宮崎:'九州・沖縄',鹿児島:'九州・沖縄',沖縄:'九州・沖縄'};
+const TYPE_NAME={D:'ドーム',S:'スタジアム',O:'野外会場',A:'アリーナ',H:'ホール',L:'ライブハウス'};
+const TYPE_ICON={D:'🏟️',S:'⚽',O:'🌳',A:'🎪',H:'🏛️',L:'🎸'};
+
+function parseVenues(txt){
+  return txt.trim().split('\n').map((line,i)=>{
+    const f=line.split('|');
+    const al=(f[1]||'').split('/').filter(Boolean);
+    const y=(f[7]||'').split('>').map(Number).filter(Boolean);
+    const cl=f[8]||'';
+    return {id:i,name:f[0],aliases:al.map(a=>a.replace(/^\^/,'')),old:al.some(a=>a[0]==='^'),oldNames:al.filter(a=>a[0]==='^').map(a=>a.slice(1)),
+      pref:f[2],city:f[3],area:f[4]||'',type:f[5][0],type2:f[5].slice(1),cap:+f[6]||0,
+      y0:y[0]||0,y1:y[y.length-1]||0,closed:cl?(cl[0]==='休'?'休':'閉'):'',closedYear:+cl.replace('休','')||0,
+      fl:f[9]||'',region:REGION_OF[f[2]]};
+  });
+}
+
+/* 属性の値は -1（いいえ）〜 +1（はい）。0 は「どちらとも言えない」 */
+const has=(v,c)=>v.fl.includes(c);
+const isT=(v,t)=>v.type===t?1:(v.type2.includes(t)?0.3:-1);
+function capAttr(v,T){const r=v.cap/T;if(r>=1.25)return 1;if(r<=0.8)return -1;return Math.max(-1,Math.min(1,(r-1)/0.2));}
+function yearAttr(v,T){
+  if(!v.y1)return 0;
+  if(v.y0!==v.y1&&v.y0<T&&v.y1>=T)return 0; /* 建て替え前は古く、今の建物は新しい */
+  const y=v.y1, d=y-T;
+  if(d>=1)return 1; if(d<=-2)return -1; return d===0?0.6:-0.5;
+}
+function nameHas(v,tok){
+  const t=tok.toLowerCase();
+  if(v.name.toLowerCase().includes(t))return 1;
+  if(v.aliases.some(a=>a.toLowerCase().includes(t)))return 0.2;
+  return -1;
+}
+
+function buildQuestions(V){
+  const Q=[];
+  const add=(id,cat,icon,text,fn,w=1)=>Q.push({id,cat,icon,text,fn,w});
+  /* 地域 */
+  const regions=['北海道・東北','関東','中部','関西','中国・四国','九州・沖縄'];
+  const regText={'北海道・東北':'北海道・東北地方','関東':'関東地方','中部':'中部地方（東海・北陸・甲信越）','関西':'関西地方（近畿）','中国・四国':'中国・四国地方','九州・沖縄':'九州・沖縄地方'};
+  regions.forEach(r=>add('reg:'+r,'地域','🗾',`${regText[r]}にある会場ですか？`,v=>v.region===r?1:-1,1.1));
+  add('shutoken','地域','🗼','首都圏（東京・神奈川・埼玉・千葉）にありますか？',v=>['東京','神奈川','埼玉','千葉'].includes(v.pref)?1:-1,1.1);
+  add('23ku','地域','🏙️','東京23区内にありますか？',v=>v.pref==='東京'&&/区$/.test(v.city)?1:-1);
+  const prefCount={};V.forEach(v=>prefCount[v.pref]=(prefCount[v.pref]||0)+1);
+  Object.keys(prefCount).forEach(p=>add('pref:'+p,'地域','📍',`${prefFull(p)}にありますか？`,v=>v.pref===p?1:-1));
+  const cityCount={};V.forEach(v=>{const k=v.pref+'/'+v.city;cityCount[k]=(cityCount[k]||0)+1;});
+  Object.entries(cityCount).filter(([k,n])=>n>=3).forEach(([k])=>{
+    const [p,c]=k.split('/');
+    if(p==='東京'&&!/区$/.test(c)){add('city:'+k,'地域','📍',`東京都${c}にありますか？`,v=>v.pref===p&&v.city===c?1:-1);return;}
+    if(['大阪市','名古屋市','横浜市','札幌市','福岡市','仙台市','京都市','神戸市','広島市'].includes(c)&&cityCount[k]>=4&&prefCount[p]-cityCount[k]<2)return; /* 県とほぼ同じなら省く */
+    add('city:'+k,'地域','📍',`${c}にありますか？`,v=>v.pref===p&&v.city===c?1:-1);
+  });
+  const areaCity={},areaCount={};V.forEach(v=>{if(v.area){areaCity[v.area]=v.pref+'/'+v.city;areaCount[v.area]=(areaCount[v.area]||0)+1;}});
+  Object.entries(areaCount).filter(([a,n])=>n>=2).forEach(([a])=>{
+    add('area:'+a,'地域','🚉',`「${a}」エリアにありますか？`,v=>v.area===a?1:(v.pref+'/'+v.city===areaCity[a]?-0.6:-1),1.05);
+  });
+  /* 種類 */
+  add('t:D','種類','🏟️','ドーム（屋根つきの巨大スタジアム）ですか？',v=>isT(v,'D'),1.2);
+  add('t:S','種類','⚽','屋根のないスタジアム（球場・競技場）ですか？',v=>isT(v,'S'),1.2);
+  add('t:O','種類','🌳','野外音楽堂や野外フェスの会場ですか？',v=>isT(v,'O'),1.2);
+  add('t:A','種類','🎪','アリーナ（体育館や展示場のような大型の屋内会場）ですか？',v=>isT(v,'A'),1.2);
+  add('t:H','種類','🏛️','客席がずらりと並ぶホール・劇場ですか？',v=>isT(v,'H'),1.2);
+  add('t:L','種類','🎸','ライブハウスですか？',v=>isT(v,'L'),1.2);
+  add('big','種類','🏟️','ドーム・スタジアム・アリーナのような「大箱」ですか？',v=>'DSA'.includes(v.type)?1:(v.type==='O'?0:(v.type2.includes('A')?0.3:-1)),1.15);
+  add('zepp','種類','⚡','Zepp（ゼップ）系列のライブハウスですか？',v=>/zepp/i.test(v.name)?1:-1);
+  add('e','種類','🏢','展示場・コンベンションセンター（見本市会場など）ですか？',v=>has(v,'e')?1:-1);
+  add('c','種類','🎻','クラシック音楽向けのコンサートホールですか？（パイプオルガンがあるような）',v=>has(v,'c')?1:(v.type==='H'?-0.6:-1));
+  add('t','種類','🎭','ミュージカルや演劇でよく使われる劇場ですか？',v=>has(v,'t')?1:(v.type==='H'?-0.5:-1));
+  add('j','種類','🍷','食事やお酒を楽しみながら観る、ジャズクラブのような会場ですか？',v=>has(v,'j')?1:-1);
+  add('k','種類','🪩','DJイベントが中心の「クラブ」ですか？',v=>has(v,'k')?1:(v.type==='L'?-0.6:-1));
+  add('b','種類','⚾','野球場ですか？',v=>has(v,'b')||has(v,'B')?1:-1);
+  add('F','種類','🥅','サッカーや陸上競技の会場ですか？',v=>has(v,'F')?1:-1);
+  add('B','スポーツ','⚾','プロ野球チームの本拠地ですか？',v=>has(v,'B')?1:-1);
+  add('h','スポーツ','🏆','プロスポーツチーム（野球・サッカー・バスケなど）の本拠地ですか？',v=>has(v,'h')||has(v,'B')?1:('DSA'.includes(v.type)?-0.6:-1));
+  add('sport','スポーツ','🏃','ふだんはスポーツの試合や大会にも使われる会場ですか？',v=>{
+    if(has(v,'y'))return 1; if(has(v,'n'))return -1;
+    if('DS'.includes(v.type))return 1;
+    if(v.type==='A')return has(v,'e')?-0.3:(has(v,'m')?-1:1);
+    return -1;});
+  add('O','スポーツ','🏅','オリンピックの競技会場になったことがありますか？',v=>has(v,'O')?1:('DSA'.includes(v.type)?-0.7:-1));
+  add('G','スポーツ','🥚','ドームツアーで回る「5大ドーム」のひとつですか？',v=>has(v,'G')?1:-1,1.1);
+  /* 規模 */
+  [[300,'300人'],[500,'500人'],[1000,'1,000人'],[2000,'2,000人'],[3000,'3,000人'],[5000,'5,000人'],[10000,'1万人'],[20000,'2万人'],[40000,'4万人']].forEach(([T,s])=>
+    add('cap:'+T,'規模','👥',`収容人数は${s}以上ですか？`,v=>capAttr(v,T),1.1));
+  /* 特徴 */
+  add('roof','特徴','☂️','屋根がありますか？（雨が降っても濡れない）',v=>'DAHL'.includes(v.type)||has(v,'r')?1:-1,1.1);
+  add('stand','特徴','🙌','オールスタンディング（立ち見）が中心の会場ですか？',v=>{
+    if(has(v,'x')||has(v,'j'))return -1; if(has(v,'q'))return 1;
+    if(v.type==='L')return v.type2.includes('H')?0.5:1;
+    if(v.type==='H')return v.type2.includes('L')?0.3:-1;
+    if(v.type==='A')return has(v,'e')?0.5:-0.5;
+    if(v.type==='O')return has(v,'Q')?1:-1;
+    return -1;},1.1);
+  add('music','特徴','🎵','音楽ライブのために作られた会場ですか？（多目的施設ではない）',v=>{
+    if(has(v,'m')||has(v,'c'))return 1; if(v.type==='L')return 1;
+    if(v.type==='H')return has(v,'t')?-0.2:-0.5; if(v.type==='O')return has(v,'Q')?-0.5:0.4;
+    return -1;});
+  add('new2020','特徴','✨','2020年以降にオープンした新しい会場ですか？',v=>yearAttr(v,2020),1.1);
+  [[2010,'2010年以降'],[2000,'2000年以降'],[1990,'1990年以降']].forEach(([T,s])=>add('y:'+T,'特徴','📅',`${s}にできた会場ですか？（今の建物）`,v=>yearAttr(v,T)));
+  add('showa','特徴','📻','昭和の時代（1988年以前）からある会場ですか？',v=>{const a=v.y0?(v.y0<=1988?1:(v.y0===1989?0:-1)):0;return a;});
+  add('closed','特徴','🚧','すでに閉館・閉店（または長期休館中）の会場ですか？',v=>v.closed?1:-1,1.1);
+  add('renamed','特徴','🔁','これまでに会場の名前が変わったことがありますか？',v=>v.old?1:-0.4);
+  add('N','特徴','🏷️','会場名にスポンサー企業の名前が入っていますか？（ネーミングライツ）',v=>has(v,'N')?1:-0.7);
+  add('d','アクセス','🚇','駅直結（駅から屋根の下や通路で直接行ける）ですか？',v=>has(v,'d')?1:(has(v,'s')?-0.4:-0.6));
+  add('s','アクセス','🚶','最寄り駅から歩いて5分以内ですか？',v=>has(v,'d')||has(v,'s')?1:(has(v,'f')?-1:0));
+  add('f','アクセス','🚌','駅から遠く、歩いて15分以上（またはバス・シャトル）かかりますか？',v=>has(v,'f')?1:(has(v,'d')||has(v,'s')?-1:-0.2));
+  add('U','特徴','🔷','建物の形が独特ですか？（八角形・円形・変わった屋根など）',v=>has(v,'U')?1:-0.4);
+  add('K','特徴','🌲','大きな公園の中、または公園のすぐ隣にありますか？',v=>has(v,'K')?1:-0.4);
+  add('W','特徴','🌊','海や湖のそば（ベイエリア・湖畔）にありますか？',v=>has(v,'W')?1:-0.5);
+  add('M','特徴','🛍️','商業施設や複合ビル（オフィスビル）の中にありますか？',v=>has(v,'M')?1:(v.type==='L'?-0.2:-0.5));
+  add('g','特徴','🏛️','国や自治体（都道府県・市区町村）が建てた公共の施設ですか？',v=>has(v,'g')?1:(has(v,'v')||v.type==='L'?-1:0));
+  add('Q','特徴','🎪','大型の野外フェスやロックフェスの会場として有名ですか？',v=>has(v,'Q')?1:-0.7);
+  add('T','特徴','🎡','遊園地・テーマパーク・リゾートの敷地内（またはすぐ隣）ですか？',v=>has(v,'T')?1:-0.8);
+  add('u','特徴','🎓','大学のキャンパスの中にありますか？',v=>has(v,'u')?1:-0.8);
+  /* 名前 */
+  add('alpha','名前','🔤','会場名にアルファベット（英字）が入っていますか？',v=>/[A-Za-z]/.test(v.name)?1:-1,1.05);
+  const JA_TOK=['ドーム','スタジアム','アリーナ','ホール','会館','文化','市民','県民','劇場','シアター','センター','球場','公園','国際','芸術','メッセ','プラザ','体育館','公会堂','音楽堂','コンサートホール','クラブ','国立','展示','総合','記念'];
+  const asc={};V.forEach(v=>{(v.name.match(/[A-Za-z][A-Za-z0-9'.!-]{2,}/g)||[]).forEach(t=>{const u=t.toUpperCase().replace(/[.'!]+$/,'');(asc[u]=asc[u]||new Set()).add(v.id);});});
+  const STOP=['TOKYO','OSAKA','SHIBUYA','YOKOHAMA','KOBE','NAGOYA','SAPPORO','SENDAI','FUKUOKA','KYOTO','THE','AND','ZEPP','HOKKAIDO','ROPPONGI','HANEDA','SHINJUKU','NAMBA','BAYSIDE','DIVERCITY','BY','ARENA','HALL','STADIUM'];
+  const toks=[...JA_TOK.map(t=>[t,t]),...Object.entries(asc).filter(([u,s])=>s.size>=2&&!STOP.includes(u)).map(([u])=>[u,u])];
+  toks.forEach(([t,label])=>{
+    const n=V.filter(v=>v.name.toLowerCase().includes(t.toLowerCase())).length;
+    if(n<2)return;
+    add('tok:'+t,'名前','💬',`会場名に「${label}」という言葉が入っていますか？`,v=>nameHas(v,t),0.92);
+  });
+  add('digit','名前','🔢','会場名に数字（2002、7th、810 など）が入っていますか？',v=>/[0-9０-９]/.test(v.name)?1:-1,0.9);
+  /* 英字名の頭文字（地名を除いた部分） */
+  const PLACE_ASC=/^(SHIBUYA|SHINJUKU|TOKYO|OSAKA|UMEDA|NAMBA|NAGOYA|SAPPORO|SENDAI|FUKUOKA|KYOTO|KOBE|YOKOHAMA|HIROSHIMA|SPOTIFY|ESAKA|HOLIDAY)\s+/i;
+  const core=v=>{const m=v.name.match(/[A-Za-z].*/);if(!m)return '';let s=m[0];for(let i=0;i<2;i++)s=s.replace(PLACE_ASC,'');return s.toUpperCase();};
+  [['A','E'],['F','L'],['M','R'],['S','Z']].forEach(([a,b])=>{
+    add('ini:'+a,'名前','🔠',`会場名の英字部分（地名をのぞく）は「${a}〜${b}」で始まりますか？`,v=>{const c=core(v)[0];if(!c)return -1;return c>=a&&c<=b?1:-1;},0.85);
+  });
+  return Q;
+}
+
+/* 回答の点数：はい+2 たぶんそう+1 わからない0 たぶん違う-1 いいえ-2 */
+const ANSWERS=[{k:'yes',label:'はい',val:2},{k:'no',label:'いいえ',val:-2},{k:'idk',label:'わからない',val:0},{k:'prob',label:'たぶんそう',val:1},{k:'probnot',label:'たぶん違う',val:-1}];
+const BETA=1.0, MAXQ=50;
+
+function makeGame(V,Q){
+  /* 属性表を前計算 */
+  const A=Q.map(q=>Float32Array.from(V,v=>q.fn(v)));
+  const g={V,Q,A,score:new Float64Array(V.length),excluded:new Set(),hist:[],asked:new Set(),guesses:[]};
+  return g;
+}
+function weights(g){
+  let mx=-Infinity;const s=g.score,n=s.length;
+  for(let i=0;i<n;i++)if(!g.excluded.has(i)&&s[i]>mx)mx=s[i];
+  const w=new Float64Array(n);let tot=0;
+  for(let i=0;i<n;i++){if(g.excluded.has(i))continue;w[i]=Math.exp(BETA*(s[i]-mx));tot+=w[i];}
+  for(let i=0;i<n;i++)w[i]/=tot||1;
+  return w;
+}
+function answer(g,qi,val){
+  const a=g.A[qi];for(let i=0;i<a.length;i++)g.score[i]+=val*a[i];
+  g.hist.push({qi,val});g.asked.add(qi);
+}
+function undo(g){
+  const h=g.hist.pop();if(!h)return null;
+  const a=g.A[h.qi];for(let i=0;i<a.length;i++)g.score[i]-=h.val*a[i];
+  g.asked.delete(h.qi);return h;
+}
+const H2=p=>p<=0||p>=1?0:-(p*Math.log2(p)+(1-p)*Math.log2(1-p));
+function bestQuestions(g,w,rand=Math.random){
+  const idx=[];for(let i=0;i<w.length;i++)if(w[i]>1e-5)idx.push(i);
+  const res=[];
+  for(let qi=0;qi<g.Q.length;qi++){
+    if(g.asked.has(qi))continue;
+    const a=g.A[qi];let py=0,cond=0,tw=0;
+    for(const i of idx){const p=Math.min(0.97,Math.max(0.03,(1+a[i])/2));py+=w[i]*p;cond+=w[i]*H2(p);tw+=w[i];}
+    py/=tw;cond/=tw;
+    const mi=H2(py)-cond;
+    res.push({qi,mi,score:mi*g.Q[qi].w});
+  }
+  res.sort((x,y)=>y.score-x.score);
+  return res;
+}
+function pickQuestion(g,w,rand=Math.random){
+  const r=bestQuestions(g,w);
+  if(!r.length)return null;
+  const top=r[0].score;
+  const pool=top>0?r.filter(x=>x.score>=top*0.9).slice(0,4):[r[0]];
+  const pick=pool[Math.floor(rand()*pool.length)];
+  return {qi:pick.qi,mi:pick.mi,best:r[0].mi};
+}
+function ranked(w){const o=[];for(let i=0;i<w.length;i++)o.push(i);return o.sort((a,b)=>w[b]-w[a]);}
+/* 推測するかどうか */
+function shouldGuess(g,w,best){
+  const r=ranked(w),p1=w[r[0]],p2=w[r[1]]||0,n=g.hist.length;
+  if(n>=MAXQ)return true;
+  /* 予想が外れたあとは、少なくとも2問は聞き直してから次の予想をする */
+  if(g.lastGuessAt!=null&&n-g.lastGuessAt<2&&best>=0.02)return false;
+  if(best<0.02)return true;               /* もう聞いても絞れない */
+  if(p1>=0.93&&n>=10)return true;
+  if(p1>=0.75&&p1>=p2*8&&n>=10)return true;
+  if(best<0.05&&p1>=0.3)return true;
+  if(n>=25&&p1>=0.5&&p1>=p2*3)return true;
+  if(n>=35&&p1>=0.35)return true;
+  return false;
+}
+
+
+
+/* ===================== 画面 ===================== */
+const V=parseVenues(DATA), Q=buildQuestions(V);
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let G=null,cur=-1,guessId=-1,lastLine='';
+const cnt=t=>V.filter(v=>v.type===t).length;
+const top0=()=>window.scrollTo(0,0);
+
+/* ---- 保存（このブラウザの中だけ） ---- */
+const LS={get(k,d){try{const v=localStorage.getItem('lvs_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('lvs_'+k,JSON.stringify(v));}catch(e){}}};
+let rec=LS.get('record',{ai:0,you:0});
+let soundOn=LS.get('sound',true);
+
+/* ---- 効果音（ブラウザの中で合成） ---- */
+let AC=null;
+function tone(f,d=0.09,type='square',vol=0.05,delay=0){
+  if(!soundOn)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+0.02);}catch(e){}
+}
+const SE={
+  tap:()=>tone(880,.05,'square',.03),
+  ans:v=>tone(520+v*90,.08,'triangle',.06),
+  drum:()=>{for(let i=0;i<10;i++)tone(140+i*12,.05,'square',.03,i*.09);},
+  reveal:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.07,i*.09)),
+  win:()=>[784,988,1175,1568,1319,1568].forEach((f,i)=>tone(f,.16,'square',.05,i*.1)),
+  lose:()=>[440,392,349,262].forEach((f,i)=>tone(f,.22,'sawtooth',.04,i*.16)),
+};
+function setSnd(){const b=$('snd');b.textContent=soundOn?'🔊':'🔇';b.setAttribute('aria-label',soundOn?'効果音をオフにする':'効果音をオンにする');b.setAttribute('aria-pressed',String(soundOn));}
+$('snd').onclick=()=>{soundOn=!soundOn;LS.set('sound',soundOn);setSnd();SE.tap();};
+setSnd();
+
+/* ---- AIキャラクター（オリジナル） ---- */
+function avatar(cls=''){
+  return `<div class="avatar ${cls}" aria-hidden="true"><svg viewBox="0 0 120 120">
+  <defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d2470"/><stop offset="1" stop-color="#0a0d33"/></linearGradient>
+  <linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs>
+  <line x1="60" y1="22" x2="60" y2="10" stroke="#8b5cff" stroke-width="3"/><circle class="ant" cx="60" cy="8" r="5" fill="#ff2bd6"/>
+  <path d="M18 62a42 42 0 0 1 84 0" fill="none" stroke="#ff2bd6" stroke-width="6" stroke-linecap="round"/>
+  <rect x="24" y="24" width="72" height="66" rx="24" fill="url(#hg)" stroke="#00f0ff" stroke-width="3"/>
+  <rect x="10" y="52" width="16" height="28" rx="7" fill="#ff2bd6"/><rect x="94" y="52" width="16" height="28" rx="7" fill="#ff2bd6"/>
+  <rect x="33" y="42" width="54" height="30" rx="14" fill="#02030f" stroke="url(#vg)" stroke-width="2"/>
+  <g class="eyes-norm"><ellipse cx="49" cy="57" rx="5" ry="7" fill="#00f0ff"/><ellipse cx="71" cy="57" rx="5" ry="7" fill="#00f0ff"/></g>
+  <g class="eyes-happy" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round"><path d="M43 60q6-9 12 0"/><path d="M65 60q6-9 12 0"/></g>
+  <g class="eyes-sad" fill="none" stroke="#b9a4ff" stroke-width="4" stroke-linecap="round"><path d="M43 55q6 7 12 2"/><path d="M65 57q6 5 12-2"/></g>
+  <g class="eyes-wow" fill="#ffe45c"><circle cx="49" cy="57" r="6"/><circle cx="71" cy="57" r="6"/></g>
+  <rect x="50" y="78" width="20" height="4" rx="2" fill="#00f0ff" opacity=".8"/>
+  <rect x="40" y="94" width="40" height="14" rx="7" fill="#151a55" stroke="#8b5cff" stroke-width="2"/>
+  <circle cx="60" cy="101" r="3" fill="#ffe45c"/>
+  </svg></div>`;
+}
+const EQ='<div class="eq" aria-hidden="true">'+'<span></span>'.repeat(7)+'</div>';
+
+/* ---- セリフ ---- */
+const LINES={
+  start:['さあ、あなたが思い浮かべた会場を当ててみせます！','準備はOKですか？ 最初の質問です！','全国の会場が頭の中に並んでいます…。いきますよ！'],
+  t0:['ふむふむ…まだまだ候補はたくさんあります。','なるほど。全国の会場を思い浮かべています…','いい調子です。次の質問です！','ふむ…ステージ裏を探っています。'],
+  t1:['なるほど、見えてきました…！','少しずつ絞れてきましたよ。','だいぶ候補が減ってきました！','ほうほう、そう来ましたか…！'],
+  t2:['もう少しで分かりそうです！','ステージの照明が見えてきました…！','かなり近づいてきました！','頭の中で客席が見えてきましたよ…！'],
+  t3:['あと一歩…！ほとんど分かりました！','ピンときています…念のため確認させてください！','もう答えが喉まで出かかっています！'],
+  idk:['大丈夫、ほかの質問で絞り込みます！','わからなくても問題ありません。次へ！','了解です。別の角度から攻めます！'],
+  retry:['うーん、悔しい！もう少し質問させてください！','外れましたか…。ここからが本番です！','まだまだ諦めません…！'],
+  late:['手ごわい…！でも絶対に当てます！','かなりの難問ですね…。集中します！','頭がフル回転しています…！'],
+};
+const pick=a=>{let s;do{s=a[Math.floor(Math.random()*a.length)];}while(a.length>1&&s===lastLine);lastLine=s;return s;};
+
+/* ---- 会場カード ---- */
+const fmt=n=>n.toLocaleString('ja-JP');
+function typeLabel(v){
+  if(v.type==='A'&&has(v,'e'))return 'アリーナ（展示場）';
+  if(v.type==='H'&&has(v,'c'))return 'ホール（コンサートホール）';
+  if(v.type==='H'&&has(v,'t'))return 'ホール（劇場）';
+  if(v.type==='L'&&has(v,'j'))return 'ライブハウス（ジャズクラブ型）';
+  if(v.type==='L'&&has(v,'k'))return 'ライブハウス（クラブ）';
+  if(v.type==='S'&&(has(v,'b')||has(v,'B')))return 'スタジアム（野球場）';
+  return TYPE_NAME[v.type];
+}
+function chips(v){
+  const c=[];const add=(t,hot)=>c.push(`<span${hot?' class="hot"':''}>${t}</span>`);
+  if(has(v,'G'))add('5大ドーム',1);
+  if(has(v,'B'))add('プロ野球の本拠地',1);else if(has(v,'h'))add('プロチームの本拠地');
+  if(has(v,'O'))add('オリンピック会場',1);
+  if(has(v,'Q'))add('フェスの会場',1);
+  if(/zepp/i.test(v.name))add('Zepp系列',1);
+  if(has(v,'m'))add('音楽専用');
+  if(has(v,'U'))add('独特の形');
+  if(has(v,'d'))add('駅直結');else if(has(v,'s'))add('駅チカ');
+  if(has(v,'K'))add('公園の中');
+  if(has(v,'W'))add('水辺・ベイエリア');
+  if(has(v,'M'))add('商業施設・ビルの中');
+  if(has(v,'N'))add('ネーミングライツ');
+  if(has(v,'T'))add('テーマパーク・リゾート');
+  if(has(v,'u'))add('大学の中');
+  if(has(v,'g'))add('公共施設');
+  if(v.y1>=2020)add('2020年以降オープン',1);
+  return c.join('');
+}
+function vcard(v){
+  const yr=v.y0?(v.y0!==v.y1?`${v.y0}年（今の建物は${v.y1}年）`:`${v.y0}年`):'—';
+  const st=v.closed==='閉'?`閉館（${v.closedYear}年）`:(v.closed==='休'?`休館中（${v.closedYear}年〜）`:'営業中');
+  return `<div class="vcard panel">
+   <div class="vt"><div class="vi">${TYPE_ICON[v.type]}</div><div><div class="vk">${typeLabel(v)}</div><div class="vn">${esc(v.name)}</div></div></div>
+   <dl><dt>所在地</dt><dd>${prefFull(v.pref)} ${esc(v.city)}${v.area?`（${esc(v.area)}）`:''}</dd>
+   <dt>収容人数</dt><dd>約${fmt(v.cap)}人</dd>
+   <dt>開業</dt><dd>${yr}</dd>
+   <dt>状態</dt><dd>${st}</dd>
+   ${v.oldNames.length?`<dt>旧名</dt><dd>${v.oldNames.map(esc).join('、')}</dd>`:''}</dl>
+   <div class="chips">${chips(v)}</div>
+   <p class="note">※収容人数・開業年は公開情報をもとにした目安です。</p></div>`;
+}
+
+/* ---- 画面：タイトル ---- */
+function showTitle(){
+  G=null;
+  top0();
+  app.innerHTML=`<section class="scr title">
+   <span class="tag">LIVE VENUE QUIZ AI</span>
+   <h1 class="logo"><span class="l1">ライブ会場</span><span class="l2">特定診断</span></h1>
+   ${avatar('think big')}${EQ}
+   <p class="lead">思い浮かべた会場を当てます！</p>
+   <p class="sub">日本のライブ会場・コンサートホールをひとつ思い浮かべてください。<br>全国 <b>${fmt(V.length)}</b> 会場の中から、いくつかの質問だけで特定します。</p>
+   <div class="stats3" aria-label="収録会場の内訳">
+    <div><b>${cnt('D')+cnt('S')+cnt('O')}</b><span>スタジアム級</span></div>
+    <div><b>${cnt('A')}</b><span>アリーナ</span></div>
+    <div><b>${cnt('H')}</b><span>ホール</span></div>
+    <div><b>${cnt('L')}</b><span>ライブハウス</span></div></div>
+   <button class="btn main" id="go" type="button">▶ スタート</button>
+   <button class="btn ghost sm zbtn" type="button" data-zukan="1">📖 会場図鑑 <small>発見 ${fmt(zCount())} / ${fmt(V.length)}</small></button>
+   <div><button class="link" type="button" data-doc="howto">遊び方を見る</button></div>
+   ${rec.ai+rec.you?`<p class="record">これまでの対戦：AIの勝ち <b>${rec.ai}</b> ／ あなたの勝ち <b>${rec.you}</b></p>`:''}
+  </section>`;
+  $('go').onclick=start;
+}
+
+/* ---- ゲーム開始・質問 ---- */
+function start(){
+  SE.tap();
+  G=makeGame(V,Q);G.firstLine=true;
+  next();
+}
+function progressOf(w){
+  let H=0;for(let i=0;i<w.length;i++)if(w[i]>0)H-=w[i]*Math.log2(w[i]);
+  const p1=Math.max(...w);
+  return Math.max(0,Math.min(0.99,Math.max(1-H/Math.log2(V.length),p1*0.97)));
+}
+function next(lineKey){
+  const w=weights(G);
+  if(G.excluded.size>=V.length){showGiveUp();return;}
+  const pq=pickQuestion(G,w);
+  if(!pq||shouldGuess(G,w,pq.best)){showGuess(w);return;}
+  cur=pq.qi;
+  renderQ(w,lineKey);
+}
+function renderQ(w,lineKey){
+  top0();
+  const q=Q[cur],n=G.hist.length+1,pr=progressOf(w);
+  let line;
+  if(G.firstLine){line=pick(LINES.start);G.firstLine=false;}
+  else if(lineKey)line=pick(LINES[lineKey]);
+  else if(n>=30)line=pick(LINES.late);
+  else line=pick(pr<0.3?LINES.t0:pr<0.55?LINES.t1:pr<0.8?LINES.t2:LINES.t3);
+  const face=pr>0.8?'wow':'think';
+  app.innerHTML=`<section class="scr">
+   <div class="qhead"><div class="qno" aria-label="質問${n}">Q${n}</div>
+    <div class="prog"><div class="bar" role="progressbar" aria-label="絞り込み度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pr*100)}"><i id="pbar"></i></div>
+    <div class="lbl"><span>絞り込み度 ${Math.round(pr*100)}%</span><span>最大${MAXQ}問</span></div></div></div>
+   <div class="ai-row">${avatar(face)}<div class="bubble">${esc(line)}</div></div>
+   <div class="qcard panel"><div class="qicon" aria-hidden="true">${q.icon}</div><div class="qcat">${esc(q.cat)}</div><h2 class="qtext">${esc(q.text)}</h2></div>
+   <div class="answers" role="group" aria-label="回答">${ANSWERS.map((a,i)=>`<button class="ans ${a.k}" type="button" data-v="${a.val}"><span class="dot" aria-hidden="true"></span>${a.label}<kbd aria-hidden="true">${i+1}</kbd></button>`).join('')}</div>
+   <div class="qfoot"><button class="link" id="undo" type="button" ${G.hist.length?'':'disabled style="visibility:hidden"'}>← 前の質問に戻る</button><button class="link" id="quit" type="button">やめる</button></div>
+   <div class="quitbox panel" id="quitbox" hidden><p>ゲームをやめてタイトルに戻りますか？</p><div class="row2"><button class="btn ghost sm" id="qno" type="button">続ける</button><button class="btn mg sm" id="qyes" type="button">やめる</button></div></div>
+  </section>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('pbar');if(b)b.style.width=Math.round(pr*100)+'%';}));
+  /* 1つの質問に答えられるのは1回だけ（連打で同じ質問に2回答えないように） */
+  let done=false;
+  const btns=app.querySelectorAll('.ans');
+  btns.forEach(b=>b.onclick=()=>{
+    if(done||!G)return;done=true;
+    btns.forEach(x=>x.disabled=true);$('undo').disabled=true;
+    const v=+b.dataset.v;b.classList.add('picked');SE.ans(v);
+    answer(G,cur,v);
+    setTimeout(()=>{if(G)next(v===0?'idk':null);},120);
+  });
+  $('undo').onclick=()=>{if(done)return;const h=undo(G);if(!h)return;done=true;SE.tap();cur=h.qi;renderQ(weights(G));};
+  $('quit').onclick=()=>{const q=$('quitbox');q.hidden=false;q.scrollIntoView({block:'nearest'});$('qno').focus();};
+  $('qno').onclick=()=>{$('quitbox').hidden=true;};$('qyes').onclick=()=>{SE.tap();showTitle();};
+}
+
+/* ---- 推測 ---- */
+function showGuess(w){
+  top0();
+  const r=ranked(w);guessId=r[0];G.guesses.push(guessId);G.lastGuessAt=G.hist.length;
+  const v=V[guessId];
+  app.innerHTML=`<section class="scr center">
+   ${avatar('think big')}
+   <p class="pre">あなたが思い浮かべたのは…</p>
+   <div id="rv"><div class="drum" aria-hidden="true">・・・</div></div>
+  </section>`;
+  SE.drum();
+  setTimeout(()=>{
+    $('rv').innerHTML=`<h2 class="answer-name pop${v.name.length>16?' xlong':v.name.length>9?' long':''}">『${esc(v.name)}』</h2><p class="desune">ですね！</p>
+     ${vcard(v)}
+     <div class="row2"><button class="btn cy" id="ok" type="button">⭕ 当たった！</button><button class="btn mg" id="ng" type="button">❌ 違うよ</button></div>
+     <p class="muted" style="margin-top:12px">${G.hist.length}問目で判定しました${G.guesses.length>1?`（${G.guesses.length}回目の予想）`:''}</p>`;
+    app.querySelector('.avatar').className='avatar big wow';
+    SE.reveal();
+    let used=false;
+    $('ok').onclick=()=>{if(used)return;used=true;showWin();};
+    $('ng').onclick=()=>{if(used||!G)return;used=true;SE.tap();G.excluded.add(guessId);showAfterNo();};
+  },1100);
+}
+function showWin(){
+  if(!G||G.over)return;G.over=true;
+  top0();
+  const v=V[guessId],n=G.hist.length;
+  rec.ai++;LS.set('record',rec);SE.win();confetti();
+  const isNew=zAdd(v,'a');
+  app.innerHTML=`<section class="scr center">
+   ${avatar('happy big')}${EQ}
+   <p class="big-msg win">やった！当たりました！</p>
+   <p class="muted">${n}問の質問で『${esc(v.name)}』を特定しました${G.guesses.length>1?`（予想${G.guesses.length}回目）`:''}。</p>
+   ${vcard(v)}
+   ${zBadge(v,isNew)}
+   ${shareBlock('win',v,n)}
+   <button class="btn main" id="again" type="button">もう一度遊ぶ</button>
+  </section>`;
+  bindShare('win',v,n);$('again').onclick=start;
+}
+function showAfterNo(){
+  top0();
+  const n=G.hist.length,canGo=n<MAXQ;
+  app.innerHTML=`<section class="scr center">
+   ${avatar('sad big')}
+   <p class="big-msg lose">うーん、<br>違いましたか…！</p>
+   <p class="muted" style="margin-bottom:18px">${canGo?`まだ ${MAXQ-n} 問まで質問できます。<br>続けますか？ それとも答えを教えてくれますか？`:`${MAXQ}問を使い切ってしまいました…。<br>正解の会場を教えてください！`}</p>
+   <div class="stack">
+    ${canGo?`<button class="btn main" id="cont" type="button">質問を続ける</button>`:''}
+    <button class="btn ${canGo?'ghost':'main'}" id="tell" type="button">🔎 答えを教える（降参させる）</button>
+   </div>
+  </section>`;
+  if(canGo)$('cont').onclick=()=>{SE.tap();next('retry');};
+  $('tell').onclick=()=>{SE.tap();showSearch();};
+}
+
+/* ---- 検索 ---- */
+const kata2hira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const norm=s=>kata2hira(String(s).normalize('NFKC').toLowerCase()).replace(/[\s・･\-‐ー－_.,'’!！()（）「」『』&＆+]/g,'');
+/* よみがな（ひらがなでも探せるように。よく出てくる地名・言葉だけ） */
+const YOMI=('日本武道館:にっぽんぶどうかん,武道館:ぶどうかん,国技館:こくぎかん,東京:とうきょう,大阪:おおさか,横浜:よこはま,名古屋:なごや,札幌:さっぽろ,福岡:ふくおか,仙台:せんだい,京都:きょうと,神戸:こうべ,広島:ひろしま,'+
+'渋谷:しぶや,新宿:しんじゅく,下北沢:しもきたざわ,池袋:いけぶくろ,吉祥寺:きちじょうじ,高円寺:こうえんじ,中野:なかの,恵比寿:えびす,代官山:だいかんやま,原宿:はらじゅく,六本木:ろっぽんぎ,秋葉原:あきはばら,品川:しながわ,赤坂:あかさか,青山:あおやま,表参道:おもてさんどう,'+
+'日比谷:ひびや,有楽町:ゆうらくちょう,銀座:ぎんざ,日本橋:にほんばし,両国:りょうごく,上野:うえの,浅草:あさくさ,神田:かんだ,水道橋:すいどうばし,後楽園:こうらくえん,お台場:おだいば,台場:だいば,有明:ありあけ,豊洲:とよす,羽田:はねだ,目黒:めぐろ,中目黒:なかめぐろ,三軒茶屋:さんげんぢゃや,大塚:おおつか,高田馬場:たかだのばば,'+
+'代々木:よよぎ,国立:こくりつ,立川:たちかわ,八王子:はちおうじ,町田:まちだ,府中:ふちゅう,調布:ちょうふ,武蔵野:むさしの,三鷹:みたか,国分寺:こくぶんじ,荻窪:おぎくぼ,阿佐ヶ谷:あさがや,西荻窪:にしおぎくぼ,下高井戸:しもたかいど,蒲田:かまた,大森:おおもり,北千住:きたせんじゅ,錦糸町:きんしちょう,亀戸:かめいど,'+
+'川崎:かわさき,相模原:さがみはら,横須賀:よこすか,藤沢:ふじさわ,鎌倉:かまくら,小田原:おだわら,厚木:あつぎ,新横浜:しんよこはま,桜木町:さくらぎちょう,関内:かんない,みなとみらい:みなとみらい,赤レンガ:あかれんが,'+
+'埼玉:さいたま,大宮:おおみや,浦和:うらわ,川越:かわごえ,所沢:ところざわ,越谷:こしがや,川口:かわぐち,千葉:ちば,幕張:まくはり,船橋:ふなばし,柏:かしわ,松戸:まつど,市川:いちかわ,舞浜:まいはま,浦安:うらやす,'+
+'茨城:いばらき,水戸:みと,つくば:つくば,日立:ひたち,栃木:とちぎ,宇都宮:うつのみや,群馬:ぐんま,前橋:まえばし,高崎:たかさき,山梨:やまなし,甲府:こうふ,'+
+'北海道:ほっかいどう,函館:はこだて,旭川:あさひかわ,帯広:おびひろ,釧路:くしろ,苫小牧:とまこまい,青森:あおもり,八戸:はちのへ,弘前:ひろさき,岩手:いわて,盛岡:もりおか,宮城:みやぎ,秋田:あきた,山形:やまがた,酒田:さかた,福島:ふくしま,郡山:こおりやま,'+
+'新潟:にいがた,長岡:ながおか,富山:とやま,石川:いしかわ,金沢:かなざわ,福井:ふくい,長野:ながの,松本:まつもと,岐阜:ぎふ,静岡:しずおか,浜松:はままつ,沼津:ぬまづ,愛知:あいち,豊橋:とよはし,豊田:とよた,岡崎:おかざき,一宮:いちのみや,栄:さかえ,新栄:しんさかえ,今池:いまいけ,大須:おおす,金山:かなやま,'+
+'三重:みえ,四日市:よっかいち,鈴鹿:すずか,滋賀:しが,大津:おおつ,奈良:なら,和歌山:わかやま,兵庫:ひょうご,姫路:ひめじ,西宮:にしのみや,尼崎:あまがさき,甲子園:こうしえん,宝塚:たからづか,明石:あかし,'+
+'梅田:うめだ,難波:なんば,心斎橋:しんさいばし,堀江:ほりえ,南堀江:みなみほりえ,天王寺:てんのうじ,京橋:きょうばし,十三:じゅうそう,中之島:なかのしま,舞洲:まいしま,堺:さかい,吹田:すいた,豊中:とよなか,江坂:えさか,大阪城:おおさかじょう,'+
+'岡山:おかやま,倉敷:くらしき,福山:ふくやま,鳥取:とっとり,米子:よなご,島根:しまね,松江:まつえ,出雲:いずも,山口:やまぐち,下関:しものせき,徳島:とくしま,香川:かがわ,高松:たかまつ,愛媛:えひめ,松山:まつやま,高知:こうち,'+
+'北九州:きたきゅうしゅう,小倉:こくら,博多:はかた,天神:てんじん,久留米:くるめ,佐賀:さが,長崎:ながさき,佐世保:させぼ,熊本:くまもと,大分:おおいた,別府:べっぷ,宮崎:みやざき,鹿児島:かごしま,沖縄:おきなわ,那覇:なは,宜野湾:ぎのわん,'+
+'市民会館:しみんかいかん,文化会館:ぶんかかいかん,会館:かいかん,市民:しみん,県民:けんみん,区民:くみん,府民:ふみん,文化:ぶんか,芸術:げいじゅつ,劇場:げきじょう,国際:こくさい,体育館:たいいくかん,総合:そうごう,公園:こうえん,公会堂:こうかいどう,'+
+'野外音楽堂:やがいおんがくどう,音楽堂:おんがくどう,音楽:おんがく,野外:やがい,野音:やおん,球場:きゅうじょう,競技場:きょうぎじょう,運動:うんどう,交流:こうりゅう,記念:きねん,中央:ちゅうおう,会議:かいぎ,展示:てんじ,産業:さんぎょう,'+
+'大ホール:だいほーる,小ホール:しょうほーる,中ホール:ちゅうほーる,大劇場:だいげきじょう,歌舞伎:かぶき,演舞場:えんぶじょう,明治座:めいじざ,御園座:みそのざ,南座:みなみざ,博多座:はかたざ,松竹座:しょうちくざ,帝国劇場:ていこくげきじょう,四季:しき,'+
+'倉庫:そうこ,森:もり,杜:もり,夢:ゆめ,響:ひびき,海:うみ,港:みなと,城:じょう,国:くに,県:けん,市:し,区:く,第一:だいいち,第二:だいに,新:しん,西:にし,東:ひがし,南:みなみ,北:きた,中:なか,大:だい').split(',').map(x=>x.split(':')).sort((a,b)=>b[0].length-a[0].length);
+const yomi=s=>{let r='';for(let i=0;i<s.length;){const h=YOMI.find(([k])=>s.startsWith(k,i));if(h){r+=h[1];i+=h[0].length;}else{r+=s[i];i++;}}return r;};
+const qTokens=s=>String(s).normalize('NFKC').split(/[\s　]+/).map(norm).filter(Boolean);
+V.forEach(v=>{
+  const base=[v.name,...v.aliases,v.city,prefFull(v.pref),v.area];
+  v.nkey=norm(v.name);v.ykey=norm(yomi(v.name));
+  v.key=norm(base.join(' '))+' '+norm(base.map(yomi).join(' '));
+  v.pkey=norm([v.city,prefFull(v.pref),v.area,TYPE_NAME[v.type]].join(' '))+' '+norm([v.city,prefFull(v.pref),v.area].map(yomi).join(' '));
+});
+function showSearch(){
+  top0();
+  app.innerHTML=`<section class="scr">
+   <div class="ai-row">${avatar('sad')}<div class="bubble">降参です…。あなたが思い浮かべた会場を教えてください！</div></div>
+   <label class="sr" for="q">会場名で検索</label>
+   <div class="search"><input id="q" type="search" placeholder="会場名・地名で検索（例：武道館、渋谷）" autocomplete="off" enterkeyhint="search"></div>
+   <div class="results" id="res" role="list"></div>
+   <div class="stack"><button class="btn ghost sm" id="notin" type="button">リストにない会場だった</button></div>
+  </section>`;
+  const inp=$('q'),res=$('res');
+  const draw=()=>{
+    const ks=qTokens(inp.value),k=ks.join('');
+    let list;
+    if(!k){list=G?G.guesses.length?ranked(weights(G)).filter(i=>!G.excluded.has(i)).slice(0,8).map(i=>V[i]):[]:[];}
+    else{
+      /* 会場名の先頭に一致 → 会場名のどこかに一致 → 別名・地名に一致 の順。同じなら大きい会場から */
+      const rank=v=>{const t=ks[0];return v.nkey.startsWith(t)||v.ykey.startsWith(t)?0:v.nkey.includes(t)||v.ykey.includes(t)?1:2;};
+      list=V.filter(v=>ks.every(t=>v.key.includes(t))).sort((a,b)=>rank(a)-rank(b)||b.cap-a.cap).slice(0,60);}
+    res.innerHTML=(!k&&list.length?'<p class="hint">AIが迷っていた候補（または会場名で検索してください）</p>':'')+
+      (list.length?list.map(v=>`<button class="res" type="button" role="listitem" data-id="${v.id}"><span class="ri" aria-hidden="true">${TYPE_ICON[v.type]}</span><span><b>${esc(v.name)}</b><small>${prefFull(v.pref)} ${esc(v.city)}・${typeLabel(v)}${v.closed?` ・<span class="closed">${v.closed==='閉'?'閉館':'休館中'}</span>`:''}</small></span></button>`).join(''):(k?'<p class="hint">見つかりませんでした。別の言葉や地名でも探せます。</p>':''));
+    res.querySelectorAll('.res').forEach(b=>b.onclick=()=>{SE.tap();showGiveUp(V[+b.dataset.id]);});
+  };
+  inp.oninput=draw;draw();
+  setTimeout(()=>inp.focus(),50);
+  $('notin').onclick=()=>{SE.tap();showGiveUp(null);};
+}
+
+/* ===================== 会場図鑑 ===================== */
+const PREFS='北海道,青森,岩手,宮城,秋田,山形,福島,茨城,栃木,群馬,埼玉,千葉,東京,神奈川,新潟,富山,石川,福井,山梨,長野,岐阜,静岡,愛知,三重,滋賀,京都,大阪,兵庫,奈良,和歌山,鳥取,島根,岡山,広島,山口,徳島,香川,愛媛,高知,福岡,佐賀,長崎,熊本,大分,宮崎,鹿児島,沖縄'.split(',');
+const REGIONS=['北海道・東北','関東','中部','関西','中国・四国','九州・沖縄'];
+const ZV=[...V].sort((a,b)=>PREFS.indexOf(a.pref)-PREFS.indexOf(b.pref)||'DSOAHL'.indexOf(a.type)-'DSOAHL'.indexOf(b.type)||b.cap-a.cap||(a.name<b.name?-1:1));
+ZV.forEach((v,i)=>{v.no=i+1;});
+const noStr=v=>'No.'+String(v.no).padStart(4,'0');
+/* 記録：{会場名:{a:AIが当てた回数,y:あなたが勝った回数,t:初めての日時,l:最後の日時}} */
+let ZK=LS.get('zukan',{});
+if(!ZK||typeof ZK!=='object'||Array.isArray(ZK))ZK={};
+{ /* 名前が変わった会場の記録は、新しい名前に引き継ぐ */
+  const by={};V.forEach(v=>{by[v.name]=v;});V.forEach(v=>v.oldNames.forEach(o=>{if(!by[o])by[o]=v;}));
+  let moved=false;const out={};
+  for(const [k,r] of Object.entries(ZK)){
+    if(!r||typeof r!=='object')continue;
+    const v=by[k],key=v?v.name:k;if(key!==k)moved=true;
+    const o=out[key];
+    out[key]=o?{a:(o.a||0)+(r.a||0),y:(o.y||0)+(r.y||0),t:Math.min(o.t||Infinity,r.t||Infinity),l:Math.max(o.l||0,r.l||0)}:r;
+  }
+  ZK=out;if(moved)LS.set('zukan',ZK);
+}
+const zGot=v=>!!ZK[v.name];
+const zCount=()=>V.reduce((n,v)=>n+(ZK[v.name]?1:0),0);
+function zAdd(v,who){
+  const r=ZK[v.name],now=Date.now();
+  ZK[v.name]=r?{...r,[who]:(r[who]||0)+1,l:now}:{a:who==='a'?1:0,y:who==='y'?1:0,t:now,l:now};
+  LS.set('zukan',ZK);
+  return !r;
+}
+const RANKS=[[0,'見習いリスナー'],[5,'ライブ好き'],[20,'遠征デビュー'],[50,'全国ツアー参戦中'],[100,'会場マスター'],[300,'ライブ会場博士'],[700,'伝説の遠征王'],[V.length,'全会場制覇！']];
+const rankOf=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
+const dstr=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;};
+function zBadge(v,isNew){
+  const n=zCount();
+  return `<div class="zbadge${isNew?' new':''}"><span class="zb-i" aria-hidden="true">📖</span><span>${isNew?'<b>NEW!</b>図鑑に登録しました':'図鑑に登録ずみの会場です'}<small>${noStr(v)}・発見 ${fmt(n)} / ${fmt(V.length)}</small></span><button class="link" type="button" data-zukan="1">図鑑を見る</button></div>`;
+}
+let ZF={r:'',t:'',got:false,q:''},zList=[];
+function showZukan(){
+  G=null;top0();closeDoc();
+  const n=zCount(),pct=Math.floor(n/V.length*1000)/10;
+  app.innerHTML=`<section class="scr">
+   <div class="zhead panel">
+    <div class="ztt"><div class="zicon" aria-hidden="true">📖</div><div><h2>会場図鑑</h2><p class="zrank">称号：<b>${rankOf(n)}</b></p></div></div>
+    <div class="zprog"><div class="zbar" role="progressbar" aria-label="図鑑の発見率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>
+     <div class="lbl"><span>発見 <b>${fmt(n)}</b> / ${fmt(V.length)}</span><span>${pct}%</span></div></div>
+    <div class="zreg" role="group" aria-label="地方で絞り込む">${REGIONS.map(r=>{const all=V.filter(v=>v.region===r),g=all.filter(zGot).length;
+      return `<button type="button" data-r="${r}" class="${ZF.r===r?'on':''}${g===all.length?' done':''}" aria-pressed="${ZF.r===r}"><span>${r}</span><b>${g}/${all.length}</b></button>`;}).join('')}</div>
+    <p class="muted zhelp">ゲームで答えになった会場が登録されます（AIに当てられても、AIを降参させても登録）。「？？？」をタップするとヒントが見られます。</p>
+   </div>
+   <label class="sr" for="zq">図鑑の中を検索</label>
+   <div class="search"><input id="zq" type="search" placeholder="地名・発見した会場名で探す" autocomplete="off" enterkeyhint="search" value="${esc(ZF.q)}"></div>
+   <div class="ztype" role="group" aria-label="種類で絞り込む">${[['','すべて'],...'DSOAHL'.split('').map(t=>[t,TYPE_ICON[t]+' '+TYPE_NAME[t]])].map(([t,l])=>`<button type="button" data-t="${t}" class="${ZF.t===t?'on':''}" aria-pressed="${ZF.t===t}">${l}</button>`).join('')}</div>
+   <label class="zgot"><input type="checkbox" id="zgot" ${ZF.got?'checked':''}>発見した会場だけ表示</label>
+   <div id="zlist"></div>
+   <div class="stack zfoot"><button class="btn main" id="zplay" type="button">▶ ゲームで会場を発見しに行く</button><button class="btn ghost sm" id="zback" type="button">← タイトルに戻る</button></div>
+   <div class="zreset"><button class="link" id="zreset" type="button">図鑑の記録を消す</button></div>
+   <div class="quitbox panel" id="zresetbox" hidden><p>図鑑の記録（発見した ${fmt(n)} 会場）をすべて消しますか？<br><small class="muted">消した記録は元に戻せません。</small></p><div class="row2"><button class="btn ghost sm" id="zrno" type="button">やめる</button><button class="btn mg sm" id="zryes" type="button">消す</button></div></div>
+  </section>`;
+  const inp=$('zq');
+  inp.oninput=()=>{ZF.q=inp.value;drawZ();};
+  app.querySelectorAll('.zreg button').forEach(b=>b.onclick=()=>{SE.tap();ZF.r=ZF.r===b.dataset.r?'':b.dataset.r;app.querySelectorAll('.zreg button').forEach(x=>{x.classList.toggle('on',x.dataset.r===ZF.r);x.setAttribute('aria-pressed',String(x.dataset.r===ZF.r));});drawZ();});
+  app.querySelectorAll('.ztype button').forEach(b=>b.onclick=()=>{SE.tap();ZF.t=b.dataset.t;app.querySelectorAll('.ztype button').forEach(x=>{x.classList.toggle('on',x.dataset.t===ZF.t);x.setAttribute('aria-pressed',String(x.dataset.t===ZF.t));});drawZ();});
+  $('zgot').onchange=e=>{ZF.got=e.target.checked;drawZ();};
+  $('zplay').onclick=start;$('zback').onclick=()=>{SE.tap();showTitle();};
+  $('zreset').onclick=()=>{const b=$('zresetbox');b.hidden=false;b.scrollIntoView({block:'nearest'});$('zrno').focus();};
+  $('zrno').onclick=()=>{$('zresetbox').hidden=true;};
+  $('zryes').onclick=()=>{ZK={};LS.set('zukan',ZK);toast('図鑑の記録を消しました');showZukan();};
+  $('zlist').onclick=e=>{const b=e.target.closest('.ztile');if(b){SE.tap();showZDetail(+b.dataset.id);}};
+  drawZ();
+}
+function zTile(v){
+  const g=zGot(v);
+  return `<button class="ztile ${g?'got':'unk'}${g&&v.closed==='閉'?' cl':''}${g&&v.closed==='休'?' rest':''}" type="button" data-id="${v.id}" aria-label="${noStr(v)} ${g?esc(v.name):'未発見'}（${prefFull(v.pref)}${esc(v.city)}・${TYPE_NAME[v.type]}）"><span class="zi" aria-hidden="true">${TYPE_ICON[v.type]}</span><span class="zb"><span class="zno">${noStr(v)}</span><b>${g?esc(v.name):'？？？'}</b><small>${esc(v.city)}・${TYPE_NAME[v.type]}</small></span></button>`;
+}
+function drawZ(){
+  const ks=qTokens(ZF.q);
+  zList=ZV.filter(v=>(!ZF.r||v.region===ZF.r)&&(!ZF.t||v.type===ZF.t)&&(!ZF.got||zGot(v))&&(!ks.length||ks.every(t=>(zGot(v)?v.key+' '+v.pkey:v.pkey).includes(t))));
+  let h='';
+  if(!ZF.r&&!ZF.t&&!ZF.got&&!ks.length){
+    const rc=V.filter(zGot).sort((a,b)=>(ZK[b.name].l||0)-(ZK[a.name].l||0)).slice(0,6);
+    if(rc.length)h+=`<div class="zrecent"><h3>最近の発見<small>${rc.length}件</small></h3><div class="zgrid">${rc.map(zTile).join('')}</div></div>`;
+  }
+  h+=`<p class="zcount">${fmt(zList.length)}件を表示</p>`;
+  const byP={};zList.forEach(v=>{(byP[v.pref]=byP[v.pref]||[]).push(v);});
+  PREFS.forEach(p=>{
+    const l=byP[p];if(!l)return;
+    const all=V.filter(v=>v.pref===p),g=all.filter(zGot).length;
+    h+=`<div class="zgroup"><h3 class="zpref">${prefFull(p)}<small class="${g===all.length?'done':''}">発見 ${g}/${all.length}</small></h3><div class="zgrid">${l.map(zTile).join('')}</div></div>`;
+  });
+  if(!zList.length)h+=`<p class="hint">${ZF.got?'まだ発見した会場がありません。ゲームで遊んで会場を発見しましょう！':'見つかりませんでした。'}</p>`;
+  $('zlist').innerHTML=h;
+}
+function showZDetail(id){
+  const v=V[id],g=zGot(v),r=ZK[v.name],m=$('modal');
+  const i=zList.findIndex(x=>x.id===id),prev=i>0?zList[i-1]:null,nx=i>=0&&i<zList.length-1?zList[i+1]:null;
+  const capR=v.cap>=40000?'4万人以上':v.cap>=10000?'1万〜4万人':v.cap>=3000?'3,000〜1万人':v.cap>=1000?'1,000〜3,000人':v.cap>=300?'300〜1,000人':'300人未満';
+  const body=g?`${vcard(v)}
+    <div class="zmy"><div><b>${r.a||0}</b><span>AIが当てた</span></div><div><b>${r.y||0}</b><span>AIが降参した</span></div><div><b style="font-size:13px;line-height:1.9">${r.t?dstr(r.t):'—'}</b><span>はじめて発見</span></div></div>`
+   :`<div class="vcard panel zunk"><div class="vk">まだ発見していません</div><div class="zq" aria-label="未発見">？？？</div>
+     <dl style="text-align:left"><dt>所在地</dt><dd>${prefFull(v.pref)} ${esc(v.city)}</dd><dt>種類</dt><dd>${TYPE_ICON[v.type]} ${TYPE_NAME[v.type]}</dd><dt>規模</dt><dd>${capR}</dd><dt>状態</dt><dd>${v.closed==='閉'?'閉館':v.closed==='休'?'休館中':'営業中'}</dd></dl>
+     <p class="note">この会場を思い浮かべてゲームで遊ぶと、図鑑に登録されます。</p></div>`;
+  m.innerHTML=`<div class="mbox"><div class="policy zdet" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+   <h3 id="pTitle" tabindex="-1">📖 ${noStr(v)}</h3>${body}
+   <div class="znav"><button class="btn ghost sm" id="zprev" type="button" ${prev?'':'disabled'}>‹ 前の会場</button><button class="btn ghost sm" id="znext" type="button" ${nx?'':'disabled'}>次の会場 ›</button></div>
+   <button class="btn main" id="mClose" type="button">閉じる</button></div></div>`;
+  openModal();
+  if(prev)$('zprev').onclick=()=>{SE.tap();showZDetail(prev.id);};
+  if(nx)$('znext').onclick=()=>{SE.tap();showZDetail(nx.id);};
+  $('mClose').onclick=closeDoc;
+}
+
+/* ---- 降参 ---- */
+function showGiveUp(v){
+  if(G){if(G.over)return;G.over=true;}
+  top0();
+  const n=G?G.hist.length:0;
+  rec.you++;LS.set('record',rec);SE.lose();
+  const last=G&&G.guesses.length?V[G.guesses[G.guesses.length-1]]:null;
+  const guessedBefore=v&&G&&G.guesses.includes(v.id);
+  const isNew=v?zAdd(v,'y'):false;
+  app.innerHTML=`<section class="scr center">
+   ${avatar('sad big')}
+   <p class="big-msg lose">参りました！<br>降参です…</p>
+   <p class="muted">${v?`正解は『${esc(v.name)}』だったんですね！<br>${n}問かけても当てられませんでした。`:'その会場は、まだ覚えていませんでした…。<br>もっと勉強しておきます！'}</p>
+   ${guessedBefore?`<p class="muted">（あれ？ その会場は、さっきAIが予想していました…！）</p>`:''}
+   ${v?vcard(v):''}
+   ${v?zBadge(v,isNew):''}
+   ${last&&(!v||last.id!==v.id)?`<p class="muted">AIの最後の予想：『${esc(last.name)}』</p>`:''}
+   ${shareBlock('lose',v,n)}
+   <button class="btn main" id="again" type="button">もう一度遊ぶ</button>
+  </section>`;
+  bindShare('lose',v,n);$('again').onclick=start;
+}
+
+/* ---- シェア ---- */
+function shareText(kind,v,n){
+  if(kind==='win')return `【ライブ会場特定診断】AIに『${v.name}』を${n}問で当てられた…！🎤\nあなたが思い浮かべた会場も当てられる？`;
+  return v?`【ライブ会場特定診断】AIが降参！『${v.name}』は当てられなかった😎\n${n}問の勝負に勝ちました！`:`【ライブ会場特定診断】AIが降参！思い浮かべた会場を当てられなかった😎`;
+}
+function shareBlock(kind,v,n){
+  const u='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(kind,v,n))+'&url='+encodeURIComponent(SITE_URL)+'&hashtags='+encodeURIComponent('ライブ会場特定診断');
+  return `<div class="share"><a class="btn xbtn sm" href="${esc(u)}" target="_blank" rel="noopener">𝕏 でシェア</a>${v?`<button class="btn ghost sm" id="img" type="button">🖼 結果画像を保存</button>`:''}</div>`;
+}
+function bindShare(kind,v,n){
+  if(v)$('img').onclick=()=>saveImage(kind,v,n);
+}
+function fitText(ctx,text,maxW,size,weight='900'){
+  let s=size;do{ctx.font=`${weight} ${s}px ${getComputedStyle(document.body).fontFamily}`;if(ctx.measureText(text).width<=maxW)break;s-=2;}while(s>18);return s;
+}
+function drawResult(kind,v,n){
+  const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#04051a');bg.addColorStop(1,'#120a3c');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const beam=(cx,col,ang)=>{x.save();x.translate(cx,-40);x.rotate(ang);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.moveTo(-8,0);x.lineTo(8,0);x.lineTo(260,H+80);x.lineTo(-260,H+80);x.closePath();x.globalAlpha=.35;x.fill();x.restore();};
+  beam(160,'rgba(0,240,255,1)',-.35);beam(1040,'rgba(255,43,214,1)',.35);beam(600,'rgba(139,92,255,1)',0);
+  x.strokeStyle='rgba(0,240,255,.8)';x.lineWidth=4;x.shadowColor='#00f0ff';x.shadowBlur=18;x.strokeRect(24,24,W-48,H-48);x.shadowBlur=0;
+  x.textAlign='center';x.fillStyle='#eef1ff';
+  x.font=`900 34px ${getComputedStyle(document.body).fontFamily}`;
+  x.shadowColor='#00f0ff';x.shadowBlur=14;x.fillText('🎤 ライブ会場特定診断',W/2,96);
+  x.shadowBlur=0;x.fillStyle='#ffe45c';x.font=`800 32px ${getComputedStyle(document.body).fontFamily}`;
+  x.fillText(kind==='win'?`AIが ${n}問 で当てました！`:`AIが降参！ ${n}問の勝負に勝利`,W/2,170);
+  x.fillStyle='#9aa3d6';x.font=`700 28px ${getComputedStyle(document.body).fontFamily}`;x.fillText('思い浮かべた会場は…',W/2,250);
+  const nm=`『${v.name}』`;const s=fitText(x,nm,W-140,86);
+  x.fillStyle='#fff';x.shadowColor='#ff2bd6';x.shadowBlur=26;x.fillText(nm,W/2,250+40+s*.85);x.shadowBlur=0;
+  x.fillStyle='#cfd5ff';
+  const info=`${prefFull(v.pref)} ${v.city} ・ ${typeLabel(v)} ・ 約${fmt(v.cap)}人`;fitText(x,info,W-140,28,'700');
+  x.fillText(info,W/2,470);
+  x.fillStyle='#9aa3d6';x.font=`600 22px ${getComputedStyle(document.body).fontFamily}`;
+  x.fillText(SITE_URL.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,560);
+  x.textAlign='right';x.fillText('Created by holofan5',W-48,H-44);
+  return c;
+}
+/* Claude上で開いたときは、その画面の保存機能を使う */
+let DL=null;
+try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});}catch(e){}
+function saveImage(kind,v,n){
+  const c=drawResult(kind,v,n),url=c.toDataURL('image/png'),m=$('modal');
+  m.innerHTML=`<div class="mbox"><div class="policy" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+   <h3 id="pTitle" tabindex="-1">結果画像</h3>
+   <img class="imgprev" src="${url}" alt="結果画像：${esc(v.name)}" width="1200" height="630">
+   <p class="muted" style="margin-bottom:14px">うまく保存できないときは、画像を長押し（パソコンは右クリック）して保存してください。</p>
+   <div class="stack"><button class="btn main" id="dl" type="button">画像を保存する</button><button class="btn ghost" id="mClose" type="button">閉じる</button></div></div></div>`;
+  openModal();
+  $('mClose').onclick=closeDoc;
+  $('dl').onclick=()=>{
+    c.toBlob(async b=>{
+      if(!b)return;
+      if(DL){
+        try{await DL.save({filename:'live-venue-result.png',data:b});toast('結果画像を保存しました');}
+        catch(e){if(!e||e.code!=='declined')toast('画像を長押し（右クリック）して保存してください');}
+        return;
+      }
+      try{const file=new File([b],'live-venue-result.png',{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:shareText(kind,v,n)+'\n'+SITE_URL});return;}
+      }catch(e){if(e&&e.name==='AbortError')return;}
+      try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-venue-result.png';document.body.appendChild(a);a.click();
+        setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast('保存を始めました（保存されないときは画像を長押ししてください）');}
+      catch(e){toast('画像を長押しして保存してください');}
+    },'image/png');
+  };
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200);}
+function confetti(){
+  const d=document.createElement('div');d.className='confetti';d.setAttribute('aria-hidden','true');
+  const cols=['#00f0ff','#ff2bd6','#ffe45c','#8b5cff','#3dffa8'];
+  for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%5];e.style.animationDuration=(1.8+Math.random()*1.8)+'s';e.style.animationDelay=Math.random()*.6+'s';e.style.transform=`rotate(${Math.random()*360}deg)`;d.appendChild(e);}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),4500);
+}
+
+/* ===================== 遊び方・規約 ===================== */
+const DOCS={
+howto:{t:'遊び方',d:'',h:()=>`
+  <ol><li>日本のライブ会場・コンサートホールを<b>ひとつ</b>思い浮かべます。ドーム・スタジアム・アリーナ・ホール・ライブハウス・野外会場まで、全国 ${fmt(V.length)} 会場を収録しています。閉館した会場（中野サンプラザなど）もOKです。</li>
+  <li>「スタート」を押すと、AIが質問をします。5つのボタンから答えてください。</li>
+  <li>AIは答えをもとに候補を絞り込み、分かったところで「あなたが思い浮かべたのは…『〇〇』ですね！」と発表します。</li>
+  <li>当たっていたら「当たった！」、違っていたら「違うよ」を押します。</li>
+  <li>「違うよ」のあとは、質問を続けるか、答えを教えるかを選べます。答えを教えるときは、検索して会場をタップしてください。AIが降参します。</li></ol>
+  <h4>回答ボタンについて</h4>
+  <ul><li>「はい」「たぶんそう」「わからない」「たぶん違う」「いいえ」の5つです。自信がないときは「たぶん」や「わからない」を選んでください。</li>
+  <li>答えは点数として計算されます（はい ＋2／たぶんそう ＋1／わからない 0／たぶん違う －1／いいえ －2）。少しくらい間違えても、ほかの質問で取り返せます。</li>
+  <li>収容人数や開業年の質問は、だいたいで大丈夫です。</li>
+  <li>答えを間違えたときは「前の質問に戻る」でやり直せます。</li></ul>
+  <h4>会場図鑑</h4>
+  <ul><li>ゲームで答えになった会場は「会場図鑑」に登録されます。AIに当てられたときも、AIを降参させたときも登録されます。</li>
+  <li>まだ発見していない会場は「？？？」で表示されます。タップすると、場所・種類・規模のヒントが見られます。</li>
+  <li>地方・種類で絞り込んだり、地名で探したりできます。発見した数に応じて称号が変わります。全 ${fmt(V.length)} 会場の制覇をめざしてください。</li>
+  <li>図鑑の記録はお使いのブラウザに保存されます。図鑑の画面のいちばん下から消すこともできます。</li></ul>
+  <h4>質問の数</h4>
+  <p>だいたい10〜20問ほどで答えを出します。むずかしい会場では30問、40問とかかることもあります。最大${MAXQ}問です。</p>
+  <h4>そのほか</h4>
+  <ul><li>結果は「𝕏 でシェア」で投稿したり、「結果画像を保存」で画像にしたりできます。</li>
+  <li>画面右上のスピーカーのボタンで、効果音のオン・オフを切り替えられます。</li>
+  <li>対戦成績（AIの勝ち・あなたの勝ち）と図鑑の記録は、お使いのブラウザに保存されます。</li>
+  <li>会場の検索は、ひらがなの読み（例：ぶどうかん、しぶや）でも探せます。言葉をスペースで区切ると、すべてを含む会場にしぼれます。</li></ul>`},
+about:{t:'このサイトについて',d:'',h:()=>`
+  <p>「ライブ会場特定診断」は、プレイヤーが思い浮かべた日本のライブ会場を、AIがいくつかの質問だけで当てる、ブラウザで遊べる無料のゲームです。holofan5 が個人で作っている非公式のファンサイトです。</p>
+  <h4>収録内容（${VER}）</h4>
+  <ul><li>会場 ${fmt(V.length)}件（ドーム ${cnt('D')}・スタジアム ${cnt('S')}・野外会場 ${cnt('O')}・アリーナ ${cnt('A')}・ホール ${cnt('H')}・ライブハウス ${cnt('L')}）</li>
+  <li>都道府県 ${new Set(V.map(v=>v.pref)).size}／閉館・休館中の会場 ${V.filter(v=>v.closed).length}件</li>
+  <li>質問 ${Q.length}種類（地域・種類・規模・特徴・アクセス・名前など）</li></ul>
+  <h4>しくみ</h4>
+  <p>それぞれの会場に、地域・種類・収容人数・開業年・屋根の有無・駅からの近さなどの特徴を持たせています。回答を点数にして会場ごとに集計し、残っている候補をいちばんよく半分に分けられる質問を、その都度えらんで出しています。外部のAIサービスには接続しておらず、すべてお使いのブラウザの中で計算しています。</p>
+  <h4>載せている情報について</h4>
+  <ul><li>会場の名前・所在地・収容人数・開業年・閉館年などは、各施設の公式サイトや Wikipedia などの公開されている情報をもとに、2026年12月時点でまとめたものです。</li>
+  <li>収容人数は、公演の形によって大きく変わります。ゲームの中の数字は目安です。</li>
+  <li>会場名の変更（ネーミングライツなど）、移転、閉館などで、最新の情報と異なる場合があります。見つかった誤りはアップデートで直します。</li></ul>
+  <h4>動作環境</h4>
+  <p>Chrome・Safari・Edge・Firefox などの新しいブラウザで動きます。スマートフォンとパソコンの両方に対応しています。</p>
+  <h4>関連ページ</h4>
+  <p>遊び方は「遊び方」、利用の決まりは「利用規約」、情報の取り扱いは「プライバシーポリシー」をご覧ください。</p>`},
+terms:{t:'利用規約',d:'2026年12月19日 制定（V1.0）',h:()=>`
+  <p>この利用規約（以下「本規約」）は、「ライブ会場特定診断」（以下「本ゲーム」）を利用するときの決まりです。本ゲームを利用した時点で、本規約に同意したものとみなします。</p>
+  <h4>1. 本ゲームについて</h4>
+  <ul><li>本ゲームは、個人が運営する非公式のファンサイトです。掲載している会場・施設の運営者、所有者、ネーミングライツを持つ企業、公演の主催者とは関係がなく、公認・協賛を受けたものではありません。</li>
+  <li>本ゲームの内容について、各会場・施設や関係する企業へ問い合わせることはおやめください。</li></ul>
+  <h4>2. 料金</h4>
+  <p>本ゲームはすべて無料です。お金を払って使う機能（課金）はありません。</p>
+  <h4>3. 掲載している情報</h4>
+  <p>会場の名前・所在地・収容人数・開業年・閉館年・特徴などは、公開されている情報をもとにまとめていますが、正確さ・新しさを保証するものではありません。公演やチケット、アクセスについては、必ず各会場や主催者の公式の発表をご確認ください。</p>
+  <h4>4. 禁止すること</h4>
+  <ul><li>本ゲームや掲載している内容を、公式のものであるかのように紹介すること</li>
+  <li>掲載している会場・施設や関係者の名誉を傷つけたり、迷惑をかけたりする目的で利用すること</li>
+  <li>本ゲーム独自のプログラム・デザイン・文章・キャラクターを、無断で転載したり、自作のものとして公開したりすること</li>
+  <li>本ゲームを配信しているサービスに過度な負荷をかけること、不正な手段でアクセスすること</li>
+  <li>法令や公序良俗に反すること</li></ul>
+  <h4>5. 名称などの権利</h4>
+  <ul><li>会場・施設の名称は、それぞれの施設や企業の名称・商標です。本ゲームでは、どの会場かを示すためにだけ名称を表示しています。</li>
+  <li>本ゲームでは、会場や企業のロゴ・写真・公式の画像を使っていません。画面のデザイン、AIのキャラクター、結果画像は本ゲームのオリジナルです。</li></ul>
+  <h4>6. 保存されるデータ</h4>
+  <p>対戦成績、図鑑の記録、効果音の設定は、お使いのブラウザの中にだけ保存されます。ブラウザのデータの削除や端末の故障、アップデートなどで記録が失われた場合でも、復元や補償はできません。</p>
+  <h4>7. 免責</h4>
+  <ul><li>本ゲームは現状のままで提供します。本ゲームの利用、または利用できなかったことによって生じた損害について、運営者は責任を負いません。</li>
+  <li>本ゲームは、予告なく内容の変更・公開の中断・終了を行うことがあります。</li>
+  <li>本ゲームから開く外部のサイト（X など）の内容については、それぞれのサイトの決まりに従ってください。</li></ul>
+  <h4>8. 掲載内容の修正・削除</h4>
+  <p>掲載している情報について、施設や権利者の意向により問題が確認された場合は、速やかに修正または削除します。</p>
+  <h4>9. 規約の変更</h4>
+  <p>本規約は、必要に応じて変更することがあります。変更後の内容は、このページに掲載した時点から適用します。</p>
+  <h4>10. 準拠法</h4>
+  <p>本規約は日本の法律に基づいて解釈されます。</p>`},
+policy:{t:'プライバシーポリシー',d:'2026年12月19日 制定（V1.0）',h:()=>`
+  <p>「ライブ会場特定診断」（以下「本ゲーム」）における情報の取り扱いについて説明します。本ゲームを利用するときの決まりは「利用規約」に、ゲームの内容は「このサイトについて」「遊び方」にまとめています。</p>
+  <h4>1. 集める情報</h4>
+  <p>本ゲームは、氏名・メールアドレス・電話番号などの個人情報を入力させたり、集めたりすることはありません。会員登録やログインもありません。</p>
+  <h4>2. 質問への回答</h4>
+  <p>質問への回答と、思い浮かべた会場の計算は、すべてお使いのブラウザの中で行います。回答の内容や、検索で入力した文字、選んだ会場は、本ゲームの作成者や外部のサービスに送信されません。</p>
+  <h4>3. 端末に保存する情報</h4>
+  <p>遊びやすくするため、次の情報をお使いのブラウザの保存領域（ローカルストレージ）にだけ保存します。これらは本ゲームの作成者に送信されません。</p>
+  <ul><li>対戦成績（AIの勝ちの回数・あなたの勝ちの回数）</li><li>図鑑の記録（発見した会場の名前、その会場でAIが当てた回数・降参した回数、発見した日時）</li><li>効果音のオン・オフの設定</li></ul>
+  <p>図鑑の記録は、図鑑の画面の「図鑑の記録を消す」からいつでも消せます。保存した情報はすべて、ブラウザの設定から「サイトデータ」や「閲覧履歴データ」を削除しても消えます。保存はブラウザごとに行われるため、別の端末やブラウザには引き継がれません。</p>
+  <h4>4. Cookieと解析ツール</h4>
+  <p>本ゲームは、独自のCookie、アクセス解析ツール、広告を使っていません。外部のフォントや画像も読み込んでいません。</p>
+  <h4>5. 外部サービス</h4>
+  <ul><li>「𝕏 でシェア」を押すと、X（旧Twitter）の投稿画面が開きます。押さない限り、Xに情報は送られません。開いた後の取り扱いはXのプライバシーポリシーに従います。</li>
+  <li>「結果画像を保存」で作る画像は、お使いのブラウザの中で作っています。スマートフォンなどで共有メニューが開いた場合、どのアプリに送るかはご自身で選べます。</li>
+  <li>本ゲームを配信しているサービスが、そのサービスの方針に基づいてアクセス情報を扱う場合があります。</li></ul>
+  <h4>6. 掲載している会場の情報</h4>
+  <p>会場の名前・所在地・収容人数・開業年・閉館年・特徴は、公開されている施設の情報をもとに本ゲームが独自にまとめたものです（2026年12月時点）。施設についての情報であり、個人に関する情報は扱いません。</p>
+  <h4>7. 著作権・商標について</h4>
+  <ul><li>本ゲームは非公式のファンサイトです。掲載している会場・施設の運営者や権利者とは関係がなく、公認・協賛を受けたものではありません。</li>
+  <li>会場・施設・企業の名称や商標の権利は、それぞれの権利者に帰属します。会場や企業のロゴ・写真・公式の画像は使用していません。</li>
+  <li>効果音はブラウザの中で合成しており、外部の音源ファイルは使用していません。</li>
+  <li>本ゲーム独自のプログラム、デザイン、文章、キャラクターの無断転載はご遠慮ください。</li></ul>
+  <h4>8. このポリシーの変更</h4>
+  <p>内容を変更する場合は、このページで新しい内容を掲載します。</p>`}
+};
+function showDoc(k){
+  const d=DOCS[k],m=$('modal');
+  m.innerHTML=`<div class="mbox"><div class="policy" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <h3 id="pTitle" tabindex="-1">${d.t}</h3>${d.h()}
+  ${d.d?`<p class="pdate">${d.d}</p>`:''}
+  <nav class="docnav" aria-label="関連ページ">${Object.keys(DOCS).filter(x=>x!==k).map(x=>`<button type="button" data-doc="${x}">${DOCS[x].t}</button>`).join('')}</nav>
+  <button class="btn main" id="mClose" type="button">閉じる</button></div></div>`;
+  openModal();
+  $('mClose').onclick=closeDoc;
+}
+/* モーダル：開く前の場所を覚えておき、閉じたらそこへ戻す */
+let modalBack=null;
+function openModal(){
+  const m=$('modal');
+  if(m.hidden)modalBack=document.activeElement;
+  m.hidden=false;document.body.style.overflow='hidden';
+  m.querySelector('.mbox').scrollTop=0;$('pTitle').focus();
+}
+function closeDoc(){
+  const m=$('modal');if(m.hidden)return;
+  m.hidden=true;m.innerHTML='';document.body.style.overflow='';
+  const b=modalBack;modalBack=null;
+  if(b&&b.isConnected&&b.focus)try{b.focus({preventScroll:true});}catch(e){}
+}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDoc();});
+/* Tabキーでモーダルの外に出ないように */
+$('modal').addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const f=[...$('modal').querySelectorAll('button:not([disabled]),a[href],input')];if(!f.length)return;
+  const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||document.activeElement.id==='pTitle')){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeDoc();});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-doc]');if(b){e.preventDefault();showDoc(b.dataset.doc);return;}
+  const z=e.target.closest('[data-zukan]');if(z){e.preventDefault();SE.tap();showZukan();}
+});
+/* 画面が切り替わった直後のタップ（ダブルタップの2回目）は無視する */
+let tapGuard=0;
+new MutationObserver(()=>{tapGuard=Date.now()+300;}).observe(app,{childList:true});
+app.addEventListener('click',e=>{if(Date.now()<tapGuard&&e.isTrusted&&e.detail>0){e.stopPropagation();e.preventDefault();}},true);
+
+document.addEventListener('keydown',e=>{
+  if(!$('modal').hidden||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  const qb=$('quitbox');if(qb&&!qb.hidden)return;
+  const k=+e.key;if(k>=1&&k<=5){const b=app.querySelectorAll('.ans')[k-1];if(b)b.click();}
+});
+{
+  const hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot)hot.snapshot(()=>G?{h:G.hist.map(x=>[x.qi,x.val]),ex:[...G.excluded],gs:G.guesses}:{});
+  const boot=d=>{
+    if(d&&Array.isArray(d.h)&&d.h.length){
+      G=makeGame(V,Q);(d.ex||[]).forEach(i=>G.excluded.add(i));G.guesses=d.gs||[];
+      d.h.forEach(([qi,val])=>{if(Q[qi])answer(G,qi,val);});next();
+    }else showTitle();
+  };
+  if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
